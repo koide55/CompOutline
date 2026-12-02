@@ -31,3 +31,6 @@ slides/.render-*
 
 __pycache__/
 *.pyc
+
+# 第16回の準備で Moodle から書き出したポートフォリオ（個人情報を含む。追跡しない）
+portfolio-export/

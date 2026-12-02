@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// 演習102問を、Moodle にインポートできる問題 XML に変換する。
+// 演習124問を、Moodle にインポートできる問題 XML に変換する。
 //
 //   node moodle/build-xml.js
-//   → moodle/xml/第01回_計算とは何か.xml  …  第13回まで（回ごとの小テスト用）
-//   → moodle/xml/全13回.xml                （まとめて1本）
+//   → moodle/xml/第01回_計算とは何か.xml  …  第16回まで（回ごとの小テスト用）
+//   → moodle/xml/全16回.xml                （まとめて1本）
 //
 // 設問の文章は lectures/*.md から抜き出す（単一ソース）。
 // 文面を直すのはノート側だけでよい。
@@ -253,7 +253,7 @@ for (const lec of readLectures()) {
   perLecture.push({ no: lec.no, n, ...tally });
   console.log(`第${String(lec.no).padStart(2, '0')}回  演習${String(lec.items.length).padStart(2)}問 → ${String(n).padStart(2)}問  ${tally.grade}点  ${file}`);
 }
-fs.writeFileSync(path.join(dir, '全13回.xml'), wrap(all));
+fs.writeFileSync(path.join(dir, '全16回.xml'), wrap(all));
 
 const n = total.numerical + total.cloze + total.essay;
 console.log(`\n演習 ${total.items}問 → Moodle ${n}問`);

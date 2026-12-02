@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img"><style>
+svg { font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; }
+/* 線のクラスを先に置く。fill: none を持たせているのは、線だけの図形が
+   既定の黒で塗られないようにするため。ただしこれを塗りのクラスより
+   後に書くと、同じ詳細度なので後勝ちで cls='tint2 s' の塗りが消える。
+   実際そうなっており、全図で塗りが出ていなかった（2026-09-22 に修正）。 */
+.s    { stroke: #16191d; stroke-width: 1.6; fill: none; }
+.s2   { stroke: #16191d; stroke-width: 2.6; fill: none; }
+.sm   { stroke: #5f6672; stroke-width: 1.2; fill: none; }
+.sa   { stroke: #0b5cad; stroke-width: 2.2; fill: none; }
+.dash { stroke-dasharray: 5 4; }
+.dot  { stroke-dasharray: 1.5 3; }
+/* 塗りのクラス。線のクラスより後に置くことで cls='tint2 s' が塗られる */
+.bg   { fill: #ffffff; }
+.ink  { fill: #16191d; }
+.mut  { fill: #5f6672; }
+.tint { fill: #eef1f5; }
+.tint2{ fill: #dde4ec; }
+.acc  { fill: #0b5cad; }
+.accT { fill: #d9e6f4; }
+.none { fill: none; }
+text  { fill: #16191d; font-size: 14px; }
+.t-s  { font-size: 12px; }
+.t-xs { font-size: 10.5px; }
+.t-l  { font-size: 17px; }
+.t-xl { font-size: 21px; }
+.b    { font-weight: 700; }
+.i    { font-style: italic; }
+.m    { font-family: "SF Mono", Menlo, Consolas, monospace; }
+.lbl  { fill: #5f6672; }
+@media (prefers-color-scheme: dark) {
+  .bg   { fill: #14171b; }
+  .ink  { fill: #e8ebef; }
+  .mut  { fill: #9aa3b0; }
+  .tint { fill: #232830; }
+  .tint2{ fill: #2e343d; }
+  .acc  { fill: #6ab0f3; }
+  .accT { fill: #1e2c3c; }
+  .s, .s2 { stroke: #e8ebef; }
+  .sm   { stroke: #9aa3b0; }
+  .sa   { stroke: #6ab0f3; }
+  text  { fill: #e8ebef; }
+  .lbl  { fill: #9aa3b0; }
+}
+</style>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ink"/></marker>
+ <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+ <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mut"/></marker>
+ <marker id="o" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+   <circle cx="5" cy="5" r="3.5" class="bg s"/></marker>
+</defs>
+<rect width="720" height="420" class="bg"/><rect x="30" y="50" width="260" height="290" rx="8" class="tint s"/><text x="160" y="72" text-anchor="middle" dominant-baseline="middle" class="t-s b">ホスト（AI アプリケーション）</text><rect x="60" y="96" width="200" height="46" rx="4" class="tint2 s"/><text x="160.0" y="119.0" text-anchor="middle" dominant-baseline="middle" class="b">LLM</text><text x="160" y="160" text-anchor="middle" dominant-baseline="middle" class="t-xs acc b">利用者の承認を取る関所</text><rect x="60" y="180" width="200" height="38" rx="4" class="bg s"/><text x="160.0" y="199.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">MCP クライアント</text><rect x="420" y="70" width="140" height="56" rx="4" class="accT s"/><text x="490.0" y="90.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">MCP サーバ</text><text x="490.0" y="106.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">ファイル</text><line x1="260" y1="199" x2="420" y2="98" class="sa"/><text x="560" y="142" text-anchor="end" dominant-baseline="middle" class="t-xs lbl">同じ計算機ならパイプ（第7回）</text><line x1="560" y1="98" x2="596" y2="98" class="sm" marker-end="url(#am)"/><rect x="600" y="78" width="100" height="40" class="bg s dash"/><text x="650.0" y="98.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">ファイルシステム</text><rect x="60" y="232" width="200" height="38" rx="4" class="bg s"/><text x="160.0" y="251.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">MCP クライアント</text><rect x="420" y="170" width="140" height="56" rx="4" class="accT s"/><text x="490.0" y="190.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">MCP サーバ</text><text x="490.0" y="206.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">データベース</text><line x1="260" y1="251" x2="420" y2="198" class="sa"/><line x1="560" y1="198" x2="596" y2="198" class="sm" marker-end="url(#am)"/><rect x="600" y="178" width="100" height="40" class="bg s dash"/><text x="650.0" y="198.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">DB</text><rect x="60" y="284" width="200" height="38" rx="4" class="bg s"/><text x="160.0" y="303.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">MCP クライアント</text><rect x="420" y="270" width="140" height="56" rx="4" class="accT s"/><text x="490.0" y="290.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">MCP サーバ</text><text x="490.0" y="306.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">チャット</text><line x1="260" y1="303" x2="420" y2="298" class="sa"/><text x="560" y="342" text-anchor="end" dominant-baseline="middle" class="t-xs lbl">離れていれば HTTP（第10回）</text><line x1="560" y1="298" x2="596" y2="298" class="sm" marker-end="url(#am)"/><rect x="600" y="278" width="100" height="40" class="bg s dash"/><text x="650.0" y="298.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">外部サービス</text><text x="340" y="44" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">どの線も JSON-RPC で話す</text><text x="360" y="372" text-anchor="middle" dominant-baseline="middle" class="t-s b">サーバが道具を包み、「何ができるか」の一覧と、その実行を提供する</text><text x="360" y="398" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">共通の窓口を1つ決めれば、N × M 通りの接続が N + M 通りで済む（第8回のデバイスドライバと同じ発想）</text></svg>

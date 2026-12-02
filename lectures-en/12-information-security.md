@@ -665,6 +665,7 @@ ransomware? Explain with reference to Lecture 6.
 - Most major attacks derive from the blurred boundary between data and code
 - Perimeter defence has stopped working, and the shift is to zero trust
 
-**Next time**: the final session. What kind of computation is it when a machine
-"learns"? The story that began with the Turing machine of Lecture 1 arrives at
+**Next time**: the next three sessions deal with AI, starting in Lecture 13 with
+machine learning. What kind of computation is it when a machine "learns"? The story
+that began with the Turing machine of Lecture 1 arrives, in Lecture 15, at
 generative AI and agents.

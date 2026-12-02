@@ -3,12 +3,12 @@
      moodle/build-xml.js が生成。手で直さないこと -->
 <quiz>
   <question type="category">
-    <category><text>$course$/top/コンピュータシステム通論/第13回 機械学習からLLM・エージェントAIへ</text></category>
+    <category><text>$course$/top/コンピュータシステム通論/第14回 大規模言語モデル</text></category>
     <info format="html"><text></text></info>
   </question>
   <question type="essay">
-    <name><text>13-1 プログラミングと機械学習の違い</text></name>
-    <questiontext format="html"><text><![CDATA[<p>従来のプログラミングと機械学習の違いを、「人間が与えるもの」と「計算機が出すもの」の観点から説明せよ。</p>]]></text></questiontext>
+    <name><text>14-1 トークンに区切ることで生じる現象</text></name>
+    <questiontext format="html"><text><![CDATA[<p>LLM が文章を「トークン」に区切って扱うことから生じる現象を2つ挙げ、それぞれ理由を説明せよ（日本語と英語の違い、文字の数え間違いなど）。</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.0000000</penalty>
@@ -26,8 +26,8 @@
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
   <question type="essay">
-    <name><text>13-2 自己教師あり学習と正解ラベル</text></name>
-    <questiontext format="html"><text><![CDATA[<p>自己教師あり学習が LLM の事前学習に適している理由を、「正解ラベルをどう用意するか」に触れて説明せよ。</p>]]></text></questiontext>
+    <name><text>14-2 埋め込みとその使われ方</text></name>
+    <questiontext format="html"><text><![CDATA[<p>埋め込み（embedding）とは何か説明せよ。また、第11回のベクトル検索と、14.2 の自己注意で、埋め込みがそれぞれどのように使われているか述べよ。</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.0000000</penalty>
@@ -45,45 +45,7 @@
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
   <question type="essay">
-    <name><text>13-3 活性化関数が必要な理由</text></name>
-    <questiontext format="html"><text><![CDATA[<p>ニューラルネットワークで活性化関数が必要な理由を説明せよ。活性化関数がない場合、層を何層重ねても何と等価になるか。</p>]]></text></questiontext>
-    <generalfeedback format="html"><text></text></generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.0000000</penalty>
-    <hidden>0</hidden>
-    <responseformat>editor</responseformat>
-    <responserequired>1</responserequired>
-    <responsefieldlines>12</responsefieldlines>
-    <minwordlimit></minwordlimit>
-    <maxwordlimit></maxwordlimit>
-    <attachments>0</attachments>
-    <attachmentsrequired>0</attachmentsrequired>
-    <maxbytes>0</maxbytes>
-    <filetypeslist></filetypeslist>
-    <graderinfo format="html"><text></text></graderinfo>
-    <responsetemplate format="html"><text></text></responsetemplate>
-  </question>
-  <question type="essay">
-    <name><text>13-4 深層学習が2010年代に実用化した理由</text></name>
-    <questiontext format="html"><text><![CDATA[<p>深層学習の実用化が2010年代になった理由を3つ挙げ、それぞれが本講義のどの回の内容と関係するか示せ。</p>]]></text></questiontext>
-    <generalfeedback format="html"><text></text></generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.0000000</penalty>
-    <hidden>0</hidden>
-    <responseformat>editor</responseformat>
-    <responserequired>1</responserequired>
-    <responsefieldlines>12</responsefieldlines>
-    <minwordlimit></minwordlimit>
-    <maxwordlimit></maxwordlimit>
-    <attachments>0</attachments>
-    <attachmentsrequired>0</attachmentsrequired>
-    <maxbytes>0</maxbytes>
-    <filetypeslist></filetypeslist>
-    <graderinfo format="html"><text></text></graderinfo>
-    <responsetemplate format="html"><text></text></responsetemplate>
-  </question>
-  <question type="essay">
-    <name><text>13-5 トランスフォーマと並列性</text></name>
+    <name><text>14-3 トランスフォーマと並列性</text></name>
     <questiontext format="html"><text><![CDATA[<p>トランスフォーマが RNN より大規模化に適している理由を、第5回の並列性の内容に触れて説明せよ。</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
@@ -101,8 +63,71 @@
     <graderinfo format="html"><text></text></graderinfo>
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
+  <question type="cloze">
+    <name><text>14-4 文脈長と自己注意の計算量</text></name>
+    <questiontext format="html"><text><![CDATA[<p>自己注意の計算量が文脈長 n に対して O(n²) であるとする。<br>(a) 文脈長を 4,000 トークンから 32,000 トークンにすると、注意の組の数は何倍になるか。<br>(b) 文脈長を 2倍にしたとき、自己注意の計算は何倍になるか。</p>
+<p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">(a) 注意の組の数は何倍か</td><td style="padding:4px 0">{1:NUMERICAL:=64:0} 倍</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(b) 文脈長を2倍にしたとき</td><td style="padding:4px 0">{1:NUMERICAL:=4:0} 倍</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
   <question type="essay">
-    <name><text>13-6 ハルシネーションが仕組みの帰結である理由</text></name>
+    <name><text>14-5 LLM の学習の段階と推論モデル</text></name>
+    <questiontext format="html"><text><![CDATA[<p>LLM の学習の段階を挙げ、それぞれ何を学習するのか説明せよ。また、推論モデルの強化学習が、数学やプログラミングで特に効果を上げやすい理由を、第4回のテストに触れて説明せよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="cloze">
+    <name><text>14-6 手元の PC での生成速度</text></name>
+    <questiontext format="html"><text><![CDATA[<p>パラメータ 80億（8 × 10⁹）個の LLM を、メモリ帯域 100 GB/秒のノート PC で動かす。<br>(a) パラメータを1個16ビットで持つと、パラメータ全体は何 GB か。<br>(b) 4ビットに量子化すると何 GB か。<br>(c) 4ビットのとき、デコードで毎秒何トークンが上限になるか（1トークンごとに全パラメータを1回読むとする）。</p>
+<p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">(a) 16ビットのときの大きさ</td><td style="padding:4px 0">{1:NUMERICAL:=16:0.1} GB</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(b) 4ビットのときの大きさ</td><td style="padding:4px 0">{1:NUMERICAL:=4:0.05} GB</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(c) 毎秒のトークン数の上限</td><td style="padding:4px 0">{1:NUMERICAL:=25:0.5} トークン/秒</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
+  <question type="essay">
+    <name><text>14-7 同じ質問に違う答えが返る理由</text></name>
+    <questiontext format="html"><text><![CDATA[<p>同じ質問を LLM に2回すると、違う答えが返ってくることがある。14.4 の生成の仕組みに基づいて理由を説明せよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>14-8 ハルシネーションが仕組みの帰結である理由</text></name>
     <questiontext format="html"><text><![CDATA[<p>LLM のハルシネーションが「バグではなく仕組みの帰結」である理由を、LLM が実際に計算していることに基づいて説明せよ。</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
@@ -121,65 +146,8 @@
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
   <question type="essay">
-    <name><text>13-7 RAG の効果と限界</text></name>
-    <questiontext format="html"><text><![CDATA[<p>RAG がハルシネーションを軽減しうる理由を説明せよ。また、RAG でも防げない誤りの例を1つ挙げよ。</p>]]></text></questiontext>
-    <generalfeedback format="html"><text></text></generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.0000000</penalty>
-    <hidden>0</hidden>
-    <responseformat>editor</responseformat>
-    <responserequired>1</responserequired>
-    <responsefieldlines>12</responsefieldlines>
-    <minwordlimit></minwordlimit>
-    <maxwordlimit></maxwordlimit>
-    <attachments>0</attachments>
-    <attachmentsrequired>0</attachmentsrequired>
-    <maxbytes>0</maxbytes>
-    <filetypeslist></filetypeslist>
-    <graderinfo format="html"><text></text></graderinfo>
-    <responsetemplate format="html"><text></text></responsetemplate>
-  </question>
-  <question type="essay">
-    <name><text>13-8 プロンプトインジェクションと SQL インジェクション</text></name>
-    <questiontext format="html"><text><![CDATA[<p>プロンプトインジェクションと SQL インジェクションの共通する構造を述べよ。また、SQL インジェクションには確実な対策があるのにプロンプトインジェクションには無いのはなぜか説明せよ。</p>]]></text></questiontext>
-    <generalfeedback format="html"><text></text></generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.0000000</penalty>
-    <hidden>0</hidden>
-    <responseformat>editor</responseformat>
-    <responserequired>1</responserequired>
-    <responsefieldlines>12</responsefieldlines>
-    <minwordlimit></minwordlimit>
-    <maxwordlimit></maxwordlimit>
-    <attachments>0</attachments>
-    <attachmentsrequired>0</attachmentsrequired>
-    <maxbytes>0</maxbytes>
-    <filetypeslist></filetypeslist>
-    <graderinfo format="html"><text></text></graderinfo>
-    <responsetemplate format="html"><text></text></responsetemplate>
-  </question>
-  <question type="essay">
-    <name><text>13-9 エージェントAI の安全策</text></name>
-    <questiontext format="html"><text><![CDATA[<p>エージェントAI に不可逆な操作（メール送信、ファイル削除、決済）を行わせる場合、どのような安全策を設けるべきか3つ挙げよ。第12回の「最小権限」「多層防御」に触れること。</p>]]></text></questiontext>
-    <generalfeedback format="html"><text></text></generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.0000000</penalty>
-    <hidden>0</hidden>
-    <responseformat>editor</responseformat>
-    <responserequired>1</responserequired>
-    <responsefieldlines>12</responsefieldlines>
-    <minwordlimit></minwordlimit>
-    <maxwordlimit></maxwordlimit>
-    <attachments>0</attachments>
-    <attachmentsrequired>0</attachmentsrequired>
-    <maxbytes>0</maxbytes>
-    <filetypeslist></filetypeslist>
-    <graderinfo format="html"><text></text></graderinfo>
-    <responsetemplate format="html"><text></text></responsetemplate>
-  </question>
-  <question type="essay">
-    <name><text>13-10 総括：2つの話題に共通する考え方</text></name>
-    <questiontext format="html"><text><![CDATA[<p>（総括）本講義で扱った13の話題のうち、2つを選び、それらが共通して使っている考え方を1つ挙げて論じよ。</p>
+    <name><text>14-9 RAG の効果と限界</text></name>
+    <questiontext format="html"><text><![CDATA[<p>RAG がハルシネーションを軽減しうる理由を説明せよ。また、RAG でも防げない誤りの例を1つ挙げよ。</p>
 <p>---</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>

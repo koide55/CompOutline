@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" role="img"><style>
+svg { font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; }
+/* 線のクラスを先に置く。fill: none を持たせているのは、線だけの図形が
+   既定の黒で塗られないようにするため。ただしこれを塗りのクラスより
+   後に書くと、同じ詳細度なので後勝ちで cls='tint2 s' の塗りが消える。
+   実際そうなっており、全図で塗りが出ていなかった（2026-09-22 に修正）。 */
+.s    { stroke: #16191d; stroke-width: 1.6; fill: none; }
+.s2   { stroke: #16191d; stroke-width: 2.6; fill: none; }
+.sm   { stroke: #5f6672; stroke-width: 1.2; fill: none; }
+.sa   { stroke: #0b5cad; stroke-width: 2.2; fill: none; }
+.dash { stroke-dasharray: 5 4; }
+.dot  { stroke-dasharray: 1.5 3; }
+/* 塗りのクラス。線のクラスより後に置くことで cls='tint2 s' が塗られる */
+.bg   { fill: #ffffff; }
+.ink  { fill: #16191d; }
+.mut  { fill: #5f6672; }
+.tint { fill: #eef1f5; }
+.tint2{ fill: #dde4ec; }
+.acc  { fill: #0b5cad; }
+.accT { fill: #d9e6f4; }
+.none { fill: none; }
+text  { fill: #16191d; font-size: 14px; }
+.t-s  { font-size: 12px; }
+.t-xs { font-size: 10.5px; }
+.t-l  { font-size: 17px; }
+.t-xl { font-size: 21px; }
+.b    { font-weight: 700; }
+.i    { font-style: italic; }
+.m    { font-family: "SF Mono", Menlo, Consolas, monospace; }
+.lbl  { fill: #5f6672; }
+@media (prefers-color-scheme: dark) {
+  .bg   { fill: #14171b; }
+  .ink  { fill: #e8ebef; }
+  .mut  { fill: #9aa3b0; }
+  .tint { fill: #232830; }
+  .tint2{ fill: #2e343d; }
+  .acc  { fill: #6ab0f3; }
+  .accT { fill: #1e2c3c; }
+  .s, .s2 { stroke: #e8ebef; }
+  .sm   { stroke: #9aa3b0; }
+  .sa   { stroke: #6ab0f3; }
+  text  { fill: #e8ebef; }
+  .lbl  { fill: #9aa3b0; }
+}
+</style>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ink"/></marker>
+ <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+ <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mut"/></marker>
+ <marker id="o" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+   <circle cx="5" cy="5" r="3.5" class="bg s"/></marker>
+</defs>
+<rect width="720" height="500" class="bg"/><rect x="110" y="40" width="330" height="44" rx="4" class="accT s"/><text x="126" y="62.0" text-anchor="start" dominant-baseline="middle" class="t-s b">機械学習・LLM・エージェント</text><text x="426" y="62.0" text-anchor="end" dominant-baseline="middle" class="t-xs lbl">第13〜15回</text><rect x="110" y="90" width="330" height="44" rx="4" class="tint s"/><text x="126" y="112.0" text-anchor="start" dominant-baseline="middle" class="t-s b">データとセキュリティ</text><text x="426" y="112.0" text-anchor="end" dominant-baseline="middle" class="t-xs lbl">第11・12回</text><rect x="110" y="140" width="330" height="44" rx="4" class="tint s"/><text x="126" y="162.0" text-anchor="start" dominant-baseline="middle" class="t-s b">ネットワーク</text><text x="426" y="162.0" text-anchor="end" dominant-baseline="middle" class="t-xs lbl">第9・10回</text><rect x="110" y="190" width="330" height="44" rx="4" class="tint s"/><text x="126" y="212.0" text-anchor="start" dominant-baseline="middle" class="t-s b">OS・入出力・仮想化</text><text x="426" y="212.0" text-anchor="end" dominant-baseline="middle" class="t-xs lbl">第7・8回</text><rect x="110" y="240" width="330" height="44" rx="4" class="tint s"/><text x="126" y="262.0" text-anchor="start" dominant-baseline="middle" class="t-s b">記憶とストレージ</text><text x="426" y="262.0" text-anchor="end" dominant-baseline="middle" class="t-xs lbl">第5・6回</text><rect x="110" y="290" width="330" height="44" rx="4" class="tint s"/><text x="126" y="312.0" text-anchor="start" dominant-baseline="middle" class="t-s b">プログラムと処理系</text><text x="426" y="312.0" text-anchor="end" dominant-baseline="middle" class="t-xs lbl">第4回</text><rect x="110" y="340" width="330" height="44" rx="4" class="tint s"/><text x="126" y="362.0" text-anchor="start" dominant-baseline="middle" class="t-s b">回路とプロセッサ</text><text x="426" y="362.0" text-anchor="end" dominant-baseline="middle" class="t-xs lbl">第3回</text><rect x="110" y="390" width="330" height="44" rx="4" class="tint2 s"/><text x="126" y="412.0" text-anchor="start" dominant-baseline="middle" class="t-s b">計算の原理</text><text x="426" y="412.0" text-anchor="end" dominant-baseline="middle" class="t-xs lbl">第1・2回</text><rect x="40" y="40" width="50" height="394" rx="4" class="none s dash"/><text x="65" y="140" text-anchor="middle" dominant-baseline="middle" class="t-s">計</text><text x="65" y="162" text-anchor="middle" dominant-baseline="middle" class="t-s">算</text><text x="65" y="184" text-anchor="middle" dominant-baseline="middle" class="t-s">可</text><text x="65" y="206" text-anchor="middle" dominant-baseline="middle" class="t-s">能</text><text x="65" y="228" text-anchor="middle" dominant-baseline="middle" class="t-s">性</text><text x="65" y="250" text-anchor="middle" dominant-baseline="middle" class="t-s">の</text><text x="65" y="272" text-anchor="middle" dominant-baseline="middle" class="t-s">枠</text><text x="65" y="310" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">（第1回）</text><path d="M440,62.0 C500,62.0 500,104 560,104" class="sm"/><text x="566" y="104" text-anchor="start" dominant-baseline="middle" class="t-xs">ベクトル検索（11）</text><path d="M440,62.0 C500,62.0 500,122 560,122" class="sm"/><text x="566" y="122" text-anchor="start" dominant-baseline="middle" class="t-xs">プロンプトインジェクション（12）</text><path d="M440,62.0 C500,62.0 500,154 560,154" class="sm"/><text x="566" y="154" text-anchor="start" dominant-baseline="middle" class="t-xs">分散学習の通信（9・10）</text><path d="M440,62.0 C500,62.0 500,204 560,204" class="sm"/><text x="566" y="204" text-anchor="start" dominant-baseline="middle" class="t-xs">データセンタ（8）</text><path d="M440,62.0 C500,62.0 500,222 560,222" class="sm"/><text x="566" y="222" text-anchor="start" dominant-baseline="middle" class="t-xs">サンドボックス（8）</text><path d="M440,62.0 C500,62.0 500,254 560,254" class="sm"/><text x="566" y="254" text-anchor="start" dominant-baseline="middle" class="t-xs">GPU・HBM（5）</text><path d="M440,62.0 C500,62.0 500,172 560,172" class="sm"/><text x="566" y="172" text-anchor="start" dominant-baseline="middle" class="t-xs">JSON・API（10）</text><path d="M440,62.0 C500,62.0 500,354 560,354" class="sm"/><text x="566" y="354" text-anchor="start" dominant-baseline="middle" class="t-xs">専用回路（3）</text><path d="M440,62.0 C500,62.0 500,404 560,404" class="sm"/><text x="566" y="404" text-anchor="start" dominant-baseline="middle" class="t-xs">低精度演算（2）</text><text x="600" y="24" text-anchor="middle" dominant-baseline="middle" class="t-xs acc b">AI が依存している下の層の部品</text><text x="360" y="456" text-anchor="middle" dominant-baseline="middle" class="t-s b">最新の技術ほど、下の層の全部に依存している</text><text x="360" y="480" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">下の層を知らないと、なぜ遅いのか・なぜ高いのか・なぜ危ないのかが分からない</text></svg>

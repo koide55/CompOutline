@@ -187,77 +187,153 @@ def f1302():
 
 
 def f1303():
-    """自己注意の重み"""
-    f = Fig(720, 400)
-    words = ['昨日', '買った', '本', 'を', '図書館', 'で', '借りた', '資料', 'と', '一緒に', '返した']
-    weights = [0.1, 0.2, 0.9, 0.15, 0.25, 0.05, 0.4, 0.85, 0.1, 0.2, 0]
-    x0, y0 = 40, 260
-    xs = []
-    for i, w in enumerate(words):
-        wd = 22 + len(w) * 15
-        f.rect(x0, y0, wd, 34, cls='accT s' if i == len(words) - 1 else 'tint s')
-        f.text(x0 + wd / 2, y0 + 17, w, cls='t-xs')
-        xs.append(x0 + wd / 2)
-        x0 += wd + 6
-    src = xs[-1]
-    for i, (x, wgt) in enumerate(zip(xs[:-1], weights[:-1])):
-        sw = 0.6 + wgt * 4.4
-        f.path(f'M{src},{y0} C{src},{y0 - 60 - wgt * 60} {x},{y0 - 60 - wgt * 60} {x},{y0}',
-               cls='sa' if wgt > 0.5 else 'sm', stroke_width=round(sw, 1),
-               stroke_opacity=round(0.25 + wgt * 0.75, 2))
-    f.text(360, 46, '「返した」が、文中のどの語にどれだけ注目するか', cls='b')
-    f.text(360, 70, '線の太さが注意の重み', cls='t-xs lbl')
-    f.text(xs[2], y0 + 52, '↑ 強い', cls='t-xs acc b')
-    f.text(xs[7], y0 + 52, '↑ 強い', cls='t-xs acc b')
-    f.text(360, 338, 'すべての語の関係を一度に計算するので、GPU で完全に並列化できる',
+    """勾配降下法と学習率"""
+    f = Fig(720, 456)
+    X0, X1, Y0, Y1 = 80, 660, 350, 60          # 描画領域
+    wmin, wmax, Lmax = -1.5, 6.5, 70
+
+    def px(w):
+        return X0 + (w - wmin) / (wmax - wmin) * (X1 - X0)
+
+    def py(L):
+        return Y0 - L / Lmax * (Y0 - Y1)
+
+    def L(w):
+        return (2 * w - 6) ** 2
+
+    # 軸
+    f.arrow(X0, Y0, X1 + 14, Y0, cls='sm', marker='am')
+    f.arrow(px(0), Y0 + 10, px(0), Y1 - 16, cls='sm', marker='am')
+    f.text(X1 + 18, Y0, 'w', cls='t-s i', anchor='start')
+    f.text(px(0) + 8, Y1 - 18, '損失 L(w) = (2w − 6)²', cls='t-xs lbl', anchor='start')
+    for w in range(-1, 7):
+        f.line(px(w), Y0, px(w), Y0 + 5, cls='sm')
+        f.text(px(w), Y0 + 16, str(w), cls='t-xs lbl')
+    # 放物線
+    pts = []
+    w = wmin
+    while w <= wmax + 1e-9:
+        if L(w) <= Lmax:
+            pts.append(f'{px(w):.1f},{py(L(w)):.1f}')
+        w += 0.05
+    f.path('M' + ' L'.join(pts), cls='s')
+    f.text(px(3) + 14, Y0 + 30, '↑ 谷底 w = 3', cls='t-xs b', anchor='start')
+
+    # η = 0.1
+    good = [1, 2.6, 2.92]
+    for a, b in zip(good, good[1:]):
+        f.line(px(a), py(L(a)), px(b), py(L(b)), cls='sa', arrow='aa')
+    for w in good:
+        f.circle(px(w), py(L(w)), 5, cls='acc s')
+    f.text(px(1) - 10, py(L(1)) + 2, 'w = 1 から開始', cls='t-xs', anchor='end')
+    f.text(px(2.1), py(12), '2.6 → 2.92', cls='t-xs acc b', anchor='start')
+
+    # η = 0.3
+    bad = [1, 5.8, -0.92]
+    for a, b in zip(bad, bad[1:]):
+        f.line(px(a), py(L(a)), px(b), py(L(b)), cls='sm dash', arrow='am')
+    for w in bad[1:]:
+        f.circle(px(w), py(L(w)), 5, cls='bg s')
+    f.text(px(5.8) + 10, py(L(5.8)), '5.8（飛び越えた）', cls='t-xs', anchor='start')
+    f.text(px(-0.92) + 10, py(L(-0.92)) - 4, '−0.92（さらに高い）', cls='t-xs', anchor='start')
+
+    # 凡例
+    f.line(470, 84, 506, 84, cls='sa')
+    f.text(514, 84, 'η = 0.1：谷底へ近づく', cls='t-xs', anchor='start')
+    f.line(470, 106, 506, 106, cls='sm dash')
+    f.text(514, 106, 'η = 0.3：行き過ぎて発散', cls='t-xs', anchor='start')
+
+    f.text(360, 412, '勾配と逆向きに、学習率 η の幅だけ動かす：  w ← w − η × dL/dw',
            cls='t-s b')
-    f.text(360, 362, 'RNN のように前から順に処理する必要がない。これが大規模化を可能にした',
+    f.text(360, 436, '小さすぎると遅い。大きすぎると谷を飛び越えて、振動・発散する',
            cls='t-xs lbl')
-    f.text(360, 386, '（順序の情報は位置エンコーディングで別に与える）', cls='t-xs lbl')
     return f
 
 
 def f1304():
-    """エージェントの動作ループ"""
-    f = Fig(720, 440)
-    cx, cy, r = 280, 210, 108
-    steps = [('観測', -90), ('計画', -10), ('行動', 90), ('結果を見る', 190)]
-    for name, ang in steps:
-        a = math.radians(ang)
-        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
-        f.circle(x, y, 44, cls='tint s')
-        f.text(x, y, name, cls='t-s b')
-    for a0, a1 in [(-90, -10), (-10, 90), (90, 190), (190, 270)]:
-        s, e = math.radians(a0 + 26), math.radians(a1 - 26)
-        f.path(f'M{cx + r * math.cos(s):.1f},{cy + r * math.sin(s):.1f} '
-               f'A{r},{r} 0 0 1 {cx + r * math.cos(e):.1f},{cy + r * math.sin(e):.1f}',
-               cls='sa', arrow='aa')
-    f.circle(cx, cy, 40, cls='accT s')
-    f.text(cx, cy, 'LLM', cls='b')
+    """過学習の学習曲線"""
+    f = Fig(700, 400)
+    X0, X1, Y0, Y1 = 80, 640, 320, 50
+    stop = 0.42
 
-    # ツール
-    tools = ['検索', 'コード実行', 'ファイル操作', 'API 呼び出し']
-    for i, t in enumerate(tools):
-        f.box(500, 70 + i * 56, 150, 40, [t], cls='tint2 s', tcls='t-xs')
-        f.arrow(396, 250, 496, 90 + i * 56, cls='sm', marker='am')
-    f.text(575, 46, 'ツール', cls='t-s b')
+    def px(t):
+        return X0 + t * (X1 - X0)
 
-    # 記憶
-    f.box(40, 180, 110, 56, ['記憶'], cls='tint s', tcls='t-s')
-    f.arrow(150, 200, 166, 200, cls='sm', marker='am')
-    f.arrow(166, 220, 150, 220, cls='sm', marker='am')
+    def py(e):
+        return Y0 - e * (Y0 - Y1)
 
-    # 人間の承認
-    f.rect(180, 348, 340, 42, cls='accT s', rx=6)
-    f.text(350, 369, '人間による承認（不可逆な操作の前に必ず）', cls='t-s b')
-    f.arrow(280, 322, 280, 344, cls='sa')
+    def train(t):
+        return 0.08 + 0.82 * math.exp(-4.2 * t)
 
-    f.text(360, 416, 'ツール利用が LLM の弱点を補う。ただし行動するがゆえに、'
-                     '誤りが取り返しのつかない結果になりうる', cls='t-xs b')
+    def val(t):
+        return 0.24 + 0.66 * math.exp(-4.2 * t) + 0.55 * max(0.0, t - stop) ** 1.6
+
+    f.rect(px(stop), Y1, X1 - px(stop), Y0 - Y1, cls='tint')
+    f.text((px(stop) + X1) / 2, Y1 + 22, '過学習', cls='t-s b')
+    f.text((px(stop) + X1) / 2, Y1 + 42, '訓練データの暗記が進むだけ', cls='t-xs lbl')
+    f.arrow(X0, Y0, X1 + 14, Y0, cls='sm', marker='am')
+    f.arrow(X0, Y0, X0, Y1 - 14, cls='sm', marker='am')
+    f.text(X1 + 14, Y0 + 20, '学習の進行（エポック）', cls='t-xs lbl', anchor='end')
+    f.text(X0 - 10, Y1 - 14, '誤差', cls='t-xs lbl', anchor='end')
+
+    for fn, cls in [(train, 's'), (val, 'sa')]:
+        pts = [f'{px(i / 100):.1f},{py(fn(i / 100)):.1f}' for i in range(0, 101)]
+        f.path('M' + ' L'.join(pts), cls=cls)
+    f.text(px(0.98), py(train(0.98)) + 16, '訓練データでの誤差', cls='t-xs', anchor='end')
+    f.text(px(0.98), py(val(0.98)) - 14, '検証データでの誤差', cls='t-xs acc b', anchor='end')
+
+    f.line(px(stop), Y1, px(stop), Y0, cls='sm dash')
+    f.text(px(stop) - 6, Y0 - 40, 'ここで止める', cls='t-xs b', anchor='end')
+    f.text(px(stop) - 6, Y0 - 24, '（早期終了）', cls='t-xs lbl', anchor='end')
+
+    f.text(350, 356, '訓練データの誤差は下がり続けても、未知のデータでの誤差は途中から上がる',
+           cls='t-s b')
+    f.text(350, 380, '評価は必ず学習に使っていないデータで行う', cls='t-xs lbl')
+    return f
+
+
+def f1305():
+    """1層の計算は行列の掛け算"""
+    f = Fig(700, 420)
+    c = 40                                       # マス目の大きさ
+    # y
+    yx, yy = 90, 110
+    f.text(yx + c / 2, yy - 22, 'y（出力）', cls='t-s b')
+    for i in range(3):
+        f.box(yx, yy + i * c, c, c, [f'y{"₁₂₃"[i]}'], cls='accT s' if i == 0 else 'tint s',
+              tcls='t-s')
+    f.text(yx + c + 30, yy + 1.5 * c, '=', cls='t-xl b')
+    # W
+    wx, wy = 200, 110
+    f.text(wx + 2 * c, wy - 22, 'W（重み、3行 × 4列）', cls='t-s b')
+    for r in range(3):
+        for k in range(4):
+            f.box(wx + k * c, wy + r * c, c, c, [f'w{"₁₂₃"[r]}{"₁₂₃₄"[k]}'],
+                  cls='accT s' if r == 0 else 'bg s', tcls='t-xs')
+    f.text(wx + 4 * c + 26, wy + 1.5 * c, '×', cls='t-xl b')
+    # x
+    xx, xy = 410, 90
+    f.text(xx + c / 2, xy - 22, 'x（入力）', cls='t-s b')
+    for i in range(4):
+        f.box(xx, xy + i * c, c, c, [f'x{"₁₂₃₄"[i]}'], cls='accT s', tcls='t-s')
+
+    # 吹き出し
+    f.rect(480, 120, 200, 92, cls='none sm dash', rx=6)
+    f.lines(580, 140, ['y₁ = w₁₁x₁ + w₁₂x₂', '      + w₁₃x₃ + w₁₄x₄',
+                       ('掛けて足す × 4回', 'acc b')], cls='t-xs', lh=20)
+    f.line(wx + 4 * c, wy + c / 2, 480, 150, cls='sm dot')
+
+    f.text(350, 300, '出力 3 × 入力 4 = 12回の積和。各行の計算は互いに独立で、一斉にできる',
+           cls='t-s b')
+    f.text(350, 330, '入力 n・出力 n の層なら、データ1件で n² 回。n 件まとめれば n³ 回（行列 × 行列）',
+           cls='t-xs')
+    f.text(350, 358, '深層学習の計算は、ほぼ全部がこの形をしている。だから GPU と専用回路が効く',
+           cls='t-xs lbl')
     return f
 
 
 FIGURES = {
     '12-01': f1201, '12-02': f1202, '12-03': f1203,
     '13-01': f1301, '13-02': f1302, '13-03': f1303, '13-04': f1304,
+    '13-05': f1305,
 }

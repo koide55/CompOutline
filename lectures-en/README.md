@@ -3,12 +3,12 @@
 English translation of the lecture notes for the Kyushu University undergraduate
 course *An Outline of Computer Systems* (コンピュータシステム通論).
 
-90 minutes × 13 sessions, running as a single thread from the principles of
+90 minutes × 16 sessions, running as a single thread from the principles of
 computation (the Turing machine) to large language models and agentic AI.
 
 **日本語版はこちら → [../README.md](../README.md)**
 
-## The thirteen sessions
+## The sixteen sessions
 
 | № | Title | Question for today |
 | ---: | --- | --- |
@@ -24,7 +24,10 @@ computation (the Turing machine) to large language models and agentic AI.
 | 10 | [The Internet and the Web](10-internet-and-web.md) | Over a path that may lose things, how do we exchange anything reliably, and safely, with a party of whom we know only the name? |
 | 11 | [Databases and Data Processing](11-databases.md) | How do we accumulate data without breaking it and without contradiction? |
 | 12 | [Information Security](12-information-security.md) | How do we trust a party whose face we cannot see? |
-| 13 | [From Machine Learning to LLMs and Agentic AI](13-machine-learning-llm-agents.md) | What kind of computation is it when a machine "learns"? |
+| 13 | [Machine Learning and Deep Learning](13-machine-learning.md) | What kind of computation is it when a machine "learns"? |
+| 14 | [Large Language Models](14-large-language-models.md) | Why does a computation that only "guesses the next token" appear able to handle language? And where does it go wrong? |
+| 15 | [Agentic AI and the Frontier of AI](15-agentic-ai-and-frontier.md) | When an AI that only answered begins to "act", what changes about it as a computer system? |
+| 16 | [Summary of the Course: Answering the Questions from Your Portfolios](16-summary-and-portfolio-qa.md) | How did what we learned in sixteen sessions join up into a single thread? |
 
 Each session follows the shape: learning goals → time allocation → body →
 exercises → summary. The body carries both the **specification** of each figure (as
@@ -33,7 +36,7 @@ the intent is not lost if a figure is ever redrawn.
 
 ## Notes on this translation
 
-- **The figures are shared with the Japanese edition.** All 60 figures
+- **The figures are shared with the Japanese edition.** All 70 figures
   (`../figures/fig-NN-MM.svg`) carry Japanese labels. The caption above each figure
   translates what it shows, so the notes can be read without reading the figure's
   own text.
@@ -47,15 +50,16 @@ the intent is not lost if a figure is ever redrawn.
 
 ## The single thread
 
-The same ideas recur through the thirteen sessions in different guises. Lecture 13
-gathers them into six:
+The same ideas recur through the sixteen sessions in different guises. Lecture 16
+gathers them into seven:
 
 1. **Abstraction and layering** — each layer works without knowing the one below
 2. **Interpose a mapping and show an illusion** — virtual memory, SSD translation, file systems, DNS, NAT, virtualisation
-3. **Locality and hierarchical caching** — put what is used often close by, at every scale
-4. **Put the cleverness at the endpoints** — TCP's reliability and congestion control
+3. **Locality and hierarchical caching** — put what is used often close by, at every scale, down to an LLM's KV cache
+4. **Put the cleverness at the endpoints, and stop things at checkpoints** — TCP's reliability and congestion control; system calls; an agent's host approving tool calls
 5. **The boundary between data and code** — the power and the peril of the von Neumann architecture, from buffer overflow to prompt injection
-6. **Know the limits and work around them** — the halting problem, NP-completeness, Amdahl's law, the CAP theorem
+6. **Know the limits and work around them** — the halting problem, NP-completeness, Amdahl's law, the CAP theorem, hallucination
+7. **Scale changes quality** — Moore's law, scaling laws, training compute, and the problems that appear only at scale
 
 ## Source and licence
 

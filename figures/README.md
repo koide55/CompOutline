@@ -40,7 +40,7 @@ python3 tools/collect_figures.py
 | グラフ・プロット | 同上（軸や曲線も `svgkit.py` の部品で描く） |
 | 表で足りるもの | 図にせず本文の表にする |
 
-**全60点が `tools/figs/*.py` の1本道で生成される。** 手で書いた SVG も、
+**全70点が `tools/figs/*.py` の1本道で生成される。** 手で書いた SVG も、
 Mermaid などの外部記法も混ぜていない。共通のスタイルと描画部品は
 `tools/svgkit.py` にあり、配色や線の太さの変更はそこ1箇所で全点に効く。
 
@@ -50,6 +50,7 @@ Mermaid などの外部記法も混ぜていない。共通のスタイルと描
 | `tools/figs/lec05_08.py` | 第5〜8回 |
 | `tools/figs/lec09_11.py` | 第9〜11回 |
 | `tools/figs/lec12_13.py` | 第12〜13回 |
+| `tools/figs/lec14_16.py` | 第14〜16回 |
 
 ```bash
 python3 tools/build_figures.py     # 全点を figures/ に書き出す

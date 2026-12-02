@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img"><style>
+svg { font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; }
+/* 線のクラスを先に置く。fill: none を持たせているのは、線だけの図形が
+   既定の黒で塗られないようにするため。ただしこれを塗りのクラスより
+   後に書くと、同じ詳細度なので後勝ちで cls='tint2 s' の塗りが消える。
+   実際そうなっており、全図で塗りが出ていなかった（2026-09-22 に修正）。 */
+.s    { stroke: #16191d; stroke-width: 1.6; fill: none; }
+.s2   { stroke: #16191d; stroke-width: 2.6; fill: none; }
+.sm   { stroke: #5f6672; stroke-width: 1.2; fill: none; }
+.sa   { stroke: #0b5cad; stroke-width: 2.2; fill: none; }
+.dash { stroke-dasharray: 5 4; }
+.dot  { stroke-dasharray: 1.5 3; }
+/* 塗りのクラス。線のクラスより後に置くことで cls='tint2 s' が塗られる */
+.bg   { fill: #ffffff; }
+.ink  { fill: #16191d; }
+.mut  { fill: #5f6672; }
+.tint { fill: #eef1f5; }
+.tint2{ fill: #dde4ec; }
+.acc  { fill: #0b5cad; }
+.accT { fill: #d9e6f4; }
+.none { fill: none; }
+text  { fill: #16191d; font-size: 14px; }
+.t-s  { font-size: 12px; }
+.t-xs { font-size: 10.5px; }
+.t-l  { font-size: 17px; }
+.t-xl { font-size: 21px; }
+.b    { font-weight: 700; }
+.i    { font-style: italic; }
+.m    { font-family: "SF Mono", Menlo, Consolas, monospace; }
+.lbl  { fill: #5f6672; }
+@media (prefers-color-scheme: dark) {
+  .bg   { fill: #14171b; }
+  .ink  { fill: #e8ebef; }
+  .mut  { fill: #9aa3b0; }
+  .tint { fill: #232830; }
+  .tint2{ fill: #2e343d; }
+  .acc  { fill: #6ab0f3; }
+  .accT { fill: #1e2c3c; }
+  .s, .s2 { stroke: #e8ebef; }
+  .sm   { stroke: #9aa3b0; }
+  .sa   { stroke: #6ab0f3; }
+  text  { fill: #e8ebef; }
+  .lbl  { fill: #9aa3b0; }
+}
+</style>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ink"/></marker>
+ <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+ <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mut"/></marker>
+ <marker id="o" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+   <circle cx="5" cy="5" r="3.5" class="bg s"/></marker>
+</defs>
+<rect width="720" height="360" class="bg"/><rect x="30" y="110" width="160" height="150" rx="6" class="accT s"/><text x="110.0" y="132" text-anchor="middle" dominant-baseline="middle" class="t-s b">① 事前学習</text><text x="110.0" y="160" text-anchor="middle" dominant-baseline="middle" class="t-xs">次のトークンを当てる</text><text x="110.0" y="177" text-anchor="middle" dominant-baseline="middle" class="t-xs">大量のテキスト</text><text x="110.0" y="194" text-anchor="middle" dominant-baseline="middle" class="t-xs">（自己教師あり）</text><rect x="210" y="130" width="150" height="110" rx="6" class="tint s"/><text x="285.0" y="152" text-anchor="middle" dominant-baseline="middle" class="t-s b">② 指示への適応</text><text x="285.0" y="180" text-anchor="middle" dominant-baseline="middle" class="t-xs">指示と応答の例を</text><text x="285.0" y="197" text-anchor="middle" dominant-baseline="middle" class="t-xs">真似る</text><rect x="380" y="130" width="150" height="110" rx="6" class="tint s"/><text x="455.0" y="152" text-anchor="middle" dominant-baseline="middle" class="t-s b">③ 選好による調整</text><text x="455.0" y="180" text-anchor="middle" dominant-baseline="middle" class="t-xs">人間が好む応答を</text><text x="455.0" y="197" text-anchor="middle" dominant-baseline="middle" class="t-xs">選ぶ</text><rect x="550" y="130" width="150" height="110" rx="6" class="tint s"/><text x="625.0" y="152" text-anchor="middle" dominant-baseline="middle" class="t-s b">④ 推論の強化学習</text><text x="625.0" y="180" text-anchor="middle" dominant-baseline="middle" class="t-xs">答えを検証できる</text><text x="625.0" y="197" text-anchor="middle" dominant-baseline="middle" class="t-xs">問題で考え方を鍛える</text><line x1="190" y1="185" x2="206" y2="185" class="sa" marker-end="url(#aa)"/><line x1="360" y1="185" x2="376" y2="185" class="sa" marker-end="url(#aa)"/><line x1="530" y1="185" x2="546" y2="185" class="sa" marker-end="url(#aa)"/><text x="110" y="244" text-anchor="middle" dominant-baseline="middle" class="t-xs acc b">計算量の大部分はここ</text><path d="M210,112 L210,100 L700,100 L700,112" class="sm"/><text x="455" y="86" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">事後学習（ポストトレーニング）— 対話の相手として振る舞えるようにする</text><text x="110" y="86" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">文章の続きを書く機械</text><text x="360" y="300" text-anchor="middle" dominant-baseline="middle" class="t-xs">④ は 2024年ごろから。数学の答えやプログラムのテストのように、正しさを機械的に確かめられる分野で効く</text><text x="360" y="326" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">「次のトークンを当てる」を極めると、文法・事実・文脈の構造を内部に獲得せざるを得ない</text></svg>
