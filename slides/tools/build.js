@@ -4,7 +4,7 @@ const path = require('path');
 const { Deck, warnings } = require('./kit');
 
 const want = process.argv.slice(2).map((v) => parseInt(v, 10));
-const nums = want.length ? want : Array.from({ length: 13 }, (_, i) => i + 1);
+const nums = want.length ? want : Array.from({ length: 16 }, (_, i) => i + 1);
 
 (async () => {
   for (const n of nums) {
