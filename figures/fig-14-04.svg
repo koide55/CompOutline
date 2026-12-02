@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img"><style>
+svg { font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; }
+/* 線のクラスを先に置く。fill: none を持たせているのは、線だけの図形が
+   既定の黒で塗られないようにするため。ただしこれを塗りのクラスより
+   後に書くと、同じ詳細度なので後勝ちで cls='tint2 s' の塗りが消える。
+   実際そうなっており、全図で塗りが出ていなかった（2026-09-22 に修正）。 */
+.s    { stroke: #16191d; stroke-width: 1.6; fill: none; }
+.s2   { stroke: #16191d; stroke-width: 2.6; fill: none; }
+.sm   { stroke: #5f6672; stroke-width: 1.2; fill: none; }
+.sa   { stroke: #0b5cad; stroke-width: 2.2; fill: none; }
+.dash { stroke-dasharray: 5 4; }
+.dot  { stroke-dasharray: 1.5 3; }
+/* 塗りのクラス。線のクラスより後に置くことで cls='tint2 s' が塗られる */
+.bg   { fill: #ffffff; }
+.ink  { fill: #16191d; }
+.mut  { fill: #5f6672; }
+.tint { fill: #eef1f5; }
+.tint2{ fill: #dde4ec; }
+.acc  { fill: #0b5cad; }
+.accT { fill: #d9e6f4; }
+.none { fill: none; }
+text  { fill: #16191d; font-size: 14px; }
+.t-s  { font-size: 12px; }
+.t-xs { font-size: 10.5px; }
+.t-l  { font-size: 17px; }
+.t-xl { font-size: 21px; }
+.b    { font-weight: 700; }
+.i    { font-style: italic; }
+.m    { font-family: "SF Mono", Menlo, Consolas, monospace; }
+.lbl  { fill: #5f6672; }
+@media (prefers-color-scheme: dark) {
+  .bg   { fill: #14171b; }
+  .ink  { fill: #e8ebef; }
+  .mut  { fill: #9aa3b0; }
+  .tint { fill: #232830; }
+  .tint2{ fill: #2e343d; }
+  .acc  { fill: #6ab0f3; }
+  .accT { fill: #1e2c3c; }
+  .s, .s2 { stroke: #e8ebef; }
+  .sm   { stroke: #9aa3b0; }
+  .sa   { stroke: #6ab0f3; }
+  text  { fill: #e8ebef; }
+  .lbl  { fill: #9aa3b0; }
+}
+</style>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ink"/></marker>
+ <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+ <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mut"/></marker>
+ <marker id="o" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+   <circle cx="5" cy="5" r="3.5" class="bg s"/></marker>
+</defs>
+<rect width="720" height="380" class="bg"/><text x="30" y="40" text-anchor="start" dominant-baseline="middle" class="t-xs lbl">事前に一度だけ</text><rect x="30" y="56" width="130" height="50" class="tint s"/><text x="95.0" y="81.0" text-anchor="middle" dominant-baseline="middle" class="t-s">文書の集まり</text><line x1="160" y1="81" x2="206" y2="81" class="sm" marker-end="url(#am)"/><rect x="210" y="56" width="110" height="50" class="bg s"/><text x="265.0" y="81.0" text-anchor="middle" dominant-baseline="middle" class="t-s">埋め込み</text><line x1="320" y1="81" x2="366" y2="81" class="sm" marker-end="url(#am)"/><rect x="370" y="50" width="150" height="62" class="tint2 s"/><text x="445.0" y="73.0" text-anchor="middle" dominant-baseline="middle" class="t-s">ベクトルDB</text><text x="445.0" y="89.0" text-anchor="middle" dominant-baseline="middle" class="t-s">（第11回）</text><text x="30" y="168" text-anchor="start" dominant-baseline="middle" class="t-xs lbl">質問のたびに</text><rect x="30" y="184" width="100" height="50" class="tint s"/><text x="80.0" y="209.0" text-anchor="middle" dominant-baseline="middle" class="t-s">質問</text><line x1="130" y1="209" x2="166" y2="209" class="s" marker-end="url(#a)"/><rect x="170" y="184" width="100" height="50" class="bg s"/><text x="220.0" y="209.0" text-anchor="middle" dominant-baseline="middle" class="t-s">埋め込み</text><line x1="270" y1="209" x2="366" y2="209" class="s" marker-end="url(#a)"/><text x="318" y="196" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">近いものを</text><text x="318" y="226" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">探す</text><line x1="445" y1="112" x2="445" y2="180" class="sa" marker-end="url(#aa)"/><rect x="370" y="184" width="150" height="50" class="accT s2"/><text x="445.0" y="209.0" text-anchor="middle" dominant-baseline="middle" class="t-xs b">質問 ＋ 見つかった文書</text><text x="445" y="252" text-anchor="middle" dominant-baseline="middle" class="t-xs acc b">ここで初めて LLM に渡る</text><line x1="520" y1="209" x2="556" y2="209" class="s" marker-end="url(#a)"/><rect x="560" y="184" width="60" height="50" class="tint2 s"/><text x="590.0" y="209.0" text-anchor="middle" dominant-baseline="middle" class="b">LLM</text><line x1="620" y1="209" x2="646" y2="209" class="s" marker-end="url(#a)"/><rect x="650" y="172" width="60" height="74" class="tint s"/><text x="680.0" y="193.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">根拠</text><text x="680.0" y="209.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">つきの</text><text x="680.0" y="225.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">回答</text><text x="360" y="304" text-anchor="middle" dominant-baseline="middle" class="t-s b">モデルを学習し直さずに、最新の文書や社内文書に基づいて答えさせられる</text><text x="360" y="330" text-anchor="middle" dominant-baseline="middle" class="t-xs">ただし、間違った文書・古い文書を拾えば、それに基づいて自信ありげに間違える</text><text x="360" y="354" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">RAG は誤りを減らすが、検証の必要をなくすわけではない</text></svg>

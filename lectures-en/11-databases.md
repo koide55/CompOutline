@@ -485,7 +485,7 @@ computing the distance to every item**. So in practice **approximate
 nearest-neighbour search** is used, returning "very nearly the closest" quickly.
 Lecture 2's "give up the exact solution and turn to approximation" appears here too.
 
-**The RAG of Lecture 13 stands on this.**
+**The RAG of Lecture 14 stands on this.**
 
 1. Convert the whole of an internal document set into vectors and store them in advance
 2. When a question arrives, convert the question into a vector too
@@ -593,7 +593,7 @@ A. (a) A bank balance enquiry (b) The number of "likes" on social media
 - NoSQL is an option chosen according to use, not a matter of superiority
 - Vector search looks not for "do the values match" but "is the meaning close". In
   high dimensions the exact nearest neighbour is given up for an approximation. The
-  RAG of Lecture 13 stands on this
+  RAG of Lecture 14 stands on this
 
 **Next time**: we can now accumulate data. So how do we protect it — and how do we
 trust a party whose face we cannot see?

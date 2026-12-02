@@ -1,4 +1,4 @@
-// スライドの体裁。13回ぶんの見た目をここ1箇所で決める。
+// スライドの体裁。16回ぶんの見た目をここ1箇所で決める。
 // 各回は decks/lecNN.js に「何を並べるか」だけを書き、配置はここが引き受ける。
 const PptxGenJS = require('pptxgenjs');
 const path = require('path');
@@ -194,7 +194,8 @@ class Deck {
       fontFace: JA, fontSize: 17, color: C.dim, charSpacing: 2, margin: 0,
     });
     const t = `第${sp.no}回　${sp.title}`;
-    const tsize = t.length > 15 ? 34 : (t.length > 12 ? 38 : 44);
+    // 22字を超える題（第16回）は 34pt だと2行に折り返すので、もう一段下げる
+    const tsize = t.length > 22 ? 30 : (t.length > 15 ? 34 : (t.length > 12 ? 38 : 44));
     s.addText(t, {
       x: 0.9, y: 2.6, w: 11.6, h: 1.2,
       fontFace: JA, fontSize: tsize, bold: true, color: C.paper, margin: 0,

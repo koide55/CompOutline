@@ -1,4 +1,4 @@
-// 自動採点に載せる19問の「解答欄」の定義。
+// 自動採点に載せる25問の「解答欄」の定義。
 //
 // 設問の文章はここに持たない。lectures/*.md から抜き出して使う
 // （docs/curriculum.md の単一ソース方針。文面を直すのはノート側だけでよい）。
@@ -112,6 +112,51 @@ export const questions = [
   { id: '12-2', name: '必要な鍵の数', part: 'n=1000 のときの鍵の数のみ', blanks: [
     { label: '共通鍵暗号', type: 'num', answer: 499500, tol: 0, unit: '個' },
     { label: '公開鍵暗号', type: 'num', answer: 2000, tol: 0, unit: '個' },
+  ]},
+
+  { id: '13-2', name: '勾配降下法を手で回す', blanks: [
+    { label: '(a) w = 0 での勾配 dL/dw', type: 'num', answer: -36, tol: 0.01 },
+    { label: '(b) 1ステップ後の w', type: 'num', answer: 1.8, tol: 0.005 },
+    { label: '(c) 2ステップ後の w', type: 'num', answer: 1.98, tol: 0.005 },
+  ]},
+
+  { id: '13-3', name: '学習率が大きすぎるとき', part: '1ステップ後と2ステップ後の w のみ',
+    blanks: [
+      { label: '1ステップ後の w', type: 'num', answer: 5.8, tol: 0.005 },
+      { label: '2ステップ後の w', type: 'num', answer: -0.92, tol: 0.005 },
+    ]},
+
+  // 概算を求めているので、許容誤差は数%取る
+  { id: '13-5', name: '学習の計算量と時間', blanks: [
+    { label: '学習の計算量（単位は 10²¹ FLOP）', type: 'num', answer: 1.8, tol: 0.05 },
+    { label: 'GPU 100台でかかる時間', type: 'num', answer: 12.5, tol: 0.3, unit: '時間' },
+  ]},
+
+  { id: '14-4', name: '文脈長と自己注意の計算量', blanks: [
+    { label: '(a) 注意の組の数は何倍か', type: 'num', answer: 64, tol: 0, unit: '倍' },
+    { label: '(b) 文脈長を2倍にしたとき', type: 'num', answer: 4, tol: 0, unit: '倍' },
+  ]},
+
+  { id: '14-6', name: '手元の PC での生成速度', blanks: [
+    { label: '(a) 16ビットのときの大きさ', type: 'num', answer: 16, tol: 0.1, unit: 'GB' },
+    { label: '(b) 4ビットのときの大きさ', type: 'num', answer: 4, tol: 0.05, unit: 'GB' },
+    { label: '(c) 毎秒のトークン数の上限', type: 'num', answer: 25, tol: 0.5, unit: 'トークン/秒' },
+  ]},
+
+  { id: '15-4', name: '誤りの積み重なり', blanks: [
+    { label: '(a) p = 0.95、n = 10', type: 'num', answer: 0.599, tol: 0.001 },
+    { label: '(b) p = 0.95、n = 20', type: 'num', answer: 0.358, tol: 0.001 },
+    { label: '(c) n = 20 で 50% 以上に必要な p', type: 'num', answer: 0.966, tol: 0.001 },
+  ]},
+
+  { id: '15-6', name: '7か月ごとに倍', part: '(a) のみ', blanks: [
+    { label: '(a) 42か月後には何倍か', type: 'num', answer: 64, tol: 0, unit: '倍' },
+  ]},
+
+  { id: '16-2', name: 'クロックで数える待ち時間', blanks: [
+    { label: '(a) 1クロック', type: 'num', answer: 0.333, tol: 0.002, unit: 'ns' },
+    { label: '(b) DRAM アクセス1回', type: 'num', answer: 300, tol: 1, unit: 'クロック' },
+    { label: '(c) 通信1往復（単位は億クロック）', type: 'num', answer: 3, tol: 0.01, unit: '億クロック' },
   ]},
 ];
 

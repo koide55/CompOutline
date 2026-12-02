@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" width="700" height="420" role="img"><style>
+svg { font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; }
+/* 線のクラスを先に置く。fill: none を持たせているのは、線だけの図形が
+   既定の黒で塗られないようにするため。ただしこれを塗りのクラスより
+   後に書くと、同じ詳細度なので後勝ちで cls='tint2 s' の塗りが消える。
+   実際そうなっており、全図で塗りが出ていなかった（2026-09-22 に修正）。 */
+.s    { stroke: #16191d; stroke-width: 1.6; fill: none; }
+.s2   { stroke: #16191d; stroke-width: 2.6; fill: none; }
+.sm   { stroke: #5f6672; stroke-width: 1.2; fill: none; }
+.sa   { stroke: #0b5cad; stroke-width: 2.2; fill: none; }
+.dash { stroke-dasharray: 5 4; }
+.dot  { stroke-dasharray: 1.5 3; }
+/* 塗りのクラス。線のクラスより後に置くことで cls='tint2 s' が塗られる */
+.bg   { fill: #ffffff; }
+.ink  { fill: #16191d; }
+.mut  { fill: #5f6672; }
+.tint { fill: #eef1f5; }
+.tint2{ fill: #dde4ec; }
+.acc  { fill: #0b5cad; }
+.accT { fill: #d9e6f4; }
+.none { fill: none; }
+text  { fill: #16191d; font-size: 14px; }
+.t-s  { font-size: 12px; }
+.t-xs { font-size: 10.5px; }
+.t-l  { font-size: 17px; }
+.t-xl { font-size: 21px; }
+.b    { font-weight: 700; }
+.i    { font-style: italic; }
+.m    { font-family: "SF Mono", Menlo, Consolas, monospace; }
+.lbl  { fill: #5f6672; }
+@media (prefers-color-scheme: dark) {
+  .bg   { fill: #14171b; }
+  .ink  { fill: #e8ebef; }
+  .mut  { fill: #9aa3b0; }
+  .tint { fill: #232830; }
+  .tint2{ fill: #2e343d; }
+  .acc  { fill: #6ab0f3; }
+  .accT { fill: #1e2c3c; }
+  .s, .s2 { stroke: #e8ebef; }
+  .sm   { stroke: #9aa3b0; }
+  .sa   { stroke: #6ab0f3; }
+  text  { fill: #e8ebef; }
+  .lbl  { fill: #9aa3b0; }
+}
+</style>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ink"/></marker>
+ <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+ <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mut"/></marker>
+ <marker id="o" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+   <circle cx="5" cy="5" r="3.5" class="bg s"/></marker>
+</defs>
+<rect width="700" height="420" class="bg"/><text x="110.0" y="88" text-anchor="middle" dominant-baseline="middle" class="t-s b">y（出力）</text><rect x="90" y="110" width="40" height="40" class="accT s"/><text x="110.0" y="130.0" text-anchor="middle" dominant-baseline="middle" class="t-s">y₁</text><rect x="90" y="150" width="40" height="40" class="tint s"/><text x="110.0" y="170.0" text-anchor="middle" dominant-baseline="middle" class="t-s">y₂</text><rect x="90" y="190" width="40" height="40" class="tint s"/><text x="110.0" y="210.0" text-anchor="middle" dominant-baseline="middle" class="t-s">y₃</text><text x="160" y="170.0" text-anchor="middle" dominant-baseline="middle" class="t-xl b">=</text><text x="280" y="88" text-anchor="middle" dominant-baseline="middle" class="t-s b">W（重み、3行 × 4列）</text><rect x="200" y="110" width="40" height="40" class="accT s"/><text x="220.0" y="130.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">w₁₁</text><rect x="240" y="110" width="40" height="40" class="accT s"/><text x="260.0" y="130.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">w₁₂</text><rect x="280" y="110" width="40" height="40" class="accT s"/><text x="300.0" y="130.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">w₁₃</text><rect x="320" y="110" width="40" height="40" class="accT s"/><text x="340.0" y="130.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">w₁₄</text><rect x="200" y="150" width="40" height="40" class="bg s"/><text x="220.0" y="170.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">w₂₁</text><rect x="240" y="150" width="40" height="40" class="bg s"/><text x="260.0" y="170.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">w₂₂</text><rect x="280" y="150" width="40" height="40" class="bg s"/><text x="300.0" y="170.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">w₂₃</text><rect x="320" y="150" width="40" height="40" class="bg s"/><text x="340.0" y="170.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">w₂₄</text><rect x="200" y="190" width="40" height="40" class="bg s"/><text x="220.0" y="210.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">w₃₁</text><rect x="240" y="190" width="40" height="40" class="bg s"/><text x="260.0" y="210.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">w₃₂</text><rect x="280" y="190" width="40" height="40" class="bg s"/><text x="300.0" y="210.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">w₃₃</text><rect x="320" y="190" width="40" height="40" class="bg s"/><text x="340.0" y="210.0" text-anchor="middle" dominant-baseline="middle" class="t-xs">w₃₄</text><text x="386" y="170.0" text-anchor="middle" dominant-baseline="middle" class="t-xl b">×</text><text x="430.0" y="68" text-anchor="middle" dominant-baseline="middle" class="t-s b">x（入力）</text><rect x="410" y="90" width="40" height="40" class="accT s"/><text x="430.0" y="110.0" text-anchor="middle" dominant-baseline="middle" class="t-s">x₁</text><rect x="410" y="130" width="40" height="40" class="accT s"/><text x="430.0" y="150.0" text-anchor="middle" dominant-baseline="middle" class="t-s">x₂</text><rect x="410" y="170" width="40" height="40" class="accT s"/><text x="430.0" y="190.0" text-anchor="middle" dominant-baseline="middle" class="t-s">x₃</text><rect x="410" y="210" width="40" height="40" class="accT s"/><text x="430.0" y="230.0" text-anchor="middle" dominant-baseline="middle" class="t-s">x₄</text><rect x="480" y="120" width="200" height="92" rx="6" class="none sm dash"/><text x="580" y="140" text-anchor="middle" dominant-baseline="middle" class="t-xs">y₁ = w₁₁x₁ + w₁₂x₂</text><text x="580" y="160" text-anchor="middle" dominant-baseline="middle" class="t-xs">      + w₁₃x₃ + w₁₄x₄</text><text x="580" y="180" text-anchor="middle" dominant-baseline="middle" class="t-xs acc b">掛けて足す × 4回</text><line x1="360" y1="130.0" x2="480" y2="150" class="sm dot"/><text x="350" y="300" text-anchor="middle" dominant-baseline="middle" class="t-s b">出力 3 × 入力 4 = 12回の積和。各行の計算は互いに独立で、一斉にできる</text><text x="350" y="330" text-anchor="middle" dominant-baseline="middle" class="t-xs">入力 n・出力 n の層なら、データ1件で n² 回。n 件まとめれば n³ 回（行列 × 行列）</text><text x="350" y="358" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">深層学習の計算は、ほぼ全部がこの形をしている。だから GPU と専用回路が効く</text></svg>

@@ -16,7 +16,7 @@
 **AI は点数をつけない。成績は教員が判断する。**
 
 AI がするのは、対話の記録と、教員が短時間で判断するための前処理だけである。
-理由は第13回で扱うとおり、LLM の評価には再現性・公平性・説明責任の問題があり、
+理由は第14・15回で扱うとおり、LLM の評価には再現性・公平性・説明責任の問題があり、
 不利益処分の根拠にはできないため。学生にも明示する。
 
 ## 構成
@@ -24,7 +24,7 @@ AI がするのは、対話の記録と、教員が短時間で判断するた�
 | パス | 内容 |
 | --- | --- |
 | `lectures/lecNN.py` | 各回の内容（何を問うか） |
-| `tools/kit.py` | 共通骨格（どう問うか）。13回ぶんの体裁をここで決める |
+| `tools/kit.py` | 共通骨格（どう問うか）。16回ぶんの体裁をここで決める |
 | `tools/build.py` | シナリオを書き出す。JSON を直接編集しない |
 | `tools/check.py` | シナリオを機械的に検査する |
 | `tools/dryrun.py` | 対話ログから所見を作る。学生に配る前の確認用 |
@@ -32,7 +32,7 @@ AI がするのは、対話の記録と、教員が短時間で判断するた�
 | `scenarios/lecNN.json` | 書き出されたシナリオ（arena の形式） |
 | `samples/` | 動作確認用の見本対話 |
 
-内容と体裁を分けてあるので、**体裁の変更は `kit.py` を1箇所直せば全13回に効く。**
+内容と体裁を分けてあるので、**体裁の変更は `kit.py` を1箇所直せば全16回に効く。**
 
 ## 採点キーの読み替え
 
@@ -149,7 +149,7 @@ label は回ごとに差し替えられる（第1回の `risk_organization` は�
 ## 使い方
 
 ```bash
-python3 assessment/tools/build.py                            # 全13回を書き出す
+python3 assessment/tools/build.py                            # 全16回を書き出す
 python3 assessment/tools/check.py                            # 機械的に検査する
 python3 assessment/tools/dryrun.py assessment/samples/lec01-mid.json   # 所見を確認
 assessment/tools/install.sh                                  # arena に配置

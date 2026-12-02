@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""全13回のシナリオを書き出す。
+"""全16回のシナリオを書き出す。
 
   python3 assessment/tools/build.py        # 全部
   python3 assessment/tools/build.py 1 5    # 第1回と第5回だけ
@@ -21,7 +21,7 @@ OUT = os.path.join(ROOT, 'scenarios')
 
 def main():
     want = [int(v) for v in sys.argv[1:]]
-    nums = want or list(range(1, 14))
+    nums = want or list(range(1, 17))
     os.makedirs(OUT, exist_ok=True)
     n = 0
     for i in nums:

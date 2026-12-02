@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""シナリオを機械的に検査する。13本を目で見るのは現実的でないため。"""
+"""シナリオを機械的に検査する。16本を目で見るのは現実的でないため。"""
 import glob
 import json
 import os

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- コンピュータシステム通論 演習
+     moodle/build-xml.js が生成。手で直さないこと -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/コンピュータシステム通論/第13回 機械学習と深層学習</text></category>
+    <info format="html"><text></text></info>
+  </question>
+  <question type="essay">
+    <name><text>13-1 プログラミングと機械学習の違い</text></name>
+    <questiontext format="html"><text><![CDATA[<p>従来のプログラミングと機械学習の違いを、「人間が与えるもの」と「計算機が出すもの」の観点から説明せよ。また、機械学習が向いている問題の例を1つ挙げ、従来の方法で書きにくい理由を述べよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="cloze">
+    <name><text>13-2 勾配降下法を手で回す</text></name>
+    <questiontext format="html"><text><![CDATA[<p>13.2 と同じモデル <code>ŷ = w × x</code>、損失 <code>L = (w × x − y)²</code> で、学習データを x = 3、y = 6 とする（正解は w = 2）。w = 0 から始め、学習率 η = 0.05 で勾配降下法を回す。<br>(a) w = 0 での勾配 dL/dw、(b) 1ステップ後の w、(c) 2ステップ後の w を求めよ。</p>
+<p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">(a) w = 0 での勾配 dL/dw</td><td style="padding:4px 0">{1:NUMERICAL:=-36:0.01}</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(b) 1ステップ後の w</td><td style="padding:4px 0">{1:NUMERICAL:=1.8:0.005}</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(c) 2ステップ後の w</td><td style="padding:4px 0">{1:NUMERICAL:=1.98:0.005}</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
+  <question type="cloze">
+    <name><text>13-3 学習率が大きすぎるとき</text></name>
+    <questiontext format="html"><text><![CDATA[<p>13.2 の例（x = 2、y = 6、w = 1 から開始）で、学習率を η = 0.3 にすると、1ステップ後と2ステップ後の w はいくらになるか。その結果から、学習率が大きすぎると何が起きるか説明せよ。</p>
+<p><em>この問題では 1ステップ後と2ステップ後の w のみ を答える。残りは別の問題で答えること。</em></p><p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">1ステップ後の w</td><td style="padding:4px 0">{1:NUMERICAL:=5.8:0.005}</td></tr>
+<tr><td style="padding:4px 12px 4px 0">2ステップ後の w</td><td style="padding:4px 0">{1:NUMERICAL:=-0.92:0.005}</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
+  <question type="essay">
+    <name><text>13-3 学習率が大きすぎると何が起きるか</text></name>
+    <questiontext format="html"><text><![CDATA[<p>13.2 の例（x = 2、y = 6、w = 1 から開始）で、学習率を η = 0.3 にすると、1ステップ後と2ステップ後の w はいくらになるか。その結果から、学習率が大きすぎると何が起きるか説明せよ。</p><p><em>この問題では 後半（学習率が大きすぎると何が起きるかの説明）のみ を答える。残りは別の問題で答えること。</em></p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>13-4 汎化と過学習、評価に使うデータ</text></name>
+    <questiontext format="html"><text><![CDATA[<p>汎化と過学習の違いを説明せよ。また、学習データで測った精度を性能として報告してはならない理由を、「訓練・検証・テスト」の3つのデータの役割に触れて説明せよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="cloze">
+    <name><text>13-5 学習の計算量と時間</text></name>
+    <questiontext format="html"><text><![CDATA[<p>パラメータ 10億（10⁹）のモデルを 3000億（3 × 10¹¹）トークンで学習する。学習の計算量を 6ND で見積もり、実効性能 4 × 10¹⁴ FLOP/秒の GPU 100台で何時間かかるか求めよ。</p>
+<p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">学習の計算量（単位は 10²¹ FLOP）</td><td style="padding:4px 0">{1:NUMERICAL:=1.8:0.05}</td></tr>
+<tr><td style="padding:4px 12px 4px 0">GPU 100台でかかる時間</td><td style="padding:4px 0">{1:NUMERICAL:=12.5:0.3} 時間</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
+  <question type="essay">
+    <name><text>13-6 活性化関数が必要な理由</text></name>
+    <questiontext format="html"><text><![CDATA[<p>ニューラルネットワークで活性化関数が必要な理由を説明せよ。活性化関数がない場合、層を何層重ねても何と等価になるか。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>13-7 誤差逆伝播が速い理由と学習のメモリ</text></name>
+    <questiontext format="html"><text><![CDATA[<p>誤差逆伝播が、パラメータを1個ずつ動かして損失の変化を測る方法より圧倒的に速い理由を説明せよ。また、学習が推論より多くのメモリを必要とする理由を述べよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>13-8 深層学習が2010年代に実用化した理由</text></name>
+    <questiontext format="html"><text><![CDATA[<p>深層学習の実用化が2010年代になった理由を3つ挙げ、それぞれが本講義のどの回の内容と関係するか示せ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>13-9 深層学習で低精度の数を使う理由</text></name>
+    <questiontext format="html"><text><![CDATA[<p>深層学習で 32ビットではなく 16ビットや 8ビットの浮動小数点数が使われる理由を、第2回（浮動小数点数）と第5回（メモリ帯域）の両方に触れて説明せよ。</p>
+<p>---</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+</quiz>
