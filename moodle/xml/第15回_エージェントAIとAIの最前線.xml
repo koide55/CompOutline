@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- コンピュータシステム通論 演習
+     moodle/build-xml.js が生成。手で直さないこと -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/コンピュータシステム通論/第15回 エージェントAIとAIの最前線</text></category>
+    <info format="html"><text></text></info>
+  </question>
+  <question type="essay">
+    <name><text>15-1 従来の LLM とエージェントの違い</text></name>
+    <questiontext format="html"><text><![CDATA[<p>従来の LLM とエージェントAIの違いを、「入出力」「外部との関わり」「人間の関与」の観点から説明せよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>15-2 ツール利用とシステムコール</text></name>
+    <questiontext format="html"><text><![CDATA[<p>エージェントのツール利用で、LLM 自身は何を出力し、誰が実際に実行しているか説明せよ。また、この構図が第7回のシステムコールとどう対応するか、「権限の検査をどこで行うか」に触れて述べよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>15-3 接続の標準とデバイスドライバ</text></name>
+    <questiontext format="html"><text><![CDATA[<p>MCP のような接続の標準がない場合、AI アプリケーションが N 種類、道具が M 種類あると、接続の実装はいくつ要るか。標準がある場合はどうか。第8回のデバイスドライバとの共通点を述べよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="cloze">
+    <name><text>15-4 誤りの積み重なり</text></name>
+    <questiontext format="html"><text><![CDATA[<p>1ステップの成功率が p のエージェントが、n ステップの作業を一度も誤らずに終える確率を p の n 乗とする。<br>(a) p = 0.95、n = 10 のときの確率、<br>(b) p = 0.95、n = 20 のときの確率、<br>(c) n = 20 で成功確率を 50% 以上にするのに必要な p の最小値を、それぞれ小数第3位まで求めよ。</p>
+<p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">(a) p = 0.95、n = 10</td><td style="padding:4px 0">{1:NUMERICAL:=0.599:0.001}</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(b) p = 0.95、n = 20</td><td style="padding:4px 0">{1:NUMERICAL:=0.358:0.001}</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(c) n = 20 で 50% 以上に必要な p</td><td style="padding:4px 0">{1:NUMERICAL:=0.966:0.001}</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
+  <question type="essay">
+    <name><text>15-5 プロンプトインジェクションと SQL インジェクション</text></name>
+    <questiontext format="html"><text><![CDATA[<p>プロンプトインジェクションと SQL インジェクションの共通する構造を述べよ。また、SQL インジェクションには確実な対策があるのにプロンプトインジェクションには無いのはなぜか説明せよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="numerical">
+    <name><text>15-6 7か月ごとに倍</text></name>
+    <questiontext format="html"><text><![CDATA[<p>AI に任せられる作業の長さが7か月ごとに2倍になると仮定する。<br>(a) 3年半（42か月）後には何倍になるか。<br>(b) この種の外挿を鵜呑みにしてはならない理由を、第3回のムーアの法則・デナード則の経緯に触れて述べよ。</p><p><em>この問題では (a) のみ を答える。残りは別の問題で答えること。</em></p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>64</text>
+      <tolerance>0</tolerance>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0.1000000</unitpenalty>
+    <showunits>3</showunits>
+    <unitsleft>0</unitsleft>
+  </question>
+  <question type="essay">
+    <name><text>15-6 指数関数的な伸びの外挿</text></name>
+    <questiontext format="html"><text><![CDATA[<p>AI に任せられる作業の長さが7か月ごとに2倍になると仮定する。<br>(a) 3年半（42か月）後には何倍になるか。<br>(b) この種の外挿を鵜呑みにしてはならない理由を、第3回のムーアの法則・デナード則の経緯に触れて述べよ。</p><p><em>この問題では (b) のみ を答える。残りは別の問題で答えること。</em></p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>15-7 3つが揃うと危ないエージェント</text></name>
+    <questiontext format="html"><text><![CDATA[<p>受信メールを読んで返信の下書きを作り、送信もできるエージェントがある。「3つが揃うと危ない」の観点から、このエージェントの危険を説明し、どれを断つのが現実的か、理由とともに提案せよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>15-8 エージェントAI の安全策</text></name>
+    <questiontext format="html"><text><![CDATA[<p>エージェントAI に不可逆な操作（メール送信、ファイル削除、決済）を行わせる場合、どのような安全策を設けるべきか3つ挙げよ。第12回の「最小権限」「多層防御」に触れること。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>15-9 AI の評価の汚染と飽和</text></name>
+    <questiontext format="html"><text><![CDATA[<p>AI の性能評価で「汚染」と「飽和」とは何か説明せよ。また、第13回の「評価は学習に使っていないデータで行う」という鉄則と、汚染の関係を述べよ。</p>
+<p>---</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+</quiz>

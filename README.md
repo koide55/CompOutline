@@ -1,11 +1,12 @@
 # コンピュータシステム通論 (An Outline of Computer Systems)
 
-**🇬🇧 English edition of all 13 lectures → [lectures-en/](lectures-en/README.md)**
+**🇬🇧 English edition of all 16 lectures → [lectures-en/](lectures-en/README.md)**
 
 九州大学 学部講義「コンピュータシステム通論」の講義資料。
 
-90分 × 全13回。計算の原理（チューリングマシン）から、
-大規模言語モデルとエージェントAIまでを一本の線でつなぐ構成。
+90分 × 全16回。計算の原理（チューリングマシン）から、
+大規模言語モデルとエージェントAIまでを一本の線でつなぎ、
+最終回でその線を引き直して、学生がポートフォリオに書いた疑問に答える構成。
 
 ## 講義一覧
 
@@ -23,26 +24,30 @@
 | 10 | [インターネットとWeb](lectures/10-internet-and-web.md) | 名前しか知らない相手と、どうやって確実に、安全にやりとりするのか |
 | 11 | [データベースとデータ処理](lectures/11-databases.md) | 壊れずに、矛盾なくデータを溜めるにはどうするか |
 | 12 | [情報セキュリティ](lectures/12-information-security.md) | 顔の見えない相手を、どうやって信用するのか |
-| 13 | [機械学習からLLM・エージェントAIへ](lectures/13-machine-learning-llm-agents.md) | 計算機が「学習する」とはどういう計算か |
+| 13 | [機械学習と深層学習](lectures/13-machine-learning.md) | 計算機が「学習する」とはどういう計算か |
+| 14 | [大規模言語モデル](lectures/14-large-language-models.md) | 「次のトークンを当てる」だけの計算が、なぜ言葉を扱えるように見えるのか |
+| 15 | [エージェントAIとAIの最前線](lectures/15-agentic-ai-and-frontier.md) | 答えるだけだったAIが「行動する」とき、計算機システムとして何が変わるのか |
+| 16 | [全体のまとめ：ポートフォリオの疑問に答える](lectures/16-summary-and-portfolio-qa.md) | 16回で学んだことは、どう一本の線につながっていたのか |
 
-**英語版**: 全13回の英訳を [lectures-en/](lectures-en/README.md) に置いてある。
+**英語版**: 全16回の英訳を [lectures-en/](lectures-en/README.md) に置いてある。
 図は日英で共通（ラベルは日本語）で、各図のキャプションが内容を英語で説明している。
 
 各回は 到達目標 → 時間配分 → 本文 → 演習 → まとめ の構成。
 本文には図の**仕様**（引用ブロック）と**図そのもの**（SVG）の両方を置いてある。
 仕様を残してあるのは、描き直すときに意図が失われないようにするため。
 
-図は全60点、すべて自作の SVG（`figures/fig-NN-MM.svg`）。
+図は全70点、すべて自作の SVG（`figures/fig-NN-MM.svg`）。
 
 ## 構成
 
 | パス | 内容 |
 | --- | --- |
-| `lectures/` | 全13回の講義ノート |
-| `lectures-en/` | **全13回の英語版**（図は `figures/` を共用） |
-| `figures/` | 図 60点（SVG） |
-| `docs/curriculum.md` | 13回の設計方針、旧スライドとの対応表、執筆上の約束 |
+| `lectures/` | 全16回の講義ノート |
+| `lectures-en/` | **全16回の英語版**（図は `figures/` を共用） |
+| `figures/` | 図 70点（SVG） |
+| `docs/curriculum.md` | 16回の設計方針、旧スライドとの対応表、執筆上の約束 |
 | `docs/annual-update.md` | 毎年の更新箇所。新年度の資料を作る前に確認する |
+| `docs/portfolio-qa.md` | 第16回でポートフォリオの疑問に答えるための準備手順 |
 | `docs/findings.md` | 旧版 `CompOutline2024.pptx`（663枚）の調査結果 |
 | `docs/inventory.md` | 旧版のセクション別スライド一覧 |
 | `docs/legacy-slides-2024.json` | 旧版の全文（タイトル・本文・ノート）の控え |
@@ -113,10 +118,10 @@ GitHub の100MB制限を超えるため `.gitignore` に入れており、追跡
 
 [slides/](slides/) に全13回の `.pptx` がある（311枚）。
 内容は `slides/decks/lecNN.js`、体裁は `slides/tools/kit.js` に分けてあるので、
-体裁の変更は1箇所直せば全13回に効く。
+体裁の変更は1箇所直せば全16回に効く。
 
 ```bash
-node slides/tools/build.js                        # 全13回を組む
+node slides/tools/build.js                        # 全16回を組む
 slides/tools/render.sh 第01回_計算とは何か.pptx     # PowerPoint で描かせて確認
 ```
 
@@ -145,7 +150,7 @@ GitHub Public にする前に確認すること。**2026-09-21 に実施し、�
       — 最大 1.3 MB
 - [x] 図が第三者著作物になっていないこと
       — 全点が `tools/build_figures.py` で再生成でき、埋め込みラスタ画像も無い
-      （2026-09-21 の確認時は59点。その後 図5-6 を追加して60点）
+      （2026-09-21 の確認時は59点。その後 図5-6 を追加して60点、2026-12-02 の16回構成への組み直しで70点）
 - [x] 個人情報・学内限定情報（試験問題、履修者情報など）が含まれていないこと
       — 個人用メールアドレスと転送先不明の短縮URLが旧スライドの控えに残っていたため、
       `git filter-repo` で全履歴から置換した。経緯は [docs/findings.md](docs/findings.md) の 3-6

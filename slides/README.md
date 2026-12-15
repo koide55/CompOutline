@@ -1,7 +1,8 @@
 # スライド
 
 講義ノート（`lectures/`）と図（`figures/`）から `.pptx` を組み立てる。
-**全13回・311枚**。すべて PowerPoint に描かせて1枚ずつ確認済み。
+**全16回・422枚**。第1〜12回は PowerPoint に描かせて1枚ずつ確認済み。
+第13〜16回は LibreOffice と HTML 版（ブラウザ）で描いて確認した。
 
 | パス | 内容 |
 | --- | --- |
@@ -18,7 +19,7 @@
 ## HTML 版
 
 ```bash
-node slides/tools/build-html.js        # 全13回（回番号を渡せばその回だけ）
+node slides/tools/build-html.js        # 全16回（回番号を渡せばその回だけ）
 open slides/html/第01回_計算とは何か.html
 ```
 
@@ -28,8 +29,8 @@ PNG への変換（`figs2png.sh`）が要らず、教室の計算機にはファ
 
 | | pptx | HTML |
 | --- | ---: | ---: |
-| 第1回の大きさ | 780 KB | **67 KB** |
-| 全13回 | 約 14 MB | **約 1 MB** |
+| 第1回の大きさ | 約 970 KB | **84 KB** |
+| 全16回 | 約 18 MB | **約 1.4 MB** |
 
 ### 操作
 
@@ -50,7 +51,7 @@ pptx 版では `build.js` が字数から溢れを**見積もり**、
 確かめるには `render.sh` で PowerPoint に描かせるしかなかった。
 
 HTML では **C キーで、実際に描いた結果の高さを測る**。見積もりではなく事実である。
-第1〜13回すべてで溢れが無いことを、この方法で確認した。
+第1〜16回すべてで溢れが無いことを、この方法で確認した。
 
 ### 座標の微調整について
 
@@ -60,7 +61,7 @@ CSS が中身の高さを知っているので、同じ手当てが要らない�
 `per`（カードの列数）`colW`（表の列幅比）`accent` `mono` のように
 **内容に属する指定はそのまま効く**。
 
-内容と体裁を分けてあるので、**体裁の変更は `kit.js` を1箇所直せば全13回に効く。**
+内容と体裁を分けてあるので、**体裁の変更は `kit.js` を1箇所直せば全16回に効く。**
 
 ## 作り直す
 
@@ -70,10 +71,15 @@ cd slides && npm install pptxgenjs                                # 最初の1�
 ```
 
 ```bash
-slides/tools/figs2png.sh              # 図60点を PNG に
-node slides/tools/build.js            # 全13回を組む（回番号を渡せばその回だけ）
+slides/tools/figs2png.sh              # 図70点を PNG に
+node slides/tools/build.js            # 全16回を組む（回番号を渡せばその回だけ）
 slides/tools/render.sh 第01回_計算とは何か.pptx   # 画像にして確認
 ```
+
+`figs2png.sh` は日本語を `Arial Unicode MS` で描く（macOS 前提）。
+これが無い Linux では日本語が豆腐になるので、変換のときだけ fontconfig で別の書体に差し替える。
+`<match target="pattern">` で family `Arial Unicode MS` を `IPAPGothic` などに `assign` する
+設定ファイルを作り、`FONTCONFIG_FILE=… slides/tools/figs2png.sh` と渡せばよい。SVG には手を入れない。
 
 `build.js` は組みながら**文字の溢れを見積もって警告する**。
 実際に描くまで分からないのが本当だが、明らかな溢れはここで捕まる。

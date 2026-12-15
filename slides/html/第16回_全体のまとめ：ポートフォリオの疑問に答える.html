@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第16回 全体のまとめ：ポートフォリオの疑問に答える｜コンピュータシステム通論</title>
+<style>
+
+:root{
+  --ink:#16191D; --paper:#FFFFFF; --tint:#EEF1F5; --tint2:#DDE4EC;
+  --acc:#0B5CAD; --accT:#D9E6F4; --mut:#5F6672; --dim:#9AA3B0;
+  --lightInk:#E8EBEF; --accLight:#6AB0F3; --code:#F5F7FA; --ghost:#2E3A4A;
+  --ja:"Yu Gothic Medium", "Yu Gothic", YuGothic, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; --mono:"SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b0d10;font-family:var(--ja);
+  -webkit-font-smoothing:antialiased;overflow:hidden}
+
+/* 1280x720 の板を作り、画面の大きさに合わせて拡大縮小する。
+   どの画面でも同じ見た目になる —— スライドである以上これが要る。 */
+#deck{position:absolute;inset:0}
+.slide{
+  position:absolute;top:50%;left:50%;
+  width:1280px;height:720px;
+  transform:translate(-50%,-50%) scale(var(--s,1));
+  transform-origin:center center;
+  overflow:hidden;display:none;
+}
+.slide.on{display:block}
+.slide.light{background:var(--paper);color:var(--ink)}
+.slide.dark{background:var(--ink);color:var(--paper)}
+
+/* --- 明色スライドの骨格 --- */
+.slide.light header{position:absolute;top:33px;left:60px;right:60px}
+.kicker{font-size:16px;font-weight:700;color:var(--acc);letter-spacing:.02em}
+.slide.light h2{font-size:40px;font-weight:700;line-height:1.25;margin-top:6px}
+/* 内容の塊ごと、見出しと下端のあいだで縦に中央へ寄せる。
+   pptx では noteY を1枚ずつ手で詰めて注記を内容の直下に置いていた。
+   CSS は高さを知っているので、その手当てが要らない。 */
+.slide.light .body{position:absolute;top:130px;left:72px;right:72px;bottom:56px;
+  display:flex;flex-direction:column;gap:14px;justify-content:center}
+.pageno{position:absolute;right:60px;bottom:22px;font-size:13px;color:var(--mut)}
+
+.lead{font-size:20px;line-height:1.55;color:var(--ink)}
+.sub{font-size:17px;line-height:1.6;color:var(--mut)}
+.sub.center,.caption{text-align:center}
+.caption{font-size:20px;line-height:1.5;color:var(--ink)}
+.note{font-size:17px;line-height:1.5;font-weight:700;color:var(--acc);margin-top:8px}
+
+/* --- 意匠：マス目 --- */
+.motif{position:absolute;left:58px;bottom:56px;display:flex;gap:4px}
+.motif i{width:28px;height:19px;border:1px solid rgba(106,176,243,.45);border-radius:2px}
+.motif i.on{background:var(--accLight);border-color:var(--accLight)}
+.slide.title .motif{bottom:128px}
+
+/* --- 表紙 --- */
+.title-wrap{position:absolute;left:86px;top:188px;right:86px}
+.course{font-size:23px;color:var(--dim);letter-spacing:.12em}
+.slide.title h1{font-weight:700;line-height:1.2;margin-top:24px;color:var(--paper)}
+.tq{font-size:24px;line-height:1.5;color:var(--accLight);margin-top:28px}
+.affil{position:absolute;left:86px;bottom:22px;font-size:16px;color:var(--dim)}
+
+/* --- 今回の問い --- */
+.q-wrap{position:absolute;left:86px;right:86px;top:144px}
+.q-label{font-size:19px;font-weight:700;color:var(--accLight)}
+.q-big{font-size:48px;font-weight:700;line-height:1.35;margin-top:22px;color:var(--paper)}
+.q-sub{font-size:27px;color:var(--lightInk);margin-top:22px}
+.q-foot{font-size:19px;color:var(--dim);margin-top:40px}
+
+/* --- 節の区切り --- */
+.sec-wrap{position:absolute;left:86px;right:86px;top:230px}
+.sec-n{font-size:75px;font-weight:700;color:var(--ghost);line-height:1}
+.sec-name{font-size:51px;font-weight:700;color:var(--paper);margin-top:10px;line-height:1.2}
+.sec-tag{font-size:23px;color:var(--dim);margin-top:18px}
+
+/* --- 到達目標 --- */
+.goals{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:8px}
+.goals li{display:flex;align-items:center;gap:18px}
+.goals .num{flex:none;width:48px;height:48px;border-radius:50%;
+  background:var(--accT);border:1.5px solid var(--acc);color:var(--acc);
+  font-size:19px;font-weight:700;display:grid;place-items:center}
+.g-h{font-size:21px;font-weight:700;color:var(--ink)}
+.g-b{font-size:19px;color:var(--mut);margin-left:12px}
+
+/* --- カード --- */
+.cards{display:grid;grid-template-columns:repeat(var(--per),1fr);gap:16px;align-content:start}
+.card{background:var(--tint);border:1px solid var(--tint2);border-radius:8px;padding:16px 18px}
+.card.acc{background:var(--accT);border-color:var(--acc)}
+.card-h{font-size:19px;font-weight:700;color:var(--ink)}
+.card.acc .card-h{color:var(--acc)}
+.card-b{font-size:16px;line-height:1.55;color:var(--mut);margin-top:8px}
+
+/* --- 囲み --- */
+.callout{border-radius:8px;padding:14px 20px}
+.callout.dashed{border:1.5px dashed var(--acc);background:var(--paper)}
+.callout.solid{border:1.5px solid var(--acc);background:var(--accT);
+  font-size:20px;font-weight:700;color:var(--acc);line-height:1.45}
+.callout.big{font-size:23px}
+.co-h{font-size:20px;font-weight:700;color:var(--acc)}
+.co-b{font-size:16px;line-height:1.5;color:var(--mut);margin-top:6px}
+
+/* --- 箇条書き --- */
+.bullets{list-style:none;display:flex;flex-direction:column;gap:10px}
+.bullets li{position:relative;padding-left:22px;font-size:21px;line-height:1.5;color:var(--ink)}
+.bullets li::before{content:"";position:absolute;left:4px;top:.62em;
+  width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.bullets li.lv1{font-size:18px;color:var(--mut);padding-left:44px}
+.bullets li.lv1::before{left:26px;width:5px;height:5px;background:var(--mut)}
+.bullets.tight li{font-size:18px;gap:6px}
+
+/* --- コード --- */
+.code{background:var(--code);border:1px solid var(--tint2);border-radius:6px;
+  padding:16px 20px;font-family:var(--mono);font-size:17px;line-height:1.7;
+  color:var(--ink);white-space:pre;overflow:hidden}
+.code.small{font-size:15.5px}
+.code-split{display:grid;grid-template-columns:1fr .92fr;gap:22px;align-items:start}
+.side-h{font-size:19px;font-weight:700;color:var(--ink)}
+.side-b{font-size:17px;line-height:1.6;color:var(--mut);margin-top:8px}
+
+/* --- 表 --- */
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th,.tbl td{border:1px solid var(--tint2);padding:7px 11px;font-size:17px;
+  line-height:1.4;text-align:left;vertical-align:middle;word-break:break-word}
+.tbl th{background:var(--tint);font-weight:700}
+.tbl.mono{font-family:var(--mono);font-size:16px}
+.tbl.mono th{font-family:var(--ja)}
+.tbl.center th,.tbl.center td{text-align:center}
+
+/* --- 左右2段 --- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.col{display:flex;flex-direction:column;gap:11px}
+.col-h{font-size:20px;font-weight:700;color:var(--ink)}
+.col-b{font-size:17px;line-height:1.65;color:var(--mut)}
+.col-n{font-size:17px;font-weight:700;color:var(--acc)}
+
+/* --- 主張と対応 --- */
+.map{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.map li{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:8px}
+.m-a{font-size:20px;color:var(--ink);text-align:right}
+.m-arrow{height:3px;background:var(--acc);position:relative;border-radius:2px}
+.m-arrow::after{content:"";position:absolute;right:-1px;top:-5px;
+  border:7px solid transparent;border-left-color:var(--acc);border-right:0}
+.m-b{font-size:21px;font-weight:700;color:var(--acc)}
+
+/* --- 手順 --- */
+.steps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;align-items:stretch}
+.step{background:var(--tint);border:1px solid var(--tint2);border-radius:8px;padding:12px 12px 14px}
+.step.first{background:var(--accT);border-color:var(--acc)}
+.st-n{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--acc)}
+.st-h{font-size:17px;font-weight:700;color:var(--ink);margin-top:6px;line-height:1.3}
+.st-b{font-size:15px;color:var(--mut);margin-top:6px;line-height:1.45}
+
+/* --- 図 --- */
+/* 図は枠いっぱいまで伸ばす。SVG なので拡大しても粗くならない。
+   pptx 版も箱に合わせて拡大していたので、そこは同じ振る舞いにしてある。 */
+.figwrap{flex:1;min-height:0;display:flex}
+.fig{width:100%;height:100%;object-fit:contain}
+.fig-missing{color:#b00;font-size:20px;text-align:center;padding:40px}
+
+/* --- 演習 --- */
+.ex{list-style:none;display:flex;flex-direction:column;gap:16px}
+.ex li{display:flex;gap:18px;align-items:flex-start}
+.ex-n{flex:none;width:74px;padding:5px 0;text-align:center;border-radius:7px;
+  background:var(--accT);border:1px solid var(--acc);color:var(--acc);
+  font-family:var(--mono);font-size:17px;font-weight:700}
+.ex-t{font-size:19px;line-height:1.55;color:var(--ink);padding-top:3px}
+
+/* --- まとめ --- */
+.sum-wrap{position:absolute;left:86px;right:86px;top:74px;bottom:74px;
+  display:flex;flex-direction:column}
+.sum-t{font-size:40px;font-weight:700;color:var(--paper)}
+.sum{list-style:none;display:flex;flex-direction:column;gap:16px;margin-top:26px}
+.sum li{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:baseline}
+.s-h{font-size:20px;font-weight:700;color:var(--accLight)}
+.s-b{font-size:18px;line-height:1.5;color:var(--lightInk)}
+.next{font-size:17px;color:var(--dim);margin-top:auto;line-height:1.5}
+.next b{color:var(--accLight)}
+
+/* --- 画面まわり --- */
+#hud{position:fixed;left:16px;bottom:12px;font-size:13px;color:#7c8694;
+  font-family:var(--mono);z-index:20;user-select:none}
+#help{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);
+  background:#fff;color:var(--ink);border-radius:12px;padding:26px 30px;z-index:30;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);font-size:15px;max-width:520px}
+#help h3{font-size:19px;margin-bottom:14px}
+#help table{border-collapse:collapse;width:100%}
+#help td{padding:5px 10px 5px 0;vertical-align:top}
+#help td:first-child{font-family:var(--mono);color:var(--acc);white-space:nowrap}
+#help p{margin-top:14px;color:var(--mut);font-size:13.5px;line-height:1.6}
+
+/* --- 一覧表示 --- */
+body.overview{overflow:auto}
+body.overview #deck{position:static;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;padding:22px}
+body.overview .slide{position:relative;top:auto;left:auto;display:block;
+  transform:scale(var(--os));transform-origin:top left;
+  width:1280px;height:720px;cursor:pointer;
+  outline:2px solid #2a3340;border-radius:2px}
+body.overview .slide.on{outline:3px solid var(--accLight)}
+body.overview .sl-wrap{overflow:hidden}
+
+/* --- 組版チェック：実際に溢れた箇所だけを赤で示す --- */
+body.check .slide.overflow{outline:4px solid #e0453a;outline-offset:-4px}
+body.check .slide.overflow::after{content:"組版あふれ";position:absolute;
+  right:0;top:0;background:#e0453a;color:#fff;font-size:13px;padding:3px 9px;
+  font-weight:700;z-index:9}
+
+/* --- 印刷：1枚1ページ。PDF にすれば配布できる --- */
+@page{size:1280px 720px;margin:0}
+@media print{
+  html,body{overflow:visible;background:#fff;height:auto}
+  #hud,#help{display:none!important}
+  #deck{position:static}
+  .slide{position:relative!important;display:block!important;top:auto;left:auto;
+    transform:none!important;page-break-after:always;break-after:page;
+    width:1280px;height:720px}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+<div id="deck">
+<section class="slide dark title">
+      <div class="title-wrap">
+        <div class="course">コンピュータシステム通論</div>
+        <h1 style="font-size:40px">第16回　全体のまとめ：ポートフォリオの疑問に答える</h1>
+        <p class="tq">16回で学んだことは、どう一本の線につながっていたのか。まだ分からないことに、どう向き合うか。</p>
+      </div>
+      <div class="affil">九州大学</div><div class="motif"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></section>
+<section class="slide dark ">
+      <div class="q-wrap">
+        <div class="q-label">今回の問い</div>
+        <p class="q-big">16回で学んだことは、<br>どう一本の線に<br>つながっていたのか。</p>
+        <p class="q-sub">そして、まだ分からないことに、どう向き合えばよいのか。</p>
+        <p class="q-foot">この90分で、この問いに答えを出す。</p>
+      </div><div class="motif"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></section>
+<section class="slide light">
+        <header>
+        <div class="kicker">第16回</div>
+        <h2>到達目標</h2>
+      </header><div class="body"><ol class="goals">
+      <li><span class="num">1</span>
+        <span class="g-h">16回ぶんの問いと答え</span><span class="g-b">を、計算の定義から AI までの一本の線として説明できる</span></li>
+      <li><span class="num">2</span>
+        <span class="g-h">繰り返し現れた考え方</span><span class="g-b">を挙げ、それぞれ複数の回から例を引ける</span></li>
+      <li><span class="num">3</span>
+        <span class="g-h">ポートフォリオの「分からなかったこと」</span><span class="g-b">に、いまの知識で答えられる</span></li>
+      <li><span class="num">4</span>
+        <span class="g-h">新しい技術</span><span class="g-b">に出会ったとき、どの階層の、どの問題を、どう迂回しているのかを問える</span></li></ol></div>
+        <div class="pageno">3</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.0　この回の進め方</div>
+        <h2>ポートフォリオの2点を、両方扱う</h2>
+      </header><div class="body"><p class="lead">毎回のポートフォリオには、2つのことを書いてもらった（第1回）。</p>
+      <div class="cards" style="--per:2"><div class="card">
+      <div class="card-h">1. 今回の問いに、自分の言葉で答える</div>
+      <div class="card-b">前半（16.1・16.2）で扱う。16回ぶんの問いと答えを並べ直し、繰り返し現れた考え方を束ねる</div>
+    </div><div class="card acc">
+      <div class="card-h">2. 分からなかったこと</div>
+      <div class="card-b">後半（16.3）で扱う。第1〜15回のポートフォリオに書かれた「分からなかったこと」から選んだ疑問に答える</div>
+    </div></div>
+      <div class="callout dashed">
+        <div class="co-h">最終回の時間の半分近くを、16.3 に充てる</div>
+        <div class="co-b">40分かけて、ポートフォリオの疑問に答える。最後に、新しい技術に出会ったときの4つの問いを渡す。</div>
+      </div></div>
+        <div class="pageno">4</div>
+      </section>
+<section class="slide dark ">
+      <div class="sec-wrap">
+        <div class="sec-n">16.1</div>
+        <h1 class="sec-name">一本の線を引き直す</h1>
+        <p class="sec-tag">計算の定義から AI まで</p>
+      </div><div class="motif"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.1　一本の線</div>
+        <h2>16の問いと、その答え（第1〜8回）</h2>
+      </header><div class="body">
+      <table class="tbl  "><colgroup><col style="width:5.08%"><col style="width:37.29%"><col style="width:57.63%"></colgroup><thead><tr><th>回</th><th>今回の問い</th><th>一言で答えると</th></tr></thead><tbody><tr><td>1</td><td>「計算できる」とはどういうことか</td><td>チューリングマシンで手順として書けること。書けない問題（停止問題）もある</td></tr><tr><td>2</td><td>2進数で表すと何が嬉しいのか。「速い」とは何か</td><td>2つの状態は作りやすく壊れにくい。速さは入力の増え方に対する手間の増え方で測る</td></tr><tr><td>3</td><td>数学的なモデルを、どう電気で作るのか</td><td>スイッチで論理ゲートを作り、組み合わせて演算と記憶を作る</td></tr><tr><td>4</td><td>文字列が、なぜ機械の動作になるのか</td><td>翻訳や解釈が、抽象化の階段を下ろしてくれる</td></tr><tr><td>5</td><td>なぜ速度は「メモリ待ち」で決まるのか</td><td>演算は速くなったが記憶は追いつかない。局所性とキャッシュで差を埋める</td></tr><tr><td>6</td><td>消えないデータは、どう置かれているのか</td><td>遅く壊れる装置の上に、対応表と冗長性で速く壊れない姿を作る</td></tr><tr><td>7</td><td>1台を、なぜ何十ものプログラムで使えるのか</td><td>OS が時間と記憶を分け与え、「自分専用の計算機」の幻を見せる</td></tr><tr><td>8</td><td>100万倍遅い装置と、どう折り合うのか</td><td>割り込みと DMA で待たない。さらに計算機そのものを仮想化する</td></tr></tbody></table>
+      </div>
+        <div class="pageno">6</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.1　一本の線</div>
+        <h2>16の問いと、その答え（第9〜16回）</h2>
+      </header><div class="body">
+      <table class="tbl  "><colgroup><col style="width:5.08%"><col style="width:37.29%"><col style="width:57.63%"></colgroup><thead><tr><th>回</th><th>今回の問い</th><th>一言で答えると</th></tr></thead><tbody><tr><td>9</td><td>世界中の計算機が、なぜ1つの網になるのか</td><td>パケット交換と階層化。IP という共通の層が、異なる網を束ねる</td></tr><tr><td>10</td><td>名前しか知らない相手と、どう確実に安全にやりとりするのか</td><td>DNS で名前を引き、TCP が端で信頼性を作り、TLS が相手と内容を保証する</td></tr><tr><td>11</td><td>壊れずに、矛盾なくデータを溜めるには</td><td>正規化で矛盾の元を断ち、トランザクションで中途半端な状態を残さない</td></tr><tr><td>12</td><td>顔の見えない相手を、どう信用するのか</td><td>暗号と署名、信頼の連鎖（証明書）、認証と認可の区別</td></tr><tr><td>13</td><td>「学習する」とはどういう計算か</td><td>損失を小さくする方向へパラメータを動かす最適化。中身は行列の掛け算</td></tr><tr><td>14</td><td>「次のトークンを当てる」計算が、なぜ言葉を扱えるのか</td><td>予測のために文脈と構造を獲得する。ただし正しさは保証しない</td></tr><tr><td>15</td><td>AI が「行動する」と、何が変わるのか</td><td>ツールを呼ぶ関所（ホスト）ができる。誤りが積み重なり、データが指示に化ける</td></tr><tr><td>16</td><td>16回は、どうつながっていたのか</td><td>この回で答える</td></tr></tbody></table>
+      <p class="note">「一言」は教員の答えである。自分のポートフォリオの答えと比べてみること。違っていてよい。</p></div>
+        <div class="pageno">7</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.1　全体の地図</div>
+        <h2>AI は、一番上に乗っている</h2>
+      </header><div class="body"><p class="lead">AI の計算はチューリングマシンの枠の内側にあり、半導体・並列性とメモリ・ストレージ・クラウド・ネットワーク・データベースの上で動いている。弱点は、第12回の「データとコードの境界」の問題を引き継いでいる。</p>
+      <div class="figwrap"><img class="fig" alt="図 16-01" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNTAwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjUwMCIgcm9sZT0iaW1nIj48c3R5bGU+CnN2ZyB7IGZvbnQtZmFtaWx5OiAiSGVsdmV0aWNhIE5ldWUiLCBBcmlhbCwgIkhpcmFnaW5vIFNhbnMiLCAiWXUgR290aGljIiwgIk5vdG8gU2FucyBKUCIsIHNhbnMtc2VyaWY7IH0KLyog57ea44Gu44Kv44Op44K544KS5YWI44Gr572u44GP44CCZmlsbDogbm9uZSDjgpLmjIHjgZ/jgZvjgabjgYTjgovjga7jga/jgIHnt5rjgaDjgZHjga7lm7PlvaLjgYwKICAg5pei5a6a44Gu6buS44Gn5aGX44KJ44KM44Gq44GE44KI44GG44Gr44GZ44KL44Gf44KB44CC44Gf44Gg44GX44GT44KM44KS5aGX44KK44Gu44Kv44Op44K544KI44KKCiAgIOW+jOOBq+abuOOBj+OBqOOAgeWQjOOBmOips+e0sOW6puOBquOBruOBp+W+jOWLneOBoeOBpyBjbHM9J3RpbnQyIHMnIOOBruWhl+OCiuOBjOa2iOOBiOOCi+OAggogICDlrp/pmpvjgZ3jgYbjgarjgaPjgabjgYrjgorjgIHlhajlm7PjgafloZfjgorjgYzlh7rjgabjgYTjgarjgYvjgaPjgZ/vvIgyMDI2LTA5LTIyIOOBq+S/ruato++8ieOAgiAqLwoucyAgICB7IHN0cm9rZTogIzE2MTkxZDsgc3Ryb2tlLXdpZHRoOiAxLjY7IGZpbGw6IG5vbmU7IH0KLnMyICAgeyBzdHJva2U6ICMxNjE5MWQ7IHN0cm9rZS13aWR0aDogMi42OyBmaWxsOiBub25lOyB9Ci5zbSAgIHsgc3Ryb2tlOiAjNWY2NjcyOyBzdHJva2Utd2lkdGg6IDEuMjsgZmlsbDogbm9uZTsgfQouc2EgICB7IHN0cm9rZTogIzBiNWNhZDsgc3Ryb2tlLXdpZHRoOiAyLjI7IGZpbGw6IG5vbmU7IH0KLmRhc2ggeyBzdHJva2UtZGFzaGFycmF5OiA1IDQ7IH0KLmRvdCAgeyBzdHJva2UtZGFzaGFycmF5OiAxLjUgMzsgfQovKiDloZfjgorjga7jgq/jg6njgrnjgILnt5rjga7jgq/jg6njgrnjgojjgorlvozjgavnva7jgY/jgZPjgajjgacgY2xzPSd0aW50MiBzJyDjgYzloZfjgonjgozjgosgKi8KLmJnICAgeyBmaWxsOiAjZmZmZmZmOyB9Ci5pbmsgIHsgZmlsbDogIzE2MTkxZDsgfQoubXV0ICB7IGZpbGw6ICM1ZjY2NzI7IH0KLnRpbnQgeyBmaWxsOiAjZWVmMWY1OyB9Ci50aW50MnsgZmlsbDogI2RkZTRlYzsgfQouYWNjICB7IGZpbGw6ICMwYjVjYWQ7IH0KLmFjY1QgeyBmaWxsOiAjZDllNmY0OyB9Ci5ub25lIHsgZmlsbDogbm9uZTsgfQp0ZXh0ICB7IGZpbGw6ICMxNjE5MWQ7IGZvbnQtc2l6ZTogMTRweDsgfQoudC1zICB7IGZvbnQtc2l6ZTogMTJweDsgfQoudC14cyB7IGZvbnQtc2l6ZTogMTAuNXB4OyB9Ci50LWwgIHsgZm9udC1zaXplOiAxN3B4OyB9Ci50LXhsIHsgZm9udC1zaXplOiAyMXB4OyB9Ci5iICAgIHsgZm9udC13ZWlnaHQ6IDcwMDsgfQouaSAgICB7IGZvbnQtc3R5bGU6IGl0YWxpYzsgfQoubSAgICB7IGZvbnQtZmFtaWx5OiAiU0YgTW9ubyIsIE1lbmxvLCBDb25zb2xhcywgbW9ub3NwYWNlOyB9Ci5sYmwgIHsgZmlsbDogIzVmNjY3MjsgfQpAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgLmJnICAgeyBmaWxsOiAjMTQxNzFiOyB9CiAgLmluayAgeyBmaWxsOiAjZThlYmVmOyB9CiAgLm11dCAgeyBmaWxsOiAjOWFhM2IwOyB9CiAgLnRpbnQgeyBmaWxsOiAjMjMyODMwOyB9CiAgLnRpbnQyeyBmaWxsOiAjMmUzNDNkOyB9CiAgLmFjYyAgeyBmaWxsOiAjNmFiMGYzOyB9CiAgLmFjY1QgeyBmaWxsOiAjMWUyYzNjOyB9CiAgLnMsIC5zMiB7IHN0cm9rZTogI2U4ZWJlZjsgfQogIC5zbSAgIHsgc3Ryb2tlOiAjOWFhM2IwOyB9CiAgLnNhICAgeyBzdHJva2U6ICM2YWIwZjM7IH0KICB0ZXh0ICB7IGZpbGw6ICNlOGViZWY7IH0KICAubGJsICB7IGZpbGw6ICM5YWEzYjA7IH0KfQo8L3N0eWxlPgo8ZGVmcz4KIDxtYXJrZXIgaWQ9ImEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9ImluayIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0iYWEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9ImFjYyIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0iYW0iIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYiIG1hcmtlckhlaWdodD0iNiIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9Im11dCIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0ibyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI1IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2Ij4KICAgPGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjMuNSIgY2xhc3M9ImJnIHMiLz48L21hcmtlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNzIwIiBoZWlnaHQ9IjUwMCIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iMTEwIiB5PSI0MCIgd2lkdGg9IjMzMCIgaGVpZ2h0PSI0NCIgcng9IjQiIGNsYXNzPSJhY2NUIHMiLz48dGV4dCB4PSIxMjYiIHk9IjYyLjAiIHRleHQtYW5jaG9yPSJzdGFydCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQtcyBiIj7mqZ/morDlrabnv5Ljg7tMTE3jg7vjgqjjg7zjgrjjgqfjg7Pjg4g8L3RleHQ+PHRleHQgeD0iNDI2IiB5PSI2Mi4wIiB0ZXh0LWFuY2hvcj0iZW5kIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPuesrDEz44CcMTXlm548L3RleHQ+PHJlY3QgeD0iMTEwIiB5PSI5MCIgd2lkdGg9IjMzMCIgaGVpZ2h0PSI0NCIgcng9IjQiIGNsYXNzPSJ0aW50IHMiLz48dGV4dCB4PSIxMjYiIHk9IjExMi4wIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMgYiI+44OH44O844K/44Go44K744Kt44Ol44Oq44OG44KjPC90ZXh0Pjx0ZXh0IHg9IjQyNiIgeT0iMTEyLjAiIHRleHQtYW5jaG9yPSJlbmQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+56ysMTHjg7sxMuWbnjwvdGV4dD48cmVjdCB4PSIxMTAiIHk9IjE0MCIgd2lkdGg9IjMzMCIgaGVpZ2h0PSI0NCIgcng9IjQiIGNsYXNzPSJ0aW50IHMiLz48dGV4dCB4PSIxMjYiIHk9IjE2Mi4wIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMgYiI+44ON44OD44OI44Ov44O844KvPC90ZXh0Pjx0ZXh0IHg9IjQyNiIgeT0iMTYyLjAiIHRleHQtYW5jaG9yPSJlbmQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+56ysOeODuzEw5ZuePC90ZXh0PjxyZWN0IHg9IjExMCIgeT0iMTkwIiB3aWR0aD0iMzMwIiBoZWlnaHQ9IjQ0IiByeD0iNCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjEyNiIgeT0iMjEyLjAiIHRleHQtYW5jaG9yPSJzdGFydCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQtcyBiIj5PU+ODu+WFpeWHuuWKm+ODu+S7ruaDs+WMljwvdGV4dD48dGV4dCB4PSI0MjYiIHk9IjIxMi4wIiB0ZXh0LWFuY2hvcj0iZW5kIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPuesrDfjg7s45ZuePC90ZXh0PjxyZWN0IHg9IjExMCIgeT0iMjQwIiB3aWR0aD0iMzMwIiBoZWlnaHQ9IjQ0IiByeD0iNCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjEyNiIgeT0iMjYyLjAiIHRleHQtYW5jaG9yPSJzdGFydCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQtcyBiIj7oqJjmhrbjgajjgrnjg4jjg6zjg7zjgrg8L3RleHQ+PHRleHQgeD0iNDI2IiB5PSIyNjIuMCIgdGV4dC1hbmNob3I9ImVuZCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMgbGJsIj7nrKw144O7NuWbnjwvdGV4dD48cmVjdCB4PSIxMTAiIHk9IjI5MCIgd2lkdGg9IjMzMCIgaGVpZ2h0PSI0NCIgcng9IjQiIGNsYXNzPSJ0aW50IHMiLz48dGV4dCB4PSIxMjYiIHk9IjMxMi4wIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMgYiI+44OX44Ot44Kw44Op44Og44Go5Yem55CG57O7PC90ZXh0Pjx0ZXh0IHg9IjQyNiIgeT0iMzEyLjAiIHRleHQtYW5jaG9yPSJlbmQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+56ysNOWbnjwvdGV4dD48cmVjdCB4PSIxMTAiIHk9IjM0MCIgd2lkdGg9IjMzMCIgaGVpZ2h0PSI0NCIgcng9IjQiIGNsYXNzPSJ0aW50IHMiLz48dGV4dCB4PSIxMjYiIHk9IjM2Mi4wIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMgYiI+5Zue6Lev44Go44OX44Ot44K744OD44K1PC90ZXh0Pjx0ZXh0IHg9IjQyNiIgeT0iMzYyLjAiIHRleHQtYW5jaG9yPSJlbmQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+56ysM+WbnjwvdGV4dD48cmVjdCB4PSIxMTAiIHk9IjM5MCIgd2lkdGg9IjMzMCIgaGVpZ2h0PSI0NCIgcng9IjQiIGNsYXNzPSJ0aW50MiBzIi8+PHRleHQgeD0iMTI2IiB5PSI0MTIuMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC1zIGIiPuioiOeul+OBruWOn+eQhjwvdGV4dD48dGV4dCB4PSI0MjYiIHk9IjQxMi4wIiB0ZXh0LWFuY2hvcj0iZW5kIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPuesrDHjg7sy5ZuePC90ZXh0PjxyZWN0IHg9IjQwIiB5PSI0MCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjM5NCIgcng9IjQiIGNsYXNzPSJub25lIHMgZGFzaCIvPjx0ZXh0IHg9IjY1IiB5PSIxNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMiPuioiDwvdGV4dD48dGV4dCB4PSI2NSIgeT0iMTYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC1zIj7nrpc8L3RleHQ+PHRleHQgeD0iNjUiIHk9IjE4NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQtcyI+5Y+vPC90ZXh0Pjx0ZXh0IHg9IjY1IiB5PSIyMDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMiPuiDvTwvdGV4dD48dGV4dCB4PSI2NSIgeT0iMjI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC1zIj7mgKc8L3RleHQ+PHRleHQgeD0iNjUiIHk9IjI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQtcyI+44GuPC90ZXh0Pjx0ZXh0IHg9IjY1IiB5PSIyNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMiPuaeoDwvdGV4dD48dGV4dCB4PSI2NSIgeT0iMzEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPu+8iOesrDHlm57vvIk8L3RleHQ+PHBhdGggZD0iTTQ0MCw2Mi4wIEM1MDAsNjIuMCA1MDAsMTA0IDU2MCwxMDQiIGNsYXNzPSJzbSIvPjx0ZXh0IHg9IjU2NiIgeT0iMTA0IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7jg5njgq/jg4jjg6vmpJzntKLvvIgxMe+8iTwvdGV4dD48cGF0aCBkPSJNNDQwLDYyLjAgQzUwMCw2Mi4wIDUwMCwxMjIgNTYwLDEyMiIgY2xhc3M9InNtIi8+PHRleHQgeD0iNTY2IiB5PSIxMjIiIHRleHQtYW5jaG9yPSJzdGFydCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPuODl+ODreODs+ODl+ODiOOCpOODs+OCuOOCp+OCr+OCt+ODp+ODs++8iDEy77yJPC90ZXh0PjxwYXRoIGQ9Ik00NDAsNjIuMCBDNTAwLDYyLjAgNTAwLDE1NCA1NjAsMTU0IiBjbGFzcz0ic20iLz48dGV4dCB4PSI1NjYiIHk9IjE1NCIgdGV4dC1hbmNob3I9InN0YXJ0IiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyI+5YiG5pWj5a2m57+S44Gu6YCa5L+h77yIOeODuzEw77yJPC90ZXh0PjxwYXRoIGQ9Ik00NDAsNjIuMCBDNTAwLDYyLjAgNTAwLDIwNCA1NjAsMjA0IiBjbGFzcz0ic20iLz48dGV4dCB4PSI1NjYiIHk9IjIwNCIgdGV4dC1hbmNob3I9InN0YXJ0IiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyI+44OH44O844K/44K744Oz44K/77yIOO+8iTwvdGV4dD48cGF0aCBkPSJNNDQwLDYyLjAgQzUwMCw2Mi4wIDUwMCwyMjIgNTYwLDIyMiIgY2xhc3M9InNtIi8+PHRleHQgeD0iNTY2IiB5PSIyMjIiIHRleHQtYW5jaG9yPSJzdGFydCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPuOCteODs+ODieODnOODg+OCr+OCue+8iDjvvIk8L3RleHQ+PHBhdGggZD0iTTQ0MCw2Mi4wIEM1MDAsNjIuMCA1MDAsMjU0IDU2MCwyNTQiIGNsYXNzPSJzbSIvPjx0ZXh0IHg9IjU2NiIgeT0iMjU0IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj5HUFXjg7tIQk3vvIg177yJPC90ZXh0PjxwYXRoIGQ9Ik00NDAsNjIuMCBDNTAwLDYyLjAgNTAwLDE3MiA1NjAsMTcyIiBjbGFzcz0ic20iLz48dGV4dCB4PSI1NjYiIHk9IjE3MiIgdGV4dC1hbmNob3I9InN0YXJ0IiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyI+SlNPTuODu0FQSe+8iDEw77yJPC90ZXh0PjxwYXRoIGQ9Ik00NDAsNjIuMCBDNTAwLDYyLjAgNTAwLDM1NCA1NjAsMzU0IiBjbGFzcz0ic20iLz48dGV4dCB4PSI1NjYiIHk9IjM1NCIgdGV4dC1hbmNob3I9InN0YXJ0IiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyI+5bCC55So5Zue6Lev77yIM++8iTwvdGV4dD48cGF0aCBkPSJNNDQwLDYyLjAgQzUwMCw2Mi4wIDUwMCw0MDQgNTYwLDQwNCIgY2xhc3M9InNtIi8+PHRleHQgeD0iNTY2IiB5PSI0MDQiIHRleHQtYW5jaG9yPSJzdGFydCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPuS9jueyvuW6pua8lOeul++8iDLvvIk8L3RleHQ+PHRleHQgeD0iNjAwIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMgYWNjIGIiPkFJIOOBjOS+neWtmOOBl+OBpuOBhOOCi+S4i+OBruWxpOOBrumDqOWTgTwvdGV4dD48dGV4dCB4PSIzNjAiIHk9IjQ1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQtcyBiIj7mnIDmlrDjga7mioDooZPjgbvjganjgIHkuIvjga7lsaTjga7lhajpg6jjgavkvp3lrZjjgZfjgabjgYTjgos8L3RleHQ+PHRleHQgeD0iMzYwIiB5PSI0ODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+5LiL44Gu5bGk44KS55+l44KJ44Gq44GE44Go44CB44Gq44Gc6YGF44GE44Gu44GL44O744Gq44Gc6auY44GE44Gu44GL44O744Gq44Gc5Y2x44Gq44GE44Gu44GL44GM5YiG44GL44KJ44Gq44GEPC90ZXh0Pjwvc3ZnPgo="></div>
+      <p class="caption">最新の技術ほど、下の層の全部に依存している。下の層を知らずに上の層だけを見ると、なぜ遅いのか、なぜ高いのか、なぜ危ないのかが分からない。</p>
+      
+      </div>
+        <div class="pageno">8</div>
+      </section>
+<section class="slide dark ">
+      <div class="sec-wrap">
+        <div class="sec-n">16.2</div>
+        <h1 class="sec-name">繰り返し現れた考え方</h1>
+        <p class="sec-tag">同じ考え方が、別の回で別の姿をして現れる</p>
+      </div><div class="motif"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.2　考え方</div>
+        <h2>7つの考え方と、16回の対応</h2>
+      </header><div class="body">
+      <div class="figwrap"><img class="fig" alt="図 16-02" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNDIwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjQyMCIgcm9sZT0iaW1nIj48c3R5bGU+CnN2ZyB7IGZvbnQtZmFtaWx5OiAiSGVsdmV0aWNhIE5ldWUiLCBBcmlhbCwgIkhpcmFnaW5vIFNhbnMiLCAiWXUgR290aGljIiwgIk5vdG8gU2FucyBKUCIsIHNhbnMtc2VyaWY7IH0KLyog57ea44Gu44Kv44Op44K544KS5YWI44Gr572u44GP44CCZmlsbDogbm9uZSDjgpLmjIHjgZ/jgZvjgabjgYTjgovjga7jga/jgIHnt5rjgaDjgZHjga7lm7PlvaLjgYwKICAg5pei5a6a44Gu6buS44Gn5aGX44KJ44KM44Gq44GE44KI44GG44Gr44GZ44KL44Gf44KB44CC44Gf44Gg44GX44GT44KM44KS5aGX44KK44Gu44Kv44Op44K544KI44KKCiAgIOW+jOOBq+abuOOBj+OBqOOAgeWQjOOBmOips+e0sOW6puOBquOBruOBp+W+jOWLneOBoeOBpyBjbHM9J3RpbnQyIHMnIOOBruWhl+OCiuOBjOa2iOOBiOOCi+OAggogICDlrp/pmpvjgZ3jgYbjgarjgaPjgabjgYrjgorjgIHlhajlm7PjgafloZfjgorjgYzlh7rjgabjgYTjgarjgYvjgaPjgZ/vvIgyMDI2LTA5LTIyIOOBq+S/ruato++8ieOAgiAqLwoucyAgICB7IHN0cm9rZTogIzE2MTkxZDsgc3Ryb2tlLXdpZHRoOiAxLjY7IGZpbGw6IG5vbmU7IH0KLnMyICAgeyBzdHJva2U6ICMxNjE5MWQ7IHN0cm9rZS13aWR0aDogMi42OyBmaWxsOiBub25lOyB9Ci5zbSAgIHsgc3Ryb2tlOiAjNWY2NjcyOyBzdHJva2Utd2lkdGg6IDEuMjsgZmlsbDogbm9uZTsgfQouc2EgICB7IHN0cm9rZTogIzBiNWNhZDsgc3Ryb2tlLXdpZHRoOiAyLjI7IGZpbGw6IG5vbmU7IH0KLmRhc2ggeyBzdHJva2UtZGFzaGFycmF5OiA1IDQ7IH0KLmRvdCAgeyBzdHJva2UtZGFzaGFycmF5OiAxLjUgMzsgfQovKiDloZfjgorjga7jgq/jg6njgrnjgILnt5rjga7jgq/jg6njgrnjgojjgorlvozjgavnva7jgY/jgZPjgajjgacgY2xzPSd0aW50MiBzJyDjgYzloZfjgonjgozjgosgKi8KLmJnICAgeyBmaWxsOiAjZmZmZmZmOyB9Ci5pbmsgIHsgZmlsbDogIzE2MTkxZDsgfQoubXV0ICB7IGZpbGw6ICM1ZjY2NzI7IH0KLnRpbnQgeyBmaWxsOiAjZWVmMWY1OyB9Ci50aW50MnsgZmlsbDogI2RkZTRlYzsgfQouYWNjICB7IGZpbGw6ICMwYjVjYWQ7IH0KLmFjY1QgeyBmaWxsOiAjZDllNmY0OyB9Ci5ub25lIHsgZmlsbDogbm9uZTsgfQp0ZXh0ICB7IGZpbGw6ICMxNjE5MWQ7IGZvbnQtc2l6ZTogMTRweDsgfQoudC1zICB7IGZvbnQtc2l6ZTogMTJweDsgfQoudC14cyB7IGZvbnQtc2l6ZTogMTAuNXB4OyB9Ci50LWwgIHsgZm9udC1zaXplOiAxN3B4OyB9Ci50LXhsIHsgZm9udC1zaXplOiAyMXB4OyB9Ci5iICAgIHsgZm9udC13ZWlnaHQ6IDcwMDsgfQouaSAgICB7IGZvbnQtc3R5bGU6IGl0YWxpYzsgfQoubSAgICB7IGZvbnQtZmFtaWx5OiAiU0YgTW9ubyIsIE1lbmxvLCBDb25zb2xhcywgbW9ub3NwYWNlOyB9Ci5sYmwgIHsgZmlsbDogIzVmNjY3MjsgfQpAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgLmJnICAgeyBmaWxsOiAjMTQxNzFiOyB9CiAgLmluayAgeyBmaWxsOiAjZThlYmVmOyB9CiAgLm11dCAgeyBmaWxsOiAjOWFhM2IwOyB9CiAgLnRpbnQgeyBmaWxsOiAjMjMyODMwOyB9CiAgLnRpbnQyeyBmaWxsOiAjMmUzNDNkOyB9CiAgLmFjYyAgeyBmaWxsOiAjNmFiMGYzOyB9CiAgLmFjY1QgeyBmaWxsOiAjMWUyYzNjOyB9CiAgLnMsIC5zMiB7IHN0cm9rZTogI2U4ZWJlZjsgfQogIC5zbSAgIHsgc3Ryb2tlOiAjOWFhM2IwOyB9CiAgLnNhICAgeyBzdHJva2U6ICM2YWIwZjM7IH0KICB0ZXh0ICB7IGZpbGw6ICNlOGViZWY7IH0KICAubGJsICB7IGZpbGw6ICM5YWEzYjA7IH0KfQo8L3N0eWxlPgo8ZGVmcz4KIDxtYXJrZXIgaWQ9ImEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9ImluayIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0iYWEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9ImFjYyIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0iYW0iIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYiIG1hcmtlckhlaWdodD0iNiIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9Im11dCIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0ibyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI1IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2Ij4KICAgPGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjMuNSIgY2xhc3M9ImJnIHMiLz48L21hcmtlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNzIwIiBoZWlnaHQ9IjQyMCIgY2xhc3M9ImJnIi8+PHRleHQgeD0iMjM1LjAiIHk9IjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBiIj4xPC90ZXh0Pjx0ZXh0IHg9IjI2NS4wIiB5PSI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMgYiI+MjwvdGV4dD48dGV4dCB4PSIyOTUuMCIgeT0iNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGIiPjM8L3RleHQ+PHRleHQgeD0iMzI1LjAiIHk9IjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBiIj40PC90ZXh0Pjx0ZXh0IHg9IjM1NS4wIiB5PSI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMgYiI+NTwvdGV4dD48dGV4dCB4PSIzODUuMCIgeT0iNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGIiPjY8L3RleHQ+PHRleHQgeD0iNDE1LjAiIHk9IjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBiIj43PC90ZXh0Pjx0ZXh0IHg9IjQ0NS4wIiB5PSI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMgYiI+ODwvdGV4dD48dGV4dCB4PSI0NzUuMCIgeT0iNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGIiPjk8L3RleHQ+PHRleHQgeD0iNTA1LjAiIHk9IjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBiIj4xMDwvdGV4dD48dGV4dCB4PSI1MzUuMCIgeT0iNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGIiPjExPC90ZXh0Pjx0ZXh0IHg9IjU2NS4wIiB5PSI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMgYiI+MTI8L3RleHQ+PHRleHQgeD0iNTk1LjAiIHk9IjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBiIj4xMzwvdGV4dD48dGV4dCB4PSI2MjUuMCIgeT0iNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGIiPjE0PC90ZXh0Pjx0ZXh0IHg9IjY1NS4wIiB5PSI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMgYiI+MTU8L3RleHQ+PHRleHQgeD0iNDQ1LjAiIHk9IjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPuWbnjwvdGV4dD48dGV4dCB4PSIyMDgiIHk9Ijg4LjAiIHRleHQtYW5jaG9yPSJlbmQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj4oMSkg5oq96LGh5YyW44Go6ZqO5bGkPC90ZXh0PjxyZWN0IHg9IjIyMCIgeT0iNzAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iMjUwIiB5PSI3MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSIyODAiIHk9IjcwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJhY2MiLz48cmVjdCB4PSIzMTAiIHk9IjcwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJhY2MiLz48cmVjdCB4PSIzNDAiIHk9IjcwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJiZyIvPjxyZWN0IHg9IjM3MCIgeT0iNzAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjY1QiLz48cmVjdCB4PSI0MDAiIHk9IjcwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJhY2NUIi8+PHJlY3QgeD0iNDMwIiB5PSI3MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjVCIvPjxyZWN0IHg9IjQ2MCIgeT0iNzAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjYyIvPjxyZWN0IHg9IjQ5MCIgeT0iNzAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNTIwIiB5PSI3MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI1NTAiIHk9IjcwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJiZyIvPjxyZWN0IHg9IjU4MCIgeT0iNzAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjY1QiLz48cmVjdCB4PSI2MTAiIHk9IjcwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJhY2NUIi8+PHJlY3QgeD0iNjQwIiB5PSI3MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjVCIvPjx0ZXh0IHg9IjY4NCIgeT0iODguMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPjk8L3RleHQ+PHRleHQgeD0iMjA4IiB5PSIxMjQuMCIgdGV4dC1hbmNob3I9ImVuZCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPigyKSDlr77lv5zooajjgpLmjJ/jgpPjgaflubvjgpLopovjgZvjgos8L3RleHQ+PHJlY3QgeD0iMjIwIiB5PSIxMDYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iMjUwIiB5PSIxMDYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iMjgwIiB5PSIxMDYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iMzEwIiB5PSIxMDYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iMzQwIiB5PSIxMDYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjYyIvPjxyZWN0IHg9IjM3MCIgeT0iMTA2IiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJhY2MiLz48cmVjdCB4PSI0MDAiIHk9IjEwNiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjIi8+PHJlY3QgeD0iNDMwIiB5PSIxMDYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjYyIvPjxyZWN0IHg9IjQ2MCIgeT0iMTA2IiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJhY2NUIi8+PHJlY3QgeD0iNDkwIiB5PSIxMDYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjY1QiLz48cmVjdCB4PSI1MjAiIHk9IjEwNiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI1NTAiIHk9IjEwNiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI1ODAiIHk9IjEwNiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI2MTAiIHk9IjEwNiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI2NDAiIHk9IjEwNiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48dGV4dCB4PSI2ODQiIHk9IjEyNC4wIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+NjwvdGV4dD48dGV4dCB4PSIyMDgiIHk9IjE2MC4wIiB0ZXh0LWFuY2hvcj0iZW5kIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyI+KDMpIOWxgOaJgOaAp+OBqOOCreODo+ODg+OCt+ODpTwvdGV4dD48cmVjdCB4PSIyMjAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSIyNTAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSIyODAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSIzMTAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSIzNDAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjIi8+PHJlY3QgeD0iMzcwIiB5PSIxNDIiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjY1QiLz48cmVjdCB4PSI0MDAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI0MzAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI0NjAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI0OTAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjVCIvPjxyZWN0IHg9IjUyMCIgeT0iMTQyIiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJhY2NUIi8+PHJlY3QgeD0iNTUwIiB5PSIxNDIiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNTgwIiB5PSIxNDIiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNjEwIiB5PSIxNDIiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjY1QiLz48cmVjdCB4PSI2NDAiIHk9IjE0MiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48dGV4dCB4PSI2ODQiIHk9IjE2MC4wIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+NTwvdGV4dD48dGV4dCB4PSIyMDgiIHk9IjE5Ni4wIiB0ZXh0LWFuY2hvcj0iZW5kIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyI+KDQpIOerr+eCueOBq+izouOBleOAgemWouaJgOOBp+atouOCgeOCizwvdGV4dD48cmVjdCB4PSIyMjAiIHk9IjE3OCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSIyNTAiIHk9IjE3OCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSIyODAiIHk9IjE3OCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSIzMTAiIHk9IjE3OCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSIzNDAiIHk9IjE3OCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSIzNzAiIHk9IjE3OCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI0MDAiIHk9IjE3OCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjIi8+PHJlY3QgeD0iNDMwIiB5PSIxNzgiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNDYwIiB5PSIxNzgiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjY1QiLz48cmVjdCB4PSI0OTAiIHk9IjE3OCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjIi8+PHJlY3QgeD0iNTIwIiB5PSIxNzgiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNTUwIiB5PSIxNzgiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjY1QiLz48cmVjdCB4PSI1ODAiIHk9IjE3OCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI2MTAiIHk9IjE3OCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI2NDAiIHk9IjE3OCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjIi8+PHRleHQgeD0iNjg0IiB5PSIxOTYuMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPjU8L3RleHQ+PHRleHQgeD0iMjA4IiB5PSIyMzIuMCIgdGV4dC1hbmNob3I9ImVuZCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPig1KSDjg4fjg7zjgr/jgajjgrPjg7zjg4njga7looPnlYw8L3RleHQ+PHJlY3QgeD0iMjIwIiB5PSIyMTQiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iMjUwIiB5PSIyMTQiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iMjgwIiB5PSIyMTQiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjYyIvPjxyZWN0IHg9IjMxMCIgeT0iMjE0IiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJhY2MiLz48cmVjdCB4PSIzNDAiIHk9IjIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSIzNzAiIHk9IjIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI0MDAiIHk9IjIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI0MzAiIHk9IjIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI0NjAiIHk9IjIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI0OTAiIHk9IjIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI1MjAiIHk9IjIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI1NTAiIHk9IjIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjIi8+PHJlY3QgeD0iNTgwIiB5PSIyMTQiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNjEwIiB5PSIyMTQiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjY1QiLz48cmVjdCB4PSI2NDAiIHk9IjIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjIi8+PHRleHQgeD0iNjg0IiB5PSIyMzIuMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPjU8L3RleHQ+PHRleHQgeD0iMjA4IiB5PSIyNjguMCIgdGV4dC1hbmNob3I9ImVuZCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPig2KSDpmZDnlYzjgpLnn6XjgaPjgabov4Llm57jgZnjgos8L3RleHQ+PHJlY3QgeD0iMjIwIiB5PSIyNTAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjYyIvPjxyZWN0IHg9IjI1MCIgeT0iMjUwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJhY2MiLz48cmVjdCB4PSIyODAiIHk9IjI1MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSIzMTAiIHk9IjI1MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjVCIvPjxyZWN0IHg9IjM0MCIgeT0iMjUwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJhY2NUIi8+PHJlY3QgeD0iMzcwIiB5PSIyNTAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNDAwIiB5PSIyNTAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNDMwIiB5PSIyNTAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNDYwIiB5PSIyNTAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNDkwIiB5PSIyNTAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNTIwIiB5PSIyNTAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjY1QiLz48cmVjdCB4PSI1NTAiIHk9IjI1MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI1ODAiIHk9IjI1MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI2MTAiIHk9IjI1MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjVCIvPjxyZWN0IHg9IjY0MCIgeT0iMjUwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJhY2NUIi8+PHRleHQgeD0iNjg0IiB5PSIyNjguMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPjc8L3RleHQ+PHRleHQgeD0iMjA4IiB5PSIzMDQuMCIgdGV4dC1hbmNob3I9ImVuZCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPig3KSDopo/mqKHjga/os6rjgpLlpInjgYjjgos8L3RleHQ+PHJlY3QgeD0iMjIwIiB5PSIyODYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iMjUwIiB5PSIyODYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjY1QiLz48cmVjdCB4PSIyODAiIHk9IjI4NiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjIi8+PHJlY3QgeD0iMzEwIiB5PSIyODYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iMzQwIiB5PSIyODYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iMzcwIiB5PSIyODYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNDAwIiB5PSIyODYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNDMwIiB5PSIyODYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNDYwIiB5PSIyODYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjY1QiLz48cmVjdCB4PSI0OTAiIHk9IjI4NiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI1MjAiIHk9IjI4NiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI1NTAiIHk9IjI4NiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYmciLz48cmVjdCB4PSI1ODAiIHk9IjI4NiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiBjbGFzcz0iYWNjIi8+PHJlY3QgeD0iNjEwIiB5PSIyODYiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgY2xhc3M9ImFjYyIvPjxyZWN0IHg9IjY0MCIgeT0iMjg2IiB3aWR0aD0iMzAiIGhlaWdodD0iMzYiIGNsYXNzPSJhY2NUIi8+PHRleHQgeD0iNjg0IiB5PSIzMDQuMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPjY8L3RleHQ+PGxpbmUgeDE9IjIyMCIgeTE9IjcwIiB4Mj0iMjIwIiB5Mj0iMzIyIiBjbGFzcz0ic20iLz48bGluZSB4MT0iMjUwIiB5MT0iNzAiIHgyPSIyNTAiIHkyPSIzMjIiIGNsYXNzPSJzbSIvPjxsaW5lIHgxPSIyODAiIHkxPSI3MCIgeDI9IjI4MCIgeTI9IjMyMiIgY2xhc3M9InNtIi8+PGxpbmUgeDE9IjMxMCIgeTE9IjcwIiB4Mj0iMzEwIiB5Mj0iMzIyIiBjbGFzcz0ic20iLz48bGluZSB4MT0iMzQwIiB5MT0iNzAiIHgyPSIzNDAiIHkyPSIzMjIiIGNsYXNzPSJzbSIvPjxsaW5lIHgxPSIzNzAiIHkxPSI3MCIgeDI9IjM3MCIgeTI9IjMyMiIgY2xhc3M9InNtIi8+PGxpbmUgeDE9IjQwMCIgeTE9IjcwIiB4Mj0iNDAwIiB5Mj0iMzIyIiBjbGFzcz0ic20iLz48bGluZSB4MT0iNDMwIiB5MT0iNzAiIHgyPSI0MzAiIHkyPSIzMjIiIGNsYXNzPSJzbSIvPjxsaW5lIHgxPSI0NjAiIHkxPSI3MCIgeDI9IjQ2MCIgeTI9IjMyMiIgY2xhc3M9InNtIi8+PGxpbmUgeDE9IjQ5MCIgeTE9IjcwIiB4Mj0iNDkwIiB5Mj0iMzIyIiBjbGFzcz0ic20iLz48bGluZSB4MT0iNTIwIiB5MT0iNzAiIHgyPSI1MjAiIHkyPSIzMjIiIGNsYXNzPSJzbSIvPjxsaW5lIHgxPSI1NTAiIHkxPSI3MCIgeDI9IjU1MCIgeTI9IjMyMiIgY2xhc3M9InNtIi8+PGxpbmUgeDE9IjU4MCIgeTE9IjcwIiB4Mj0iNTgwIiB5Mj0iMzIyIiBjbGFzcz0ic20iLz48bGluZSB4MT0iNjEwIiB5MT0iNzAiIHgyPSI2MTAiIHkyPSIzMjIiIGNsYXNzPSJzbSIvPjxsaW5lIHgxPSI2NDAiIHkxPSI3MCIgeDI9IjY0MCIgeTI9IjMyMiIgY2xhc3M9InNtIi8+PGxpbmUgeDE9IjY3MCIgeTE9IjcwIiB4Mj0iNjcwIiB5Mj0iMzIyIiBjbGFzcz0ic20iLz48bGluZSB4MT0iMjIwIiB5MT0iNzAiIHgyPSI2NzAiIHkyPSI3MCIgY2xhc3M9InNtIi8+PGxpbmUgeDE9IjIyMCIgeTE9IjEwNiIgeDI9IjY3MCIgeTI9IjEwNiIgY2xhc3M9InNtIi8+PGxpbmUgeDE9IjIyMCIgeTE9IjE0MiIgeDI9IjY3MCIgeTI9IjE0MiIgY2xhc3M9InNtIi8+PGxpbmUgeDE9IjIyMCIgeTE9IjE3OCIgeDI9IjY3MCIgeTI9IjE3OCIgY2xhc3M9InNtIi8+PGxpbmUgeDE9IjIyMCIgeTE9IjIxNCIgeDI9IjY3MCIgeTI9IjIxNCIgY2xhc3M9InNtIi8+PGxpbmUgeDE9IjIyMCIgeTE9IjI1MCIgeDI9IjY3MCIgeTI9IjI1MCIgY2xhc3M9InNtIi8+PGxpbmUgeDE9IjIyMCIgeTE9IjI4NiIgeDI9IjY3MCIgeTI9IjI4NiIgY2xhc3M9InNtIi8+PGxpbmUgeDE9IjIyMCIgeTE9IjMyMiIgeDI9IjY3MCIgeTI9IjMyMiIgY2xhc3M9InNtIi8+PHRleHQgeD0iNjg4IiB5PSI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMgbGJsIj7lm57mlbA8L3RleHQ+PHJlY3QgeD0iMjIwIiB5PSIzNDAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgY2xhc3M9ImFjYyBzIi8+PHRleHQgeD0iMjQyIiB5PSIzNDgiIHRleHQtYW5jaG9yPSJzdGFydCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPuS4reW/g+eahOOBq+ePvuOCjOOBn+WbnjwvdGV4dD48cmVjdCB4PSIzODAiIHk9IjM0MCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBjbGFzcz0iYWNjVCBzIi8+PHRleHQgeD0iNDAyIiB5PSIzNDgiIHRleHQtYW5jaG9yPSJzdGFydCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPumWouS/guOBmeOCi+WbnjwvdGV4dD48dGV4dCB4PSIzNjAiIHk9IjM4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQtcyBiIj7lkIzjgZjogIPjgYjmlrnjgYzjgIHliKXjga7lm57jgafliKXjga7lp7/jgpLjgZfjgabkvZXluqbjgoLnj77jgozjgZ88L3RleHQ+PC9zdmc+Cg=="></div>
+      
+      
+      </div>
+        <div class="pageno">10</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.2　考え方</div>
+        <h2>繰り返し現れた考え方 (1)〜(4)</h2>
+      </header><div class="body">
+      <div class="cards" style="--per:2"><div class="card">
+      <div class="card-h">(1) 抽象化と階層</div>
+      <div class="card-b">ゲート→CPU、機械語→高級言語、物理層→アプリケーション層、ブロック→ファイル、行列の掛け算→LLM→エージェント。各層は下の層の詳細を知らずに仕事ができる</div>
+    </div><div class="card">
+      <div class="card-h">(2) 対応表を挟んで幻を見せる</div>
+      <div class="card-b">仮想記憶、SSD の論理・物理変換、ファイルシステム、DNS、NAT、仮想化。間に表を1枚挟むだけで、上の層に都合のよい世界を作れる</div>
+    </div><div class="card">
+      <div class="card-h">(3) 局所性と階層的なキャッシュ</div>
+      <div class="card-b">CPU キャッシュ、ページング、DNS キャッシュ、CDN、データベースのバッファ、そして LLM の KV キャッシュ。よく使うものを近くに置く</div>
+    </div><div class="card">
+      <div class="card-h">(4) 端点に賢さを置き、関所で止める</div>
+      <div class="card-b">TCP の信頼性は端で作った。OS はシステムコールで、エージェントのホストはツール呼び出しで止める。どこで判断し、どこで止めるかを決めることが設計である</div>
+    </div></div>
+      </div>
+        <div class="pageno">11</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.2　考え方</div>
+        <h2>繰り返し現れた考え方 (5)〜(7)</h2>
+      </header><div class="body">
+      <div class="cards" style="--per:3"><div class="card">
+      <div class="card-h">(5) データとコードの境界</div>
+      <div class="card-b">ノイマン型がもたらした力と危うさ。万能チューリングマシンの実装形であると同時に、バッファオーバフロー、SQLi、XSS、プロンプトインジェクションの根でもある</div>
+    </div><div class="card">
+      <div class="card-h">(6) 限界を知って迂回する</div>
+      <div class="card-b">停止問題、NP完全、アムダールの法則、CAP 定理、ハルシネーション。近似する、対象を狭める、人間を入れる —— 正しい迂回路を選ぶために知る</div>
+    </div><div class="card acc">
+      <div class="card-h">(7) 規模は質を変える</div>
+      <div class="card-b">ムーアの法則の1000倍、網の網、6ND、スケーリング則、作業の長さの倍増。同時に、誤りの積み重なり、電力、O(n²) の壁のように規模ゆえの問題もある</div>
+    </div></div>
+      <p class="note">量が何桁も変わると、できることの種類が変わる。だから桁を見積もる力が要る —— 毎回「手を動かして数値を出す問題」を入れてきたのは、このためである。</p></div>
+        <div class="pageno">12</div>
+      </section>
+<section class="slide dark ">
+      <div class="sec-wrap">
+        <div class="sec-n">16.3</div>
+        <h1 class="sec-name">ポートフォリオの疑問に答える</h1>
+        <p class="sec-tag">「分からなかったこと」に、40分かけて答える</p>
+      </div><div class="motif"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.3　疑問の選び方</div>
+        <h2>疑問の選び方</h2>
+      </header><div class="body"><p class="lead">教員は第1〜15回のポートフォリオの「分からなかったこと」をすべて読み、次の手順で選んだ。</p>
+      <div class="steps" style="--n:4">
+      <div class="step first">
+        <div class="st-n">1</div>
+        <div class="st-h">匿名にする</div>
+        <div class="st-b">名前や、個人が分かる書き方は消す</div>
+      </div>
+      <div class="step">
+        <div class="st-n">2</div>
+        <div class="st-h">似た疑問を束ねる</div>
+        <div class="st-b">言い回しが違っても、根が同じものは1つにまとめる</div>
+      </div>
+      <div class="step">
+        <div class="st-n">3</div>
+        <div class="st-h">選ぶ</div>
+        <div class="st-b">書いた人が多いもの、講義全体に関わるもの、答えると他の回の理解が深まるものを優先する</div>
+      </div>
+      <div class="step">
+        <div class="st-n">4</div>
+        <div class="st-h">回に戻す</div>
+        <div class="st-b">何回のどの話に関わるかを付けて、答えの中でそこへ戻る</div>
+      </div></div>
+      <p class="sub">選ばれなかった疑問には、Moodle で個別に答える。</p></div>
+        <div class="pageno">14</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.3　今年度の疑問</div>
+        <h2>【当日差し込み】今年度の疑問</h2>
+      </header><div class="body">
+      <div class="split"><div class="col"><div class="col-h">Q.</div><p class="col-b">（疑問の要約。学生の言葉をなるべく残す）<br><br>関係する回：第N回 N.N</p></div><div class="col"><div class="col-h">A.</div><p class="col-b">（答え。講義のどの考え方で説明できるかを必ず示す）<br><br>→ 考え方 (N)</p></div></div>
+      <p class="note">【当日差し込み】この枚を複製して1問1枚にする（8〜12問）。手順は docs/portfolio-qa.md。</p></div>
+        <div class="pageno">15</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.3　出やすい疑問</div>
+        <h2>出やすい疑問：原理（第1〜4回）</h2>
+      </header><div class="body">
+      <table class="tbl  "><colgroup><col style="width:30.51%"><col style="width:59.32%"><col style="width:10.17%"></colgroup><thead><tr><th>Q.（関係する回）</th><th>A.</th><th>考え方</th></tr></thead><tbody><tr><td>量子計算機ができたら、今の計算機は要らなくなるのか<br>（第1回 1.3、第2回 2.4、第12回 12.2）</td><td>ならない。計算できる問題の範囲は変えない（停止問題は解けない）。速くなるのは素因数分解など特定の問題に限られ、NP完全問題を多項式時間で解けるとは考えられていない。GPU と同じく、特定の計算を任せる専用の装置になる。ただし公開鍵暗号への影響は本物である</td><td>(6)</td></tr><tr><td>停止問題が解けないのに、なぜプログラムはだいたいちゃんと動くのか<br>（第1回 1.3、第4回 4.5）</td><td>停止問題が言うのは「どんなプログラムにも使える判定の方法はない」こと。個々のプログラムの多くは、止まることを示せる単純な形をしている。そのうえでテスト（近似する）・型（対象を狭める）・レビュー（人間を入れる）を重ねる</td><td>(6)</td></tr><tr><td>なぜ今でも2進数なのか。10進数のほうが人間には分かりやすいのに<br>（第2回 2.1、第3回 3.1）</td><td>計算機にとっての分かりやすさは、電気の状態を誤りなく区別できること。2状態なら雑音に強く、スイッチ1個で作れる。人間に見せるときだけ10進数に直せばよい（SSD は多段階の電圧で容量を稼ぐ代わりに、誤り訂正が要る）</td><td>(1)</td></tr></tbody></table>
+      </div>
+        <div class="pageno">16</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.3　出やすい疑問</div>
+        <h2>出やすい疑問：ハードウェア（第3・5・6回）</h2>
+      </header><div class="body">
+      <table class="tbl  "><colgroup><col style="width:30.51%"><col style="width:59.32%"><col style="width:10.17%"></colgroup><thead><tr><th>Q.（関係する回）</th><th>A.</th><th>考え方</th></tr></thead><tbody><tr><td>CPU のクロック周波数は、なぜ 5 GHz 前後で止まっているのか<br>（第3回 3.4、第5回 5.4）</td><td>周波数を上げると、消費電力と発熱が急に増えるから。デナード則が2000年代半ばに成り立たなくなり、以降の性能は周波数ではなく並列性（マルチコア、SIMD、GPU）と専用回路で稼いでいる。第13回の深層学習の計算機は、この流れの行き着いた形である</td><td>(7)</td></tr><tr><td>SSD には寿命があると聞いた。HDD はなくなるのか<br>（第6回 6.2）</td><td>セルは書き換えのたびに劣化するので、ウェアレベリングで散らし、対応表で隠している。HDD は個人の計算機からはほぼ消えたが、容量あたりの値段ではまだ安く、データセンタの大容量の層に残っている（2026年時点）。記憶階層のいちばん下の段である</td><td>(2)(3)</td></tr></tbody></table>
+      </div>
+        <div class="pageno">17</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.3　出やすい疑問</div>
+        <h2>出やすい疑問：ソフトウェアと OS（第4・7・8回）</h2>
+      </header><div class="body">
+      <table class="tbl  "><colgroup><col style="width:30.51%"><col style="width:59.32%"><col style="width:10.17%"></colgroup><thead><tr><th>Q.（関係する回）</th><th>A.</th><th>考え方</th></tr></thead><tbody><tr><td>OS の更新で、なぜ再起動が要るのか<br>（第7回 7.1）</td><td>動いているカーネルや、多くのプロセスが使っているライブラリは、動いている最中に中身を差し替えにくい。実行途中の処理が矛盾した状態に陥りうる（第11回の「中途半端な状態」と同じ問題）。再起動すれば、すべてを新しい版で立ち上げ直せる</td><td>—</td></tr><tr><td>仮想機械とコンテナは、結局どちらを使えばよいのか<br>（第8回 8.3）</td><td>何を共有してよいかで決まる。仮想機械は OS ごと分け、隔離が強いが重い。コンテナはカーネルを共有し、軽いがカーネルの脆弱性は全体に及ぶ。クラウドでは仮想機械の中でコンテナを動かし、強い境界と軽い境界を重ねる。第15回のサンドボックスも同じ選択を迫られる</td><td>(2)</td></tr></tbody></table>
+      </div>
+        <div class="pageno">18</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.3　出やすい疑問</div>
+        <h2>出やすい疑問：ネットワークとセキュリティ</h2>
+      </header><div class="body">
+      <table class="tbl  "><colgroup><col style="width:30.51%"><col style="width:59.32%"><col style="width:10.17%"></colgroup><thead><tr><th>Q.（関係する回）</th><th>A.</th><th>考え方</th></tr></thead><tbody><tr><td>IPv6 への移行は、なぜこんなに遅いのか<br>（第9回 9.5）</td><td>NAT がアドレス枯渇の痛みを和らげてしまった。困っていない人は移行の費用を払わず、互換性がないので両方を動かし続ける必要がある。技術の優劣ではなく、移行の費用を誰が払うかの問題。耐量子暗号への移行（第12回）も同じ構図で進む</td><td>—</td></tr><tr><td>ブラウザに鍵マークが出ていれば、安全なサイトなのか<br>（第10回 10.3、第12回 12.3）</td><td>保証するのは、相手がそのドメイン名の持ち主であることと、通信が盗み見・改竄されていないことだけ。持ち主が誠実かは保証しない。見るべきは「本当に行きたかったドメインか」。パスキーはこの確認を端末に任せる</td><td>(4)</td></tr><tr><td>パスワードは、いずれなくなるのか<br>（第12回 12.4）</td><td>減っていくが、すぐにはなくならない。パスキーは使い回しとフィッシングを原理的に解き、主要なサービスと OS が対応している（2026年時点）。ただし端末をなくしたときの回復、古いシステム、共有の端末などで残る</td><td>—</td></tr></tbody></table>
+      </div>
+        <div class="pageno">19</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.3　出やすい疑問</div>
+        <h2>出やすい疑問：AI（第13〜15回）</h2>
+      </header><div class="body">
+      <table class="tbl  "><colgroup><col style="width:30.51%"><col style="width:59.32%"><col style="width:10.17%"></colgroup><thead><tr><th>Q.（関係する回）</th><th>A.</th><th>考え方</th></tr></thead><tbody><tr><td>LLM は、言葉を「理解」しているのか<br>（第14回 14.5）</td><td>計算の中身は分かっている（行列の掛け算と、確率分布からの選択）。内部で何が表現されているかは、作った人間にも十分には分からない。「理解」の定義しだいなので、問いを置き換える —— どういう場面で、どれくらい信用してよいか。それなら検証できる</td><td>(6)</td></tr><tr><td>AI はなぜそんなに電気を使うのか<br>（第13回 13.4、第14回 14.4）</td><td>計算の量が桁違いだから。70億パラメータの学習で GPU 1000台・数日。最先端はその数桁上で、推論は利用者の数だけ毎回繰り返される。デナード則が終わったので、計算を増やせばそのまま電力が増える。低精度演算・量子化・専用回路は1回あたりの電力を減らす工夫</td><td>(7)</td></tr></tbody></table>
+      </div>
+        <div class="pageno">20</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.3　出やすい疑問</div>
+        <h2>A. ある。むしろ増えている。理由は3つ</h2>
+      </header><div class="body"><p class="lead">Q. AI がコードを書いてくれるなら、プログラミングや計算機の原理を学ぶ意味はあるのか。<br>（第1回 1.0、第4回 4.5、第15回 15.3）</p>
+      <div class="cards" style="--per:3"><div class="card">
+      <div class="card-h">信用してよいかを判断する</div>
+      <div class="card-b">どんなプログラムにも使える正しさの判定法はない（第1回）。AI が書いたコードも、テスト・型・レビューで確かめる必要がある（第4回）</div>
+    </div><div class="card">
+      <div class="card-h">何を頼み、どこで止めるか</div>
+      <div class="card-b">権限、承認の関所、サンドボックス —— 第15回の対策は、OS、仮想化、セキュリティの知識がなければ設計できない</div>
+    </div><div class="card">
+      <div class="card-h">原因は下の層にある</div>
+      <div class="card-b">遅い・高い・危ないとき、メモリ待ちか（第5回）、通信か（第10回）、計算量か（第2回）を見分けるのは、原理を知っている人間である</div>
+    </div></div>
+      <p class="note">AI の道具は数か月で入れ替わるが、道具を評価するための原理は入れ替わらない。</p></div>
+        <div class="pageno">21</div>
+      </section>
+<section class="slide dark ">
+      <div class="sec-wrap">
+        <div class="sec-n">16.4</div>
+        <h1 class="sec-name">新しい技術に出会ったら</h1>
+        <p class="sec-tag">名前も数字も知らない技術を「読める」ようにする</p>
+      </div><div class="motif"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.4　4つの問い</div>
+        <h2>新しい技術に出会ったら、4つを問う</h2>
+      </header><div class="body">
+      <table class="tbl  "><colgroup><col style="width:37.29%"><col style="width:62.71%"></colgroup><thead><tr><th>問い</th><th>例：MCP（第15回）に当てはめると</th></tr></thead><tbody><tr><td>1. どの階層の話か</td><td>AI アプリケーションと道具の間。OS とデバイスの間にドライバがあるのと同じ位置</td></tr><tr><td>2. 何の問題を、どう迂回しているか</td><td>N × M の接続の手間を、共通の窓口で N + M にしている</td></tr><tr><td>3. 何を信用していて、どこで止めるのか</td><td>サーバを信用している。止めるのはホストの承認</td></tr><tr><td>4. 規模が変わると何が起きるか</td><td>誰でもサーバを作れる → 信頼できないサーバの混入（サプライチェーン）</td></tr></tbody></table>
+      <div class="callout solid">この4つに答えられれば、その技術の説明を「読める」</div><p class="sub">答えられなければ、どこを調べればよいかが分かる。</p></div>
+        <div class="pageno">23</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.4　最後に</div>
+        <h2>変わるものと、変わらないもの</h2>
+      </header><div class="body"><p class="lead">CPU の型番も通信規格の数字も、AI のモデルの名前も、数年で入れ替わる。第13〜15回に書いたことの多くは、来年には古くなっている。</p>
+      <div class="callout solid big">新しい技術に出会ったとき、どの階層の、どの問題を、どういう迂回路で解いているのかを見抜けること</div>
+      <ul class="map">
+      <li><span class="m-a">1936年のチューリングの定義</span><span class="m-arrow"></span>
+        <span class="m-b">変わっていない</span></li>
+      <li><span class="m-a">記憶階層の考え方、階層化の思想</span><span class="m-arrow"></span>
+        <span class="m-b">変わっていない</span></li>
+      <li><span class="m-a">データとコードの境界の危うさ</span><span class="m-arrow"></span>
+        <span class="m-b">変わっていない</span></li>
+      <li><span class="m-a">限界を知って迂回する姿勢</span><span class="m-arrow"></span>
+        <span class="m-b">変わっていない</span></li></ul>
+      <p class="sub">それが、この16回で身につけてほしいことである。</p></div>
+        <div class="pageno">24</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">16.4　最後に</div>
+        <h2>最後のポートフォリオ</h2>
+      </header><div class="body"><p class="lead">いつもの2点（今回の問いへの答え、分からなかったこと）に加えて、</p>
+      <div class="callout solid big">第1回の問い「「計算できる」とはどういうことか」に、いまの自分の言葉でもう一度答える</div>
+      
+      <p class="sub">第1回に書いた答えと並べて、何が変わったかを見てほしい。</p></div>
+        <div class="pageno">25</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">第16回</div>
+        <h2>演習</h2>
+      </header><div class="body"><ul class="ex">
+      <li><span class="ex-n">16-1</span><span class="ex-t">（総括）本講義で扱った話題のうち、異なる回から2つを選び、それらが共通して使っている考え方を1つ挙げて論じよ。16.2 の7つから選んでも、自分で名前を付けてもよい。</span></li>
+      <li><span class="ex-n">16-2</span><span class="ex-t">クロック周波数 3 GHz の CPU で、(a) 1クロックは何ナノ秒か (b) 100 ナノ秒の DRAM アクセスは何クロックか (c) 往復 100 ミリ秒の海外サーバとの通信1往復は何クロックか。</span></li>
+      <li><span class="ex-n">16-3</span><span class="ex-t">16-2 の結果を使って、第5回（メモリ待ち）、第8回（入出力の待ち）、第14回（デコード）に共通する問題を説明し、各回でそれをどう迂回していたか述べよ。</span></li>
+      <li><span class="ex-n">16-4</span><span class="ex-t">本講義で扱っていない技術を1つ選び、16.4 の4つの問いに答える形で説明せよ。分からない問いがあれば、何を調べれば答えられるかを書くこと。</span></li>
+      <li><span class="ex-n">16-5</span><span class="ex-t">（振り返り）自分が第1〜15回のポートフォリオに書いた「分からなかったこと」から1つ選び、いまの知識で答えよ。答えきれなければ、何が残っているかを書くこと。</span></li></ul></div>
+        <div class="pageno">26</div>
+      </section>
+<section class="slide dark ">
+      <div class="sum-wrap">
+        <h1 class="sum-t">まとめ</h1>
+        <ul class="sum">
+      <li><span class="s-h">一本の線</span><span class="s-b">16回の「今回の問い」を並べると、計算の定義から AI までがつながる。AI は最上段に乗り、下の層の全部に依存している</span></li>
+      <li><span class="s-h">7つの考え方</span><span class="s-b">抽象化と階層、対応表、局所性とキャッシュ、端点と関所、データとコードの境界、限界を知って迂回する、規模は質を変える</span></li>
+      <li><span class="s-h">分からなかったこと</span><span class="s-b">ポートフォリオの疑問の多くは、この7つのどれかで説明できる</span></li>
+      <li><span class="s-h">4つの問い</span><span class="s-b">どの階層か・何をどう迂回しているか・何を信用しどこで止めるか・規模で何が変わるか</span></li>
+      <li><span class="s-h">変わらないもの</span><span class="s-b">道具は入れ替わるが、道具を評価するための原理は入れ替わらない</span></li></ul>
+        
+      </div></section>
+</div>
+<div id="hud"><span id="cur">1</span> / <span id="total">27</span></div>
+<div id="help" hidden>
+  <h3>操作</h3>
+  <table>
+    <tr><td>→ ↓ Space PageDown</td><td>次へ</td></tr>
+    <tr><td>← ↑ PageUp</td><td>前へ</td></tr>
+    <tr><td>Home / End</td><td>最初 / 最後</td></tr>
+    <tr><td>数字 + Enter</td><td>その番号へ</td></tr>
+    <tr><td>O</td><td>一覧表示</td></tr>
+    <tr><td>F</td><td>全画面</td></tr>
+    <tr><td>C</td><td>組版チェック（溢れの検出）</td></tr>
+    <tr><td>P</td><td>印刷（PDF 保存）</td></tr>
+    <tr><td>?</td><td>この画面</td></tr>
+  </table>
+  <p>印刷は1枚1ページで出る。PDF にすれば pptx を配るのと同じことができる。</p>
+</div>
+<script>
+
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll('.slide'));
+  var cur=0, buf='';
+  var hud=document.getElementById('cur'), help=document.getElementById('help');
+
+  // 板を画面に合わせて拡大縮小する
+  function fit(){
+    var s=Math.min(innerWidth/1280, innerHeight/720);
+    document.documentElement.style.setProperty('--s', s);
+    var ow=(310)/1280;
+    slides.forEach(function(el){ el.style.setProperty('--os', ow); });
+    if(document.body.classList.contains('overview')) layoutOverview();
+  }
+  function layoutOverview(){
+    // 一覧では実寸の板を縮めて置くので、親に実際の見かけの大きさを持たせる
+    var cell=deck.clientWidth/Math.max(1,Math.floor(deck.clientWidth/330));
+    var s=(cell-8)/1280;
+    slides.forEach(function(el){
+      el.style.setProperty('--os', s);
+      el.style.marginBottom=(720*s-720)+'px';
+      el.style.marginRight=(1280*s-1280)+'px';
+    });
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(el,j){ el.classList.toggle('on', j===cur); });
+    hud.textContent=cur+1;
+    if(location.hash!=='#'+(cur+1)) history.replaceState(null,'','#'+(cur+1));
+  }
+  function overview(on){
+    document.body.classList.toggle('overview', on);
+    if(on){ slides.forEach(function(el){ el.classList.add('on'); }); layoutOverview();
+            slides[cur].scrollIntoView({block:'center'}); }
+    else { slides.forEach(function(el){ el.style.margin=''; }); fit(); show(cur); }
+  }
+
+  // 組版チェック。実際に描いた結果を測るので、見積もりではなく事実が分かる。
+  // pptx では PowerPoint に描かせるまで分からなかった部分である。
+  function check(){
+    var bad=[];
+    slides.forEach(function(el,i){
+      var was=el.classList.contains('on');
+      el.classList.add('on');
+      var over=false;
+      [].slice.call(el.querySelectorAll('*')).forEach(function(n){
+        var r=n.getBoundingClientRect(), e=el.getBoundingClientRect();
+        if(r.height&&(r.bottom>e.bottom+1||r.right>e.right+1)) over=true;
+      });
+      if(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1) over=true;
+      el.classList.toggle('overflow', over);
+      if(over) bad.push(i+1);
+      if(!was) el.classList.remove('on');
+    });
+    document.body.classList.add('check');
+    slides[cur].classList.add('on');
+    console.log(bad.length? '組版あふれ: '+bad.length+'枚 → '+bad.join(', ') : '組版あふれなし');
+    return bad;
+  }
+
+  addEventListener('resize', fit);
+  addEventListener('hashchange', function(){
+    var n=parseInt(location.hash.slice(1),10); if(n) show(n-1);
+  });
+  addEventListener('keydown', function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    var k=e.key;
+    if(k>='0'&&k<='9'){ buf+=k; return; }
+    if(k==='Enter'){ if(buf){ show(parseInt(buf,10)-1); buf=''; } return; }
+    buf='';
+    switch(k){
+      case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown':
+        e.preventDefault(); show(cur+1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); show(cur-1); break;
+      case 'Home': show(0); break;
+      case 'End': show(slides.length-1); break;
+      case 'o': case 'O': overview(!document.body.classList.contains('overview')); break;
+      case 'f': case 'F':
+        if(document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen(); break;
+      case 'c': case 'C':
+        if(document.body.classList.contains('check')){
+          document.body.classList.remove('check');
+          slides.forEach(function(el){ el.classList.remove('overflow'); });
+        } else check();
+        break;
+      case 'p': case 'P': print(); break;
+      case '?': help.hidden=!help.hidden; break;
+      case 'Escape': help.hidden=true; if(document.body.classList.contains('overview')) overview(false); break;
+    }
+  });
+  deck.addEventListener('click', function(e){
+    var el=e.target.closest('.slide'); if(!el) return;
+    if(document.body.classList.contains('overview')){
+      show(slides.indexOf(el)); overview(false);
+    } else show(cur+1);
+  });
+
+  fit();
+  var n=parseInt(location.hash.slice(1),10);
+  show(n? n-1 : 0);
+  window.__check=check;
+})();
+</script>
+</body>
+</html>

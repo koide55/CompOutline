@@ -392,8 +392,8 @@ are these.
   general-purpose CPU (GPUs, neural network accelerators, video codec circuits)
 
 We are moving from an era of "make the general-purpose computer faster" to one of
-"put a different circuit on board for each purpose". The fact that the generative
-AI of Lecture 13 needs GPUs sits in this context.
+"put a different circuit on board for each purpose". The fact that the deep
+learning of Lecture 13 needs GPUs sits in this context.
 
 ---
 

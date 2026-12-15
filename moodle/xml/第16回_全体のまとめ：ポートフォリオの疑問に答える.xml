@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- コンピュータシステム通論 演習
+     moodle/build-xml.js が生成。手で直さないこと -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/コンピュータシステム通論/第16回 全体のまとめ：ポートフォリオの疑問に答える</text></category>
+    <info format="html"><text></text></info>
+  </question>
+  <question type="essay">
+    <name><text>16-1 総括：2つの話題に共通する考え方</text></name>
+    <questiontext format="html"><text><![CDATA[<p>（総括）本講義で扱った話題のうち、異なる回から2つを選び、それらが共通して使っている考え方を1つ挙げて論じよ。16.2 の7つから選んでも、自分で名前を付けてもよい。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="cloze">
+    <name><text>16-2 クロックで数える待ち時間</text></name>
+    <questiontext format="html"><text><![CDATA[<p>クロック周波数 3 GHz の CPU を考える。<br>(a) 1クロックは何ナノ秒か。<br>(b) DRAM への1回のアクセスに 100 ナノ秒かかるとき、それは何クロックに当たるか。<br>(c) 往復 100 ミリ秒かかる海外のサーバとの通信1往復は、何クロックに当たるか。</p>
+<p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">(a) 1クロック</td><td style="padding:4px 0">{1:NUMERICAL:=0.333:0.002} ns</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(b) DRAM アクセス1回</td><td style="padding:4px 0">{1:NUMERICAL:=300:1} クロック</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(c) 通信1往復（単位は億クロック）</td><td style="padding:4px 0">{1:NUMERICAL:=3:0.01} 億クロック</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
+  <question type="essay">
+    <name><text>16-3 待ち時間の問題とその迂回</text></name>
+    <questiontext format="html"><text><![CDATA[<p>16-2 の結果を使って、第5回（メモリ待ち）、第8回（入出力の待ち）、第14回（デコードはメモリ帯域が律速）に共通する問題を説明せよ。また、それぞれの回で、その問題をどう迂回していたか述べよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>16-4 新しい技術を4つの問いで読む</text></name>
+    <questiontext format="html"><text><![CDATA[<p>最近ニュースや授業以外の場で見聞きした、本講義で扱っていない技術を1つ選べ。16.4 の4つの問いに答える形で、その技術を説明せよ。分からない問いがあれば、何を調べれば答えられるかを書くこと。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>16-5 振り返り：自分の「分からなかったこと」</text></name>
+    <questiontext format="html"><text><![CDATA[<p>（振り返り）自分が第1〜15回のポートフォリオに書いた「分からなかったこと」から1つ選び、いまの知識で答えよ。答えきれない場合は、どこまで分かり、何が残っているかを書くこと。</p>
+<p>---</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+</quiz>

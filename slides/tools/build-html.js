@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'slides', 'html');
 
 const want = process.argv.slice(2).map((v) => parseInt(v, 10)).filter(Number.isFinite);
-const nums = want.length ? want : Array.from({ length: 13 }, (_, i) => i + 1);
+const nums = want.length ? want : Array.from({ length: 16 }, (_, i) => i + 1);
 
 fs.mkdirSync(OUT, { recursive: true });
 

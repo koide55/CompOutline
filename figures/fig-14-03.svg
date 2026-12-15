@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img"><style>
+svg { font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; }
+/* 線のクラスを先に置く。fill: none を持たせているのは、線だけの図形が
+   既定の黒で塗られないようにするため。ただしこれを塗りのクラスより
+   後に書くと、同じ詳細度なので後勝ちで cls='tint2 s' の塗りが消える。
+   実際そうなっており、全図で塗りが出ていなかった（2026-09-22 に修正）。 */
+.s    { stroke: #16191d; stroke-width: 1.6; fill: none; }
+.s2   { stroke: #16191d; stroke-width: 2.6; fill: none; }
+.sm   { stroke: #5f6672; stroke-width: 1.2; fill: none; }
+.sa   { stroke: #0b5cad; stroke-width: 2.2; fill: none; }
+.dash { stroke-dasharray: 5 4; }
+.dot  { stroke-dasharray: 1.5 3; }
+/* 塗りのクラス。線のクラスより後に置くことで cls='tint2 s' が塗られる */
+.bg   { fill: #ffffff; }
+.ink  { fill: #16191d; }
+.mut  { fill: #5f6672; }
+.tint { fill: #eef1f5; }
+.tint2{ fill: #dde4ec; }
+.acc  { fill: #0b5cad; }
+.accT { fill: #d9e6f4; }
+.none { fill: none; }
+text  { fill: #16191d; font-size: 14px; }
+.t-s  { font-size: 12px; }
+.t-xs { font-size: 10.5px; }
+.t-l  { font-size: 17px; }
+.t-xl { font-size: 21px; }
+.b    { font-weight: 700; }
+.i    { font-style: italic; }
+.m    { font-family: "SF Mono", Menlo, Consolas, monospace; }
+.lbl  { fill: #5f6672; }
+@media (prefers-color-scheme: dark) {
+  .bg   { fill: #14171b; }
+  .ink  { fill: #e8ebef; }
+  .mut  { fill: #9aa3b0; }
+  .tint { fill: #232830; }
+  .tint2{ fill: #2e343d; }
+  .acc  { fill: #6ab0f3; }
+  .accT { fill: #1e2c3c; }
+  .s, .s2 { stroke: #e8ebef; }
+  .sm   { stroke: #9aa3b0; }
+  .sa   { stroke: #6ab0f3; }
+  text  { fill: #e8ebef; }
+  .lbl  { fill: #9aa3b0; }
+}
+</style>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ink"/></marker>
+ <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+ <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+   orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mut"/></marker>
+ <marker id="o" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+   <circle cx="5" cy="5" r="3.5" class="bg s"/></marker>
+</defs>
+<rect width="720" height="420" class="bg"/><rect x="30" y="150" width="50" height="36" class="tint s"/><text x="55.0" y="168.0" text-anchor="middle" dominant-baseline="middle" class="t-s">日本</text><rect x="84" y="150" width="35" height="36" class="tint s"/><text x="101.5" y="168.0" text-anchor="middle" dominant-baseline="middle" class="t-s">の</text><rect x="123" y="150" width="50" height="36" class="tint s"/><text x="148.0" y="168.0" text-anchor="middle" dominant-baseline="middle" class="t-s">首都</text><rect x="177" y="150" width="35" height="36" class="tint s"/><text x="194.5" y="168.0" text-anchor="middle" dominant-baseline="middle" class="t-s">は</text><rect x="216" y="150" width="56" height="36" class="accT s"/><text x="244.0" y="168.0" text-anchor="middle" dominant-baseline="middle" class="t-s b">東京</text><text x="244" y="206" text-anchor="middle" dominant-baseline="middle" class="t-xs acc b">選んだものを足す</text><text x="110" y="128" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">入力のトークン列</text><line x1="278" y1="168" x2="316" y2="168" class="s" marker-end="url(#a)"/><rect x="320" y="130" width="100" height="76" rx="6" class="tint2 s"/><text x="370.0" y="168.0" text-anchor="middle" dominant-baseline="middle" class="b">LLM</text><line x1="420" y1="168" x2="456" y2="168" class="s" marker-end="url(#a)"/><text x="580" y="90" text-anchor="middle" dominant-baseline="middle" class="t-s b">次のトークンの確率分布</text><text x="504" y="124" text-anchor="end" dominant-baseline="middle" class="t-xs">東京</text><rect x="512" y="112" width="156.4" height="24" class="accT s"/><text x="674.4" y="124" text-anchor="start" dominant-baseline="middle" class="t-xs lbl">0.92</text><text x="504" y="158" text-anchor="end" dominant-baseline="middle" class="t-xs">どこ</text><rect x="512" y="146" width="5.1" height="24" class="tint s"/><text x="523.1" y="158" text-anchor="start" dominant-baseline="middle" class="t-xs lbl">0.03</text><text x="504" y="192" text-anchor="end" dominant-baseline="middle" class="t-xs">京都</text><rect x="512" y="180" width="3.4" height="24" class="tint s"/><text x="521.4" y="192" text-anchor="start" dominant-baseline="middle" class="t-xs lbl">0.02</text><text x="504" y="226" text-anchor="end" dominant-baseline="middle" class="t-xs">、</text><rect x="512" y="214" width="3" height="24" class="tint s"/><text x="521" y="226" text-anchor="start" dominant-baseline="middle" class="t-xs lbl">0.01</text><text x="504" y="260" text-anchor="end" dominant-baseline="middle" class="t-xs">…</text><text x="580" y="298" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">確率に従ってくじを引く（温度で偏りを調整）</text><path d="M490,96 C490,30 250,40 250,146" class="sa" marker-end="url(#aa)" stroke-width="3"/><text x="400" y="34" text-anchor="middle" dominant-baseline="middle" class="t-s acc b">末尾に足して、また次を予測する</text><text x="360" y="336" text-anchor="middle" dominant-baseline="middle" class="t-s b">1回の計算で出るのは「次の1トークン」の確率分布だけ。これを終わりの記号まで繰り返す</text><text x="360" y="362" text-anchor="middle" dominant-baseline="middle" class="t-xs">文章全体を一度に考えて書いているわけではない（自己回帰的な生成）</text><text x="360" y="386" text-anchor="middle" dominant-baseline="middle" class="t-xs lbl">くじを引くので、同じ質問にも毎回違う答えが返りうる</text></svg>

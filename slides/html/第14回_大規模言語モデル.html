@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第14回 大規模言語モデル｜コンピュータシステム通論</title>
+<style>
+
+:root{
+  --ink:#16191D; --paper:#FFFFFF; --tint:#EEF1F5; --tint2:#DDE4EC;
+  --acc:#0B5CAD; --accT:#D9E6F4; --mut:#5F6672; --dim:#9AA3B0;
+  --lightInk:#E8EBEF; --accLight:#6AB0F3; --code:#F5F7FA; --ghost:#2E3A4A;
+  --ja:"Yu Gothic Medium", "Yu Gothic", YuGothic, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; --mono:"SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b0d10;font-family:var(--ja);
+  -webkit-font-smoothing:antialiased;overflow:hidden}
+
+/* 1280x720 の板を作り、画面の大きさに合わせて拡大縮小する。
+   どの画面でも同じ見た目になる —— スライドである以上これが要る。 */
+#deck{position:absolute;inset:0}
+.slide{
+  position:absolute;top:50%;left:50%;
+  width:1280px;height:720px;
+  transform:translate(-50%,-50%) scale(var(--s,1));
+  transform-origin:center center;
+  overflow:hidden;display:none;
+}
+.slide.on{display:block}
+.slide.light{background:var(--paper);color:var(--ink)}
+.slide.dark{background:var(--ink);color:var(--paper)}
+
+/* --- 明色スライドの骨格 --- */
+.slide.light header{position:absolute;top:33px;left:60px;right:60px}
+.kicker{font-size:16px;font-weight:700;color:var(--acc);letter-spacing:.02em}
+.slide.light h2{font-size:40px;font-weight:700;line-height:1.25;margin-top:6px}
+/* 内容の塊ごと、見出しと下端のあいだで縦に中央へ寄せる。
+   pptx では noteY を1枚ずつ手で詰めて注記を内容の直下に置いていた。
+   CSS は高さを知っているので、その手当てが要らない。 */
+.slide.light .body{position:absolute;top:130px;left:72px;right:72px;bottom:56px;
+  display:flex;flex-direction:column;gap:14px;justify-content:center}
+.pageno{position:absolute;right:60px;bottom:22px;font-size:13px;color:var(--mut)}
+
+.lead{font-size:20px;line-height:1.55;color:var(--ink)}
+.sub{font-size:17px;line-height:1.6;color:var(--mut)}
+.sub.center,.caption{text-align:center}
+.caption{font-size:20px;line-height:1.5;color:var(--ink)}
+.note{font-size:17px;line-height:1.5;font-weight:700;color:var(--acc);margin-top:8px}
+
+/* --- 意匠：マス目 --- */
+.motif{position:absolute;left:58px;bottom:56px;display:flex;gap:4px}
+.motif i{width:28px;height:19px;border:1px solid rgba(106,176,243,.45);border-radius:2px}
+.motif i.on{background:var(--accLight);border-color:var(--accLight)}
+.slide.title .motif{bottom:128px}
+
+/* --- 表紙 --- */
+.title-wrap{position:absolute;left:86px;top:188px;right:86px}
+.course{font-size:23px;color:var(--dim);letter-spacing:.12em}
+.slide.title h1{font-weight:700;line-height:1.2;margin-top:24px;color:var(--paper)}
+.tq{font-size:24px;line-height:1.5;color:var(--accLight);margin-top:28px}
+.affil{position:absolute;left:86px;bottom:22px;font-size:16px;color:var(--dim)}
+
+/* --- 今回の問い --- */
+.q-wrap{position:absolute;left:86px;right:86px;top:144px}
+.q-label{font-size:19px;font-weight:700;color:var(--accLight)}
+.q-big{font-size:48px;font-weight:700;line-height:1.35;margin-top:22px;color:var(--paper)}
+.q-sub{font-size:27px;color:var(--lightInk);margin-top:22px}
+.q-foot{font-size:19px;color:var(--dim);margin-top:40px}
+
+/* --- 節の区切り --- */
+.sec-wrap{position:absolute;left:86px;right:86px;top:230px}
+.sec-n{font-size:75px;font-weight:700;color:var(--ghost);line-height:1}
+.sec-name{font-size:51px;font-weight:700;color:var(--paper);margin-top:10px;line-height:1.2}
+.sec-tag{font-size:23px;color:var(--dim);margin-top:18px}
+
+/* --- 到達目標 --- */
+.goals{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:8px}
+.goals li{display:flex;align-items:center;gap:18px}
+.goals .num{flex:none;width:48px;height:48px;border-radius:50%;
+  background:var(--accT);border:1.5px solid var(--acc);color:var(--acc);
+  font-size:19px;font-weight:700;display:grid;place-items:center}
+.g-h{font-size:21px;font-weight:700;color:var(--ink)}
+.g-b{font-size:19px;color:var(--mut);margin-left:12px}
+
+/* --- カード --- */
+.cards{display:grid;grid-template-columns:repeat(var(--per),1fr);gap:16px;align-content:start}
+.card{background:var(--tint);border:1px solid var(--tint2);border-radius:8px;padding:16px 18px}
+.card.acc{background:var(--accT);border-color:var(--acc)}
+.card-h{font-size:19px;font-weight:700;color:var(--ink)}
+.card.acc .card-h{color:var(--acc)}
+.card-b{font-size:16px;line-height:1.55;color:var(--mut);margin-top:8px}
+
+/* --- 囲み --- */
+.callout{border-radius:8px;padding:14px 20px}
+.callout.dashed{border:1.5px dashed var(--acc);background:var(--paper)}
+.callout.solid{border:1.5px solid var(--acc);background:var(--accT);
+  font-size:20px;font-weight:700;color:var(--acc);line-height:1.45}
+.callout.big{font-size:23px}
+.co-h{font-size:20px;font-weight:700;color:var(--acc)}
+.co-b{font-size:16px;line-height:1.5;color:var(--mut);margin-top:6px}
+
+/* --- 箇条書き --- */
+.bullets{list-style:none;display:flex;flex-direction:column;gap:10px}
+.bullets li{position:relative;padding-left:22px;font-size:21px;line-height:1.5;color:var(--ink)}
+.bullets li::before{content:"";position:absolute;left:4px;top:.62em;
+  width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.bullets li.lv1{font-size:18px;color:var(--mut);padding-left:44px}
+.bullets li.lv1::before{left:26px;width:5px;height:5px;background:var(--mut)}
+.bullets.tight li{font-size:18px;gap:6px}
+
+/* --- コード --- */
+.code{background:var(--code);border:1px solid var(--tint2);border-radius:6px;
+  padding:16px 20px;font-family:var(--mono);font-size:17px;line-height:1.7;
+  color:var(--ink);white-space:pre;overflow:hidden}
+.code.small{font-size:15.5px}
+.code-split{display:grid;grid-template-columns:1fr .92fr;gap:22px;align-items:start}
+.side-h{font-size:19px;font-weight:700;color:var(--ink)}
+.side-b{font-size:17px;line-height:1.6;color:var(--mut);margin-top:8px}
+
+/* --- 表 --- */
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th,.tbl td{border:1px solid var(--tint2);padding:7px 11px;font-size:17px;
+  line-height:1.4;text-align:left;vertical-align:middle;word-break:break-word}
+.tbl th{background:var(--tint);font-weight:700}
+.tbl.mono{font-family:var(--mono);font-size:16px}
+.tbl.mono th{font-family:var(--ja)}
+.tbl.center th,.tbl.center td{text-align:center}
+
+/* --- 左右2段 --- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.col{display:flex;flex-direction:column;gap:11px}
+.col-h{font-size:20px;font-weight:700;color:var(--ink)}
+.col-b{font-size:17px;line-height:1.65;color:var(--mut)}
+.col-n{font-size:17px;font-weight:700;color:var(--acc)}
+
+/* --- 主張と対応 --- */
+.map{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.map li{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:8px}
+.m-a{font-size:20px;color:var(--ink);text-align:right}
+.m-arrow{height:3px;background:var(--acc);position:relative;border-radius:2px}
+.m-arrow::after{content:"";position:absolute;right:-1px;top:-5px;
+  border:7px solid transparent;border-left-color:var(--acc);border-right:0}
+.m-b{font-size:21px;font-weight:700;color:var(--acc)}
+
+/* --- 手順 --- */
+.steps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;align-items:stretch}
+.step{background:var(--tint);border:1px solid var(--tint2);border-radius:8px;padding:12px 12px 14px}
+.step.first{background:var(--accT);border-color:var(--acc)}
+.st-n{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--acc)}
+.st-h{font-size:17px;font-weight:700;color:var(--ink);margin-top:6px;line-height:1.3}
+.st-b{font-size:15px;color:var(--mut);margin-top:6px;line-height:1.45}
+
+/* --- 図 --- */
+/* 図は枠いっぱいまで伸ばす。SVG なので拡大しても粗くならない。
+   pptx 版も箱に合わせて拡大していたので、そこは同じ振る舞いにしてある。 */
+.figwrap{flex:1;min-height:0;display:flex}
+.fig{width:100%;height:100%;object-fit:contain}
+.fig-missing{color:#b00;font-size:20px;text-align:center;padding:40px}
+
+/* --- 演習 --- */
+.ex{list-style:none;display:flex;flex-direction:column;gap:16px}
+.ex li{display:flex;gap:18px;align-items:flex-start}
+.ex-n{flex:none;width:74px;padding:5px 0;text-align:center;border-radius:7px;
+  background:var(--accT);border:1px solid var(--acc);color:var(--acc);
+  font-family:var(--mono);font-size:17px;font-weight:700}
+.ex-t{font-size:19px;line-height:1.55;color:var(--ink);padding-top:3px}
+
+/* --- まとめ --- */
+.sum-wrap{position:absolute;left:86px;right:86px;top:74px;bottom:74px;
+  display:flex;flex-direction:column}
+.sum-t{font-size:40px;font-weight:700;color:var(--paper)}
+.sum{list-style:none;display:flex;flex-direction:column;gap:16px;margin-top:26px}
+.sum li{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:baseline}
+.s-h{font-size:20px;font-weight:700;color:var(--accLight)}
+.s-b{font-size:18px;line-height:1.5;color:var(--lightInk)}
+.next{font-size:17px;color:var(--dim);margin-top:auto;line-height:1.5}
+.next b{color:var(--accLight)}
+
+/* --- 画面まわり --- */
+#hud{position:fixed;left:16px;bottom:12px;font-size:13px;color:#7c8694;
+  font-family:var(--mono);z-index:20;user-select:none}
+#help{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);
+  background:#fff;color:var(--ink);border-radius:12px;padding:26px 30px;z-index:30;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);font-size:15px;max-width:520px}
+#help h3{font-size:19px;margin-bottom:14px}
+#help table{border-collapse:collapse;width:100%}
+#help td{padding:5px 10px 5px 0;vertical-align:top}
+#help td:first-child{font-family:var(--mono);color:var(--acc);white-space:nowrap}
+#help p{margin-top:14px;color:var(--mut);font-size:13.5px;line-height:1.6}
+
+/* --- 一覧表示 --- */
+body.overview{overflow:auto}
+body.overview #deck{position:static;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;padding:22px}
+body.overview .slide{position:relative;top:auto;left:auto;display:block;
+  transform:scale(var(--os));transform-origin:top left;
+  width:1280px;height:720px;cursor:pointer;
+  outline:2px solid #2a3340;border-radius:2px}
+body.overview .slide.on{outline:3px solid var(--accLight)}
+body.overview .sl-wrap{overflow:hidden}
+
+/* --- 組版チェック：実際に溢れた箇所だけを赤で示す --- */
+body.check .slide.overflow{outline:4px solid #e0453a;outline-offset:-4px}
+body.check .slide.overflow::after{content:"組版あふれ";position:absolute;
+  right:0;top:0;background:#e0453a;color:#fff;font-size:13px;padding:3px 9px;
+  font-weight:700;z-index:9}
+
+/* --- 印刷：1枚1ページ。PDF にすれば配布できる --- */
+@page{size:1280px 720px;margin:0}
+@media print{
+  html,body{overflow:visible;background:#fff;height:auto}
+  #hud,#help{display:none!important}
+  #deck{position:static}
+  .slide{position:relative!important;display:block!important;top:auto;left:auto;
+    transform:none!important;page-break-after:always;break-after:page;
+    width:1280px;height:720px}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+<div id="deck">
+<section class="slide dark title">
+      <div class="title-wrap">
+        <div class="course">コンピュータシステム通論</div>
+        <h1 style="font-size:51px">第14回　大規模言語モデル</h1>
+        <p class="tq">「次のトークンを当てる」だけの計算が、なぜ言葉を扱えるように見えるのか。どこで間違えるのか。</p>
+      </div>
+      <div class="affil">九州大学</div><div class="motif"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></div></section>
+<section class="slide dark ">
+      <div class="q-wrap">
+        <div class="q-label">今回の問い</div>
+        <p class="q-big">「次のトークンを当てる」<br>だけの計算が、なぜ言葉を<br>扱えるように見えるのか。</p>
+        <p class="q-sub">そして、どこで間違えるのか。</p>
+        <p class="q-foot">この90分で、この問いに答えを出す。</p>
+      </div><div class="motif"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></div></section>
+<section class="slide light">
+        <header>
+        <div class="kicker">第14回</div>
+        <h2>到達目標</h2>
+      </header><div class="body"><ol class="goals">
+      <li><span class="num">1</span>
+        <span class="g-h">トークンと埋め込み</span><span class="g-b">で、言葉が数の並びとして扱われることを説明できる</span></li>
+      <li><span class="num">2</span>
+        <span class="g-h">自己注意</span><span class="g-b">が何を計算しているか説明し、文脈長に対する計算量を見積もれる</span></li>
+      <li><span class="num">3</span>
+        <span class="g-h">LLM の学習過程</span><span class="g-b">を段階に分けて説明し、推論モデルが何を学習しているか述べられる</span></li>
+      <li><span class="num">4</span>
+        <span class="g-h">1トークンずつの生成</span><span class="g-b">の仕組みと、同じ質問に違う答えが返る理由を説明できる</span></li>
+      <li><span class="num">5</span>
+        <span class="g-h">生成の速さ</span><span class="g-b">がメモリ帯域で決まることを説明し、毎秒のトークン数の上限を見積もれる</span></li>
+      <li><span class="num">6</span>
+        <span class="g-h">ハルシネーション</span><span class="g-b">がなぜ起きるかを原理から説明し、RAG が何を補うか述べられる</span></li></ol></div>
+        <div class="pageno">3</div>
+      </section>
+<section class="slide dark ">
+      <div class="sec-wrap">
+        <div class="sec-n">14.1</div>
+        <h1 class="sec-name">言葉を数にする</h1>
+        <p class="sec-tag">ニューラルネットワークが扱えるのは、数だけである</p>
+      </div><div class="motif"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></div></section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.1　トークン</div>
+        <h2>トークン</h2>
+      </header><div class="body"><p class="lead">LLM は文字や単語ではなく、トークンという単位で文章を区切る。まず文章を数の並びにしなければならない。</p>
+      <div class="cards" style="--per:3"><div class="card">
+      <div class="card-h">区切り方も統計で決める</div>
+      <div class="card-b">よく使われる語は1トークン、珍しい語は複数に分割。頻繁に隣り合う文字の組を、順に1つの単位にまとめていく</div>
+    </div><div class="card">
+      <div class="card-h">日本語は数が増えやすい</div>
+      <div class="card-b">英語は概ね 1トークン ≒ 0.75語。日本語は1文字が1〜2トークンになることが多く、英語よりトークン数が多くなりやすい</div>
+    </div><div class="card">
+      <div class="card-h">文字を直接は見ていない</div>
+      <div class="card-b">トークンに分けてしまうので「この単語に r はいくつ含まれるか」のような問いを間違えやすい</div>
+    </div></div>
+      <p class="note">第2回の「文字数とバイト数は一致しない」問題の現代版である。API の課金も、一度に読ませられる長さ（文脈長）の上限も、トークン単位で数える。</p></div>
+        <div class="pageno">5</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.1　埋め込み</div>
+        <h2>埋め込み：意味を位置で表す</h2>
+      </header><div class="body"><p class="lead">番号の大小に意味はない。そこで各トークンを数百〜数千次元のベクトルに置き換える（埋め込み、embedding）。第11回のベクトル検索で使ったものと同じ考え方である。</p>
+      <div class="callout solid big">似た文脈に現れる語は、似た意味を持つ —— それを統計的に拾い上げた結果</div>
+      <ul class="map">
+      <li><span class="m-a">意味の近い語</span><span class="m-arrow"></span>
+        <span class="m-b">近い位置（近い向き）に集まる</span></li>
+      <li><span class="m-a">王 − 男 + 女</span><span class="m-arrow"></span>
+        <span class="m-b">≒ 女王（関係が方向になる）</span></li>
+      <li><span class="m-a">「意味」の定義</span><span class="m-arrow"></span>
+        <span class="m-b">人間はしていない</span></li></ul>
+      <p class="note">埋め込みのベクトルも学習で決まる。以降、LLM の中で扱われるのは、このベクトルの列である。</p></div>
+        <div class="pageno">6</div>
+      </section>
+<section class="slide dark ">
+      <div class="sec-wrap">
+        <div class="sec-n">14.2</div>
+        <h1 class="sec-name">トランスフォーマ</h1>
+        <p class="sec-tag">並列化できたから、大きくできた</p>
+      </div><div class="motif"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></div></section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.2　トランスフォーマ</div>
+        <h2>言語の難しさと、RNN の限界</h2>
+      </header><div class="body"><p class="lead">「昨日買った本を、図書館で借りた資料と一緒に返した」——「返した」を理解するには、文の離れた部分を見る必要がある。</p>
+      <div class="split"><div class="col"><div class="col-h">従来の RNN</div><p class="col-b">単語を1つずつ順に処理していた。<br><br>そのため遠い単語の情報が薄れ（長期依存の問題）、並列に処理できない（前の単語が終わらないと次に進めない）。</p></div><div class="col"><div class="col-h">後者が特に痛かった</div><p class="col-b">第5回で見たとおり、現代の計算機の性能は並列性から得られる。<br><br>順番に処理するしかないモデルは、GPU の能力を活かせない。</p></div></div>
+      <p class="note">2017年に発表されたトランスフォーマが、この問題を解いた。論文の題は &quot;Attention Is All You Need&quot;。</p></div>
+        <div class="pageno">8</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.2　トランスフォーマ</div>
+        <h2>自己注意機構</h2>
+      </header><div class="body"><p class="lead">各単語が、文中の全ての単語との関連の強さを計算し、関連の強い単語の情報を重み付きで取り込む。「本」「資料」に高い重みが付けば、それらの情報が「返した」の表現に混ざる。</p>
+      <div class="figwrap"><img class="fig" alt="図 14-01" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNDAwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjQwMCIgcm9sZT0iaW1nIj48c3R5bGU+CnN2ZyB7IGZvbnQtZmFtaWx5OiAiSGVsdmV0aWNhIE5ldWUiLCBBcmlhbCwgIkhpcmFnaW5vIFNhbnMiLCAiWXUgR290aGljIiwgIk5vdG8gU2FucyBKUCIsIHNhbnMtc2VyaWY7IH0KLyog57ea44Gu44Kv44Op44K544KS5YWI44Gr572u44GP44CCZmlsbDogbm9uZSDjgpLmjIHjgZ/jgZvjgabjgYTjgovjga7jga/jgIHnt5rjgaDjgZHjga7lm7PlvaLjgYwKICAg5pei5a6a44Gu6buS44Gn5aGX44KJ44KM44Gq44GE44KI44GG44Gr44GZ44KL44Gf44KB44CC44Gf44Gg44GX44GT44KM44KS5aGX44KK44Gu44Kv44Op44K544KI44KKCiAgIOW+jOOBq+abuOOBj+OBqOOAgeWQjOOBmOips+e0sOW6puOBquOBruOBp+W+jOWLneOBoeOBpyBjbHM9J3RpbnQyIHMnIOOBruWhl+OCiuOBjOa2iOOBiOOCi+OAggogICDlrp/pmpvjgZ3jgYbjgarjgaPjgabjgYrjgorjgIHlhajlm7PjgafloZfjgorjgYzlh7rjgabjgYTjgarjgYvjgaPjgZ/vvIgyMDI2LTA5LTIyIOOBq+S/ruato++8ieOAgiAqLwoucyAgICB7IHN0cm9rZTogIzE2MTkxZDsgc3Ryb2tlLXdpZHRoOiAxLjY7IGZpbGw6IG5vbmU7IH0KLnMyICAgeyBzdHJva2U6ICMxNjE5MWQ7IHN0cm9rZS13aWR0aDogMi42OyBmaWxsOiBub25lOyB9Ci5zbSAgIHsgc3Ryb2tlOiAjNWY2NjcyOyBzdHJva2Utd2lkdGg6IDEuMjsgZmlsbDogbm9uZTsgfQouc2EgICB7IHN0cm9rZTogIzBiNWNhZDsgc3Ryb2tlLXdpZHRoOiAyLjI7IGZpbGw6IG5vbmU7IH0KLmRhc2ggeyBzdHJva2UtZGFzaGFycmF5OiA1IDQ7IH0KLmRvdCAgeyBzdHJva2UtZGFzaGFycmF5OiAxLjUgMzsgfQovKiDloZfjgorjga7jgq/jg6njgrnjgILnt5rjga7jgq/jg6njgrnjgojjgorlvozjgavnva7jgY/jgZPjgajjgacgY2xzPSd0aW50MiBzJyDjgYzloZfjgonjgozjgosgKi8KLmJnICAgeyBmaWxsOiAjZmZmZmZmOyB9Ci5pbmsgIHsgZmlsbDogIzE2MTkxZDsgfQoubXV0ICB7IGZpbGw6ICM1ZjY2NzI7IH0KLnRpbnQgeyBmaWxsOiAjZWVmMWY1OyB9Ci50aW50MnsgZmlsbDogI2RkZTRlYzsgfQouYWNjICB7IGZpbGw6ICMwYjVjYWQ7IH0KLmFjY1QgeyBmaWxsOiAjZDllNmY0OyB9Ci5ub25lIHsgZmlsbDogbm9uZTsgfQp0ZXh0ICB7IGZpbGw6ICMxNjE5MWQ7IGZvbnQtc2l6ZTogMTRweDsgfQoudC1zICB7IGZvbnQtc2l6ZTogMTJweDsgfQoudC14cyB7IGZvbnQtc2l6ZTogMTAuNXB4OyB9Ci50LWwgIHsgZm9udC1zaXplOiAxN3B4OyB9Ci50LXhsIHsgZm9udC1zaXplOiAyMXB4OyB9Ci5iICAgIHsgZm9udC13ZWlnaHQ6IDcwMDsgfQouaSAgICB7IGZvbnQtc3R5bGU6IGl0YWxpYzsgfQoubSAgICB7IGZvbnQtZmFtaWx5OiAiU0YgTW9ubyIsIE1lbmxvLCBDb25zb2xhcywgbW9ub3NwYWNlOyB9Ci5sYmwgIHsgZmlsbDogIzVmNjY3MjsgfQpAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgLmJnICAgeyBmaWxsOiAjMTQxNzFiOyB9CiAgLmluayAgeyBmaWxsOiAjZThlYmVmOyB9CiAgLm11dCAgeyBmaWxsOiAjOWFhM2IwOyB9CiAgLnRpbnQgeyBmaWxsOiAjMjMyODMwOyB9CiAgLnRpbnQyeyBmaWxsOiAjMmUzNDNkOyB9CiAgLmFjYyAgeyBmaWxsOiAjNmFiMGYzOyB9CiAgLmFjY1QgeyBmaWxsOiAjMWUyYzNjOyB9CiAgLnMsIC5zMiB7IHN0cm9rZTogI2U4ZWJlZjsgfQogIC5zbSAgIHsgc3Ryb2tlOiAjOWFhM2IwOyB9CiAgLnNhICAgeyBzdHJva2U6ICM2YWIwZjM7IH0KICB0ZXh0ICB7IGZpbGw6ICNlOGViZWY7IH0KICAubGJsICB7IGZpbGw6ICM5YWEzYjA7IH0KfQo8L3N0eWxlPgo8ZGVmcz4KIDxtYXJrZXIgaWQ9ImEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9ImluayIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0iYWEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9ImFjYyIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0iYW0iIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYiIG1hcmtlckhlaWdodD0iNiIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9Im11dCIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0ibyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI1IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2Ij4KICAgPGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjMuNSIgY2xhc3M9ImJnIHMiLz48L21hcmtlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNzIwIiBoZWlnaHQ9IjQwMCIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iNDAiIHk9IjI2MCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjM0IiBjbGFzcz0idGludCBzIi8+PHRleHQgeD0iNjYuMCIgeT0iMjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyI+5pio5pelPC90ZXh0PjxyZWN0IHg9Ijk4IiB5PSIyNjAiIHdpZHRoPSI2NyIgaGVpZ2h0PSIzNCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjEzMS41IiB5PSIyNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7osrfjgaPjgZ88L3RleHQ+PHJlY3QgeD0iMTcxIiB5PSIyNjAiIHdpZHRoPSIzNyIgaGVpZ2h0PSIzNCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjE4OS41IiB5PSIyNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7mnKw8L3RleHQ+PHJlY3QgeD0iMjE0IiB5PSIyNjAiIHdpZHRoPSIzNyIgaGVpZ2h0PSIzNCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjIzMi41IiB5PSIyNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7jgpI8L3RleHQ+PHJlY3QgeD0iMjU3IiB5PSIyNjAiIHdpZHRoPSI2NyIgaGVpZ2h0PSIzNCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjI5MC41IiB5PSIyNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7lm7Pmm7jppKg8L3RleHQ+PHJlY3QgeD0iMzMwIiB5PSIyNjAiIHdpZHRoPSIzNyIgaGVpZ2h0PSIzNCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjM0OC41IiB5PSIyNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7jgac8L3RleHQ+PHJlY3QgeD0iMzczIiB5PSIyNjAiIHdpZHRoPSI2NyIgaGVpZ2h0PSIzNCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjQwNi41IiB5PSIyNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7lgJ/jgorjgZ88L3RleHQ+PHJlY3QgeD0iNDQ2IiB5PSIyNjAiIHdpZHRoPSI1MiIgaGVpZ2h0PSIzNCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjQ3Mi4wIiB5PSIyNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7os4fmlpk8L3RleHQ+PHJlY3QgeD0iNTA0IiB5PSIyNjAiIHdpZHRoPSIzNyIgaGVpZ2h0PSIzNCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjUyMi41IiB5PSIyNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7jgag8L3RleHQ+PHJlY3QgeD0iNTQ3IiB5PSIyNjAiIHdpZHRoPSI2NyIgaGVpZ2h0PSIzNCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjU4MC41IiB5PSIyNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7kuIDnt5Ljgas8L3RleHQ+PHJlY3QgeD0iNjIwIiB5PSIyNjAiIHdpZHRoPSI2NyIgaGVpZ2h0PSIzNCIgY2xhc3M9ImFjY1QgcyIvPjx0ZXh0IHg9IjY1My41IiB5PSIyNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7ov5TjgZfjgZ88L3RleHQ+PHBhdGggZD0iTTY1My41LDI2MCBDNjUzLjUsMTk0LjAgNjYuMCwxOTQuMCA2Ni4wLDI2MCIgY2xhc3M9InNtIiBzdHJva2Utd2lkdGg9IjEuMCIgc3Ryb2tlLW9wYWNpdHk9IjAuMzMiLz48cGF0aCBkPSJNNjUzLjUsMjYwIEM2NTMuNSwxODguMCAxMzEuNSwxODguMCAxMzEuNSwyNjAiIGNsYXNzPSJzbSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1vcGFjaXR5PSIwLjQiLz48cGF0aCBkPSJNNjUzLjUsMjYwIEM2NTMuNSwxNDYuMCAxODkuNSwxNDYuMCAxODkuNSwyNjAiIGNsYXNzPSJzYSIgc3Ryb2tlLXdpZHRoPSI0LjYiIHN0cm9rZS1vcGFjaXR5PSIwLjkzIi8+PHBhdGggZD0iTTY1My41LDI2MCBDNjUzLjUsMTkxLjAgMjMyLjUsMTkxLjAgMjMyLjUsMjYwIiBjbGFzcz0ic20iIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2Utb3BhY2l0eT0iMC4zNiIvPjxwYXRoIGQ9Ik02NTMuNSwyNjAgQzY1My41LDE4NS4wIDI5MC41LDE4NS4wIDI5MC41LDI2MCIgY2xhc3M9InNtIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLW9wYWNpdHk9IjAuNDQiLz48cGF0aCBkPSJNNjUzLjUsMjYwIEM2NTMuNSwxOTcuMCAzNDguNSwxOTcuMCAzNDguNSwyNjAiIGNsYXNzPSJzbSIgc3Ryb2tlLXdpZHRoPSIwLjgiIHN0cm9rZS1vcGFjaXR5PSIwLjI5Ii8+PHBhdGggZD0iTTY1My41LDI2MCBDNjUzLjUsMTc2LjAgNDA2LjUsMTc2LjAgNDA2LjUsMjYwIiBjbGFzcz0ic20iIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2Utb3BhY2l0eT0iMC41NSIvPjxwYXRoIGQ9Ik02NTMuNSwyNjAgQzY1My41LDE0OS4wIDQ3Mi4wLDE0OS4wIDQ3Mi4wLDI2MCIgY2xhc3M9InNhIiBzdHJva2Utd2lkdGg9IjQuMyIgc3Ryb2tlLW9wYWNpdHk9IjAuODkiLz48cGF0aCBkPSJNNjUzLjUsMjYwIEM2NTMuNSwxOTQuMCA1MjIuNSwxOTQuMCA1MjIuNSwyNjAiIGNsYXNzPSJzbSIgc3Ryb2tlLXdpZHRoPSIxLjAiIHN0cm9rZS1vcGFjaXR5PSIwLjMzIi8+PHBhdGggZD0iTTY1My41LDI2MCBDNjUzLjUsMTg4LjAgNTgwLjUsMTg4LjAgNTgwLjUsMjYwIiBjbGFzcz0ic20iIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2Utb3BhY2l0eT0iMC40Ii8+PHRleHQgeD0iMzYwIiB5PSI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9ImIiPuOAjOi/lOOBl+OBn+OAjeOBjOOAgeaWh+S4reOBruOBqeOBruiqnuOBq+OBqeOCjOOBoOOBkeazqOebruOBmeOCi+OBizwvdGV4dD48dGV4dCB4PSIzNjAiIHk9IjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPue3muOBruWkquOBleOBjOazqOaEj+OBrumHjeOBvzwvdGV4dD48dGV4dCB4PSIxODkuNSIgeT0iMzEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBhY2MgYiI+4oaRIOW8t+OBhDwvdGV4dD48dGV4dCB4PSI0NzIuMCIgeT0iMzEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBhY2MgYiI+4oaRIOW8t+OBhDwvdGV4dD48dGV4dCB4PSIzNjAiIHk9IjMzOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQtcyBiIj7jgZnjgbnjgabjga7oqp7jga7plqLkv4LjgpLkuIDluqbjgavoqIjnrpfjgZnjgovjga7jgafjgIFHUFUg44Gn5a6M5YWo44Gr5Lim5YiX5YyW44Gn44GN44KLPC90ZXh0Pjx0ZXh0IHg9IjM2MCIgeT0iMzYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPlJOTiDjga7jgojjgYbjgavliY3jgYvjgonpoIbjgavlh6bnkIbjgZnjgovlv4XopoHjgYzjgarjgYTjgILjgZPjgozjgYzlpKfopo/mqKHljJbjgpLlj6/og73jgavjgZfjgZ88L3RleHQ+PHRleHQgeD0iMzYwIiB5PSIzODYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+77yI6aCG5bqP44Gu5oOF5aCx44Gv5L2N572u44Ko44Oz44Kz44O844OH44Kj44Oz44Kw44Gn5Yil44Gr5LiO44GI44KL77yJPC90ZXh0Pjwvc3ZnPgo="></div>
+      
+      
+      </div>
+        <div class="pageno">9</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.2　トランスフォーマ</div>
+        <h2>クエリ・キー・バリュー</h2>
+      </header><div class="body"><p class="lead">中身をもう少しだけ開けると、各単語のベクトルから3種類のベクトルを作る。</p>
+      <table class="tbl  "><colgroup><col style="width:28.81%"><col style="width:32.20%"><col style="width:38.98%"></colgroup><thead><tr><th>名前</th><th>比喩</th><th>役割</th></tr></thead><tbody><tr><td>クエリ (Query)</td><td>自分が探しているもの</td><td>「返した」なら「何を？」</td></tr><tr><td>キー (Key)</td><td>自分の見出し</td><td>「本」なら「返せるもの」</td></tr><tr><td>バリュー (Value)</td><td>自分の中身</td><td>取り込まれる情報そのもの</td></tr></tbody></table>
+      <div class="callout solid">クエリと各キーの内積（向きの近さ）で重みを決め、その重みでバリューを混ぜる</div><p class="sub">第11回のベクトル検索を、文の中で全単語が一斉に行っていると見ることもできる。計算はすべて行列の掛け算である。<br>語の順序は、位置を表す情報（位置エンコーディング）を別に加えて補う。</p><p class="note">この「自己注意＋全結合の層」を1組として、数十段重ねたものが LLM の本体である。</p></div>
+        <div class="pageno">10</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.2　トランスフォーマ</div>
+        <h2>決定的な利点と、その代償</h2>
+      </header><div class="body"><p class="lead">利点：全単語の関係を一度に計算でき、GPU で完全に並列化できる。これで規模を桁違いに大きくできた。代償：n 個のトークンの関係の組は n × n 通り。自己注意の計算量は文脈長 n に対して O(n²) である。</p>
+      <table class="tbl  center"><colgroup><col style="width:33.05%"><col style="width:33.90%"><col style="width:33.05%"></colgroup><thead><tr><th>文脈長 n</th><th>注意の組の数 n²</th><th>1000トークン比</th></tr></thead><tbody><tr><td>1,000</td><td>10⁶</td><td>1倍</td></tr><tr><td>10,000</td><td>10⁸</td><td>100倍</td></tr><tr><td>100,000</td><td>10¹⁰</td><td>10,000倍</td></tr></tbody></table>
+      <div class="callout solid">文脈長を10倍にすると、自己注意の計算は100倍になる</div><p class="sub">長い文書を一度に読ませるのが高くつく理由である。文脈長を伸ばすための工夫（計算の省略や、メモリの使い方の改良）が<br>いまも研究と開発の焦点になっている。</p></div>
+        <div class="pageno">11</div>
+      </section>
+<section class="slide dark ">
+      <div class="sec-wrap">
+        <div class="sec-n">14.3</div>
+        <h1 class="sec-name">LLM の学習</h1>
+        <p class="sec-tag">「次のトークンを当てる」を、極限まで突き詰める</p>
+      </div><div class="motif"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></div></section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.3　LLM の学習</div>
+        <h2>LLM の学習の段階</h2>
+      </header><div class="body"><p class="lead">LLM はトランスフォーマを土台に、巨大なテキストで学習した言語モデルである。</p>
+      <div class="figwrap"><img class="fig" alt="図 14-02" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMzYwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM2MCIgcm9sZT0iaW1nIj48c3R5bGU+CnN2ZyB7IGZvbnQtZmFtaWx5OiAiSGVsdmV0aWNhIE5ldWUiLCBBcmlhbCwgIkhpcmFnaW5vIFNhbnMiLCAiWXUgR290aGljIiwgIk5vdG8gU2FucyBKUCIsIHNhbnMtc2VyaWY7IH0KLyog57ea44Gu44Kv44Op44K544KS5YWI44Gr572u44GP44CCZmlsbDogbm9uZSDjgpLmjIHjgZ/jgZvjgabjgYTjgovjga7jga/jgIHnt5rjgaDjgZHjga7lm7PlvaLjgYwKICAg5pei5a6a44Gu6buS44Gn5aGX44KJ44KM44Gq44GE44KI44GG44Gr44GZ44KL44Gf44KB44CC44Gf44Gg44GX44GT44KM44KS5aGX44KK44Gu44Kv44Op44K544KI44KKCiAgIOW+jOOBq+abuOOBj+OBqOOAgeWQjOOBmOips+e0sOW6puOBquOBruOBp+W+jOWLneOBoeOBpyBjbHM9J3RpbnQyIHMnIOOBruWhl+OCiuOBjOa2iOOBiOOCi+OAggogICDlrp/pmpvjgZ3jgYbjgarjgaPjgabjgYrjgorjgIHlhajlm7PjgafloZfjgorjgYzlh7rjgabjgYTjgarjgYvjgaPjgZ/vvIgyMDI2LTA5LTIyIOOBq+S/ruato++8ieOAgiAqLwoucyAgICB7IHN0cm9rZTogIzE2MTkxZDsgc3Ryb2tlLXdpZHRoOiAxLjY7IGZpbGw6IG5vbmU7IH0KLnMyICAgeyBzdHJva2U6ICMxNjE5MWQ7IHN0cm9rZS13aWR0aDogMi42OyBmaWxsOiBub25lOyB9Ci5zbSAgIHsgc3Ryb2tlOiAjNWY2NjcyOyBzdHJva2Utd2lkdGg6IDEuMjsgZmlsbDogbm9uZTsgfQouc2EgICB7IHN0cm9rZTogIzBiNWNhZDsgc3Ryb2tlLXdpZHRoOiAyLjI7IGZpbGw6IG5vbmU7IH0KLmRhc2ggeyBzdHJva2UtZGFzaGFycmF5OiA1IDQ7IH0KLmRvdCAgeyBzdHJva2UtZGFzaGFycmF5OiAxLjUgMzsgfQovKiDloZfjgorjga7jgq/jg6njgrnjgILnt5rjga7jgq/jg6njgrnjgojjgorlvozjgavnva7jgY/jgZPjgajjgacgY2xzPSd0aW50MiBzJyDjgYzloZfjgonjgozjgosgKi8KLmJnICAgeyBmaWxsOiAjZmZmZmZmOyB9Ci5pbmsgIHsgZmlsbDogIzE2MTkxZDsgfQoubXV0ICB7IGZpbGw6ICM1ZjY2NzI7IH0KLnRpbnQgeyBmaWxsOiAjZWVmMWY1OyB9Ci50aW50MnsgZmlsbDogI2RkZTRlYzsgfQouYWNjICB7IGZpbGw6ICMwYjVjYWQ7IH0KLmFjY1QgeyBmaWxsOiAjZDllNmY0OyB9Ci5ub25lIHsgZmlsbDogbm9uZTsgfQp0ZXh0ICB7IGZpbGw6ICMxNjE5MWQ7IGZvbnQtc2l6ZTogMTRweDsgfQoudC1zICB7IGZvbnQtc2l6ZTogMTJweDsgfQoudC14cyB7IGZvbnQtc2l6ZTogMTAuNXB4OyB9Ci50LWwgIHsgZm9udC1zaXplOiAxN3B4OyB9Ci50LXhsIHsgZm9udC1zaXplOiAyMXB4OyB9Ci5iICAgIHsgZm9udC13ZWlnaHQ6IDcwMDsgfQouaSAgICB7IGZvbnQtc3R5bGU6IGl0YWxpYzsgfQoubSAgICB7IGZvbnQtZmFtaWx5OiAiU0YgTW9ubyIsIE1lbmxvLCBDb25zb2xhcywgbW9ub3NwYWNlOyB9Ci5sYmwgIHsgZmlsbDogIzVmNjY3MjsgfQpAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgLmJnICAgeyBmaWxsOiAjMTQxNzFiOyB9CiAgLmluayAgeyBmaWxsOiAjZThlYmVmOyB9CiAgLm11dCAgeyBmaWxsOiAjOWFhM2IwOyB9CiAgLnRpbnQgeyBmaWxsOiAjMjMyODMwOyB9CiAgLnRpbnQyeyBmaWxsOiAjMmUzNDNkOyB9CiAgLmFjYyAgeyBmaWxsOiAjNmFiMGYzOyB9CiAgLmFjY1QgeyBmaWxsOiAjMWUyYzNjOyB9CiAgLnMsIC5zMiB7IHN0cm9rZTogI2U4ZWJlZjsgfQogIC5zbSAgIHsgc3Ryb2tlOiAjOWFhM2IwOyB9CiAgLnNhICAgeyBzdHJva2U6ICM2YWIwZjM7IH0KICB0ZXh0ICB7IGZpbGw6ICNlOGViZWY7IH0KICAubGJsICB7IGZpbGw6ICM5YWEzYjA7IH0KfQo8L3N0eWxlPgo8ZGVmcz4KIDxtYXJrZXIgaWQ9ImEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9ImluayIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0iYWEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9ImFjYyIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0iYW0iIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYiIG1hcmtlckhlaWdodD0iNiIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9Im11dCIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0ibyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI1IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2Ij4KICAgPGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjMuNSIgY2xhc3M9ImJnIHMiLz48L21hcmtlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM2MCIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iMzAiIHk9IjExMCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNTAiIHJ4PSI2IiBjbGFzcz0iYWNjVCBzIi8+PHRleHQgeD0iMTEwLjAiIHk9IjEzMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQtcyBiIj7ikaAg5LqL5YmN5a2m57+SPC90ZXh0Pjx0ZXh0IHg9IjExMC4wIiB5PSIxNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7mrKHjga7jg4jjg7zjgq/jg7PjgpLlvZPjgabjgos8L3RleHQ+PHRleHQgeD0iMTEwLjAiIHk9IjE3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPuWkp+mHj+OBruODhuOCreOCueODiDwvdGV4dD48dGV4dCB4PSIxMTAuMCIgeT0iMTk0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyI+77yI6Ieq5bex5pWZ5bir44GC44KK77yJPC90ZXh0PjxyZWN0IHg9IjIxMCIgeT0iMTMwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjExMCIgcng9IjYiIGNsYXNzPSJ0aW50IHMiLz48dGV4dCB4PSIyODUuMCIgeT0iMTUyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC1zIGIiPuKRoSDmjIfnpLrjgbjjga7pganlv5w8L3RleHQ+PHRleHQgeD0iMjg1LjAiIHk9IjE4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPuaMh+ekuuOBqOW/nOetlOOBruS+i+OCkjwvdGV4dD48dGV4dCB4PSIyODUuMCIgeT0iMTk3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyI+55yf5Ly844KLPC90ZXh0PjxyZWN0IHg9IjM4MCIgeT0iMTMwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjExMCIgcng9IjYiIGNsYXNzPSJ0aW50IHMiLz48dGV4dCB4PSI0NTUuMCIgeT0iMTUyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC1zIGIiPuKRoiDpgbjlpb3jgavjgojjgovoqr/mlbQ8L3RleHQ+PHRleHQgeD0iNDU1LjAiIHk9IjE4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPuS6uumWk+OBjOWlveOCgOW/nOetlOOCkjwvdGV4dD48dGV4dCB4PSI0NTUuMCIgeT0iMTk3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyI+6YG444G2PC90ZXh0PjxyZWN0IHg9IjU1MCIgeT0iMTMwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjExMCIgcng9IjYiIGNsYXNzPSJ0aW50IHMiLz48dGV4dCB4PSI2MjUuMCIgeT0iMTUyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC1zIGIiPuKRoyDmjqjoq5bjga7lvLfljJblrabnv5I8L3RleHQ+PHRleHQgeD0iNjI1LjAiIHk9IjE4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPuetlOOBiOOCkuaknOiovOOBp+OBjeOCizwvdGV4dD48dGV4dCB4PSI2MjUuMCIgeT0iMTk3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyI+5ZWP6aGM44Gn6ICD44GI5pa544KS6Y2b44GI44KLPC90ZXh0PjxsaW5lIHgxPSIxOTAiIHkxPSIxODUiIHgyPSIyMDYiIHkyPSIxODUiIGNsYXNzPSJzYSIgbWFya2VyLWVuZD0idXJsKCNhYSkiLz48bGluZSB4MT0iMzYwIiB5MT0iMTg1IiB4Mj0iMzc2IiB5Mj0iMTg1IiBjbGFzcz0ic2EiIG1hcmtlci1lbmQ9InVybCgjYWEpIi8+PGxpbmUgeDE9IjUzMCIgeTE9IjE4NSIgeDI9IjU0NiIgeTI9IjE4NSIgY2xhc3M9InNhIiBtYXJrZXItZW5kPSJ1cmwoI2FhKSIvPjx0ZXh0IHg9IjExMCIgeT0iMjQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBhY2MgYiI+6KiI566X6YeP44Gu5aSn6YOo5YiG44Gv44GT44GTPC90ZXh0PjxwYXRoIGQ9Ik0yMTAsMTEyIEwyMTAsMTAwIEw3MDAsMTAwIEw3MDAsMTEyIiBjbGFzcz0ic20iLz48dGV4dCB4PSI0NTUiIHk9Ijg2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPuS6i+W+jOWtpue/ku+8iOODneOCueODiOODiOODrOODvOODi+ODs+OCsO+8ieKAlCDlr77oqbHjga7nm7jmiYvjgajjgZfjgabmjK/jgovoiJ7jgYjjgovjgojjgYbjgavjgZnjgos8L3RleHQ+PHRleHQgeD0iMTEwIiB5PSI4NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMgbGJsIj7mlofnq6Djga7ntprjgY3jgpLmm7jjgY/mqZ/morA8L3RleHQ+PHRleHQgeD0iMzYwIiB5PSIzMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7ikaMg44GvIDIwMjTlubTjgZTjgo3jgYvjgonjgILmlbDlrabjga7nrZTjgYjjgoTjg5fjg63jgrDjg6njg6Djga7jg4bjgrnjg4jjga7jgojjgYbjgavjgIHmraPjgZfjgZXjgpLmqZ/morDnmoTjgavnorrjgYvjgoHjgonjgozjgovliIbph47jgaflirnjgY88L3RleHQ+PHRleHQgeD0iMzYwIiB5PSIzMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+44CM5qyh44Gu44OI44O844Kv44Oz44KS5b2T44Gm44KL44CN44KS5qW144KB44KL44Go44CB5paH5rOV44O75LqL5a6f44O75paH6ISI44Gu5qeL6YCg44KS5YaF6YOo44Gr542y5b6X44Gb44GW44KL44KS5b6X44Gq44GEPC90ZXh0Pjwvc3ZnPgo="></div>
+      
+      
+      </div>
+        <div class="pageno">13</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.3　LLM の学習</div>
+        <h2>4つの段階</h2>
+      </header><div class="body">
+      <table class="tbl  "><colgroup><col style="width:23.73%"><col style="width:40.68%"><col style="width:35.59%"></colgroup><thead><tr><th>段階</th><th>内容</th><th>使うデータ</th></tr></thead><tbody><tr><td>1. 事前学習</td><td>「次のトークンを当てる」を延々と繰り返す</td><td>大量のテキスト（自己教師あり）</td></tr><tr><td>2. 指示への適応</td><td>指示に従って答える形式を学ぶ</td><td>人間が作った指示と応答の例</td></tr><tr><td>3. 選好による調整</td><td>人間が好む応答を選ぶよう調整する</td><td>人間による応答の比較評価</td></tr><tr><td>4. 推論の強化学習</td><td>長く考えてから答える力を鍛える</td><td>答えが検証できる問題（数学、プログラム）</td></tr></tbody></table>
+      <div class="callout solid">「次の単語を当てる」を突き詰めると、文法・事実・文脈・論理の構造を獲得せざるを得ない</div><p class="sub">事前学習だけのモデルは「文章の続きを書く」機械であって、質問に答える機械ではない。「日本の首都は？」に続けて<br>「アメリカの首都は？」と書き出すこともある。段階2と3で、対話の相手として振る舞うように調整する。</p></div>
+        <div class="pageno">14</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.3　推論モデル</div>
+        <h2>推論モデル：考える時間を学習する</h2>
+      </header><div class="body"><p class="lead">2024年ごろから、答える前に長い思考の過程を生成してから答えるモデルが登場した。鍵は段階4である。</p>
+      <div class="callout solid big">第4回のテストが、ここで報酬になっている</div>
+      <ul class="map">
+      <li><span class="m-a">数学・プログラム</span><span class="m-arrow"></span>
+        <span class="m-b">答えを機械的に確かめられる</span></li>
+      <li><span class="m-a">正解に至った考え方</span><span class="m-arrow"></span>
+        <span class="m-b">強化学習で強める</span></li>
+      <li><span class="m-a">文章の質・価値判断</span><span class="m-arrow"></span>
+        <span class="m-b">そのままでは使えない</span></li></ul>
+      <p class="sub">モデルに自由に考えさせ、正解に至った考え方を強める。人間が「よい考え方」を手本として書く必要がない。<br>「テストが通るか」を機械的に判定できる分野ほど、この方法が効く。</p></div>
+        <div class="pageno">15</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.3　スケーリング則</div>
+        <h2>規模を増やすと、予測可能な形で伸びる</h2>
+      </header><div class="body"><p class="lead">規模・データ量・計算量を増やすと、性能が予測可能な形で向上する（スケーリング則）。第3回のムーアの法則と似た「経験則が投資判断を導く」構造である。推論モデルの登場で、もう1つの軸が加わった。</p>
+      <table class="tbl  "><colgroup><col style="width:25.42%"><col style="width:42.37%"><col style="width:32.20%"></colgroup><thead><tr><th>軸</th><th>何を増やすか</th><th>いつ払うか</th></tr></thead><tbody><tr><td>学習時の計算</td><td>パラメータ数、データ量</td><td>モデルを作るときに1回</td></tr><tr><td>推論時の計算</td><td>答える前に考える長さ、試す回数</td><td>質問のたびに毎回</td></tr></tbody></table>
+      <div class="callout solid">「考える時間を増やすと賢くなる」は、計算資源を性能と交換している</div><p class="sub">創発：規模が閾値を超えると能力が急に現れる、と報告されることがある。ただし測り方（正解か不正解かの二択など）で<br>急に見えているだけで、実際には連続的に伸びている、という指摘もある。グラフの形は、何をどう測ったかに依存する。</p></div>
+        <div class="pageno">16</div>
+      </section>
+<section class="slide dark ">
+      <div class="sec-wrap">
+        <div class="sec-n">14.4</div>
+        <h1 class="sec-name">生成のしくみと、それを動かす計算機</h1>
+        <p class="sec-tag">1トークンを作るたびに、全パラメータを運ぶ</p>
+      </div><div class="motif"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></div></section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.4　生成</div>
+        <h2>1トークンずつ生成する</h2>
+      </header><div class="body"><p class="lead">LLM が1回の計算で出すのは、次のトークンの確率分布である。文章全体を一度に考えて書いているわけではない（自己回帰的な生成）。</p>
+      <div class="figwrap"><img class="fig" alt="図 14-03" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNDIwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjQyMCIgcm9sZT0iaW1nIj48c3R5bGU+CnN2ZyB7IGZvbnQtZmFtaWx5OiAiSGVsdmV0aWNhIE5ldWUiLCBBcmlhbCwgIkhpcmFnaW5vIFNhbnMiLCAiWXUgR290aGljIiwgIk5vdG8gU2FucyBKUCIsIHNhbnMtc2VyaWY7IH0KLyog57ea44Gu44Kv44Op44K544KS5YWI44Gr572u44GP44CCZmlsbDogbm9uZSDjgpLmjIHjgZ/jgZvjgabjgYTjgovjga7jga/jgIHnt5rjgaDjgZHjga7lm7PlvaLjgYwKICAg5pei5a6a44Gu6buS44Gn5aGX44KJ44KM44Gq44GE44KI44GG44Gr44GZ44KL44Gf44KB44CC44Gf44Gg44GX44GT44KM44KS5aGX44KK44Gu44Kv44Op44K544KI44KKCiAgIOW+jOOBq+abuOOBj+OBqOOAgeWQjOOBmOips+e0sOW6puOBquOBruOBp+W+jOWLneOBoeOBpyBjbHM9J3RpbnQyIHMnIOOBruWhl+OCiuOBjOa2iOOBiOOCi+OAggogICDlrp/pmpvjgZ3jgYbjgarjgaPjgabjgYrjgorjgIHlhajlm7PjgafloZfjgorjgYzlh7rjgabjgYTjgarjgYvjgaPjgZ/vvIgyMDI2LTA5LTIyIOOBq+S/ruato++8ieOAgiAqLwoucyAgICB7IHN0cm9rZTogIzE2MTkxZDsgc3Ryb2tlLXdpZHRoOiAxLjY7IGZpbGw6IG5vbmU7IH0KLnMyICAgeyBzdHJva2U6ICMxNjE5MWQ7IHN0cm9rZS13aWR0aDogMi42OyBmaWxsOiBub25lOyB9Ci5zbSAgIHsgc3Ryb2tlOiAjNWY2NjcyOyBzdHJva2Utd2lkdGg6IDEuMjsgZmlsbDogbm9uZTsgfQouc2EgICB7IHN0cm9rZTogIzBiNWNhZDsgc3Ryb2tlLXdpZHRoOiAyLjI7IGZpbGw6IG5vbmU7IH0KLmRhc2ggeyBzdHJva2UtZGFzaGFycmF5OiA1IDQ7IH0KLmRvdCAgeyBzdHJva2UtZGFzaGFycmF5OiAxLjUgMzsgfQovKiDloZfjgorjga7jgq/jg6njgrnjgILnt5rjga7jgq/jg6njgrnjgojjgorlvozjgavnva7jgY/jgZPjgajjgacgY2xzPSd0aW50MiBzJyDjgYzloZfjgonjgozjgosgKi8KLmJnICAgeyBmaWxsOiAjZmZmZmZmOyB9Ci5pbmsgIHsgZmlsbDogIzE2MTkxZDsgfQoubXV0ICB7IGZpbGw6ICM1ZjY2NzI7IH0KLnRpbnQgeyBmaWxsOiAjZWVmMWY1OyB9Ci50aW50MnsgZmlsbDogI2RkZTRlYzsgfQouYWNjICB7IGZpbGw6ICMwYjVjYWQ7IH0KLmFjY1QgeyBmaWxsOiAjZDllNmY0OyB9Ci5ub25lIHsgZmlsbDogbm9uZTsgfQp0ZXh0ICB7IGZpbGw6ICMxNjE5MWQ7IGZvbnQtc2l6ZTogMTRweDsgfQoudC1zICB7IGZvbnQtc2l6ZTogMTJweDsgfQoudC14cyB7IGZvbnQtc2l6ZTogMTAuNXB4OyB9Ci50LWwgIHsgZm9udC1zaXplOiAxN3B4OyB9Ci50LXhsIHsgZm9udC1zaXplOiAyMXB4OyB9Ci5iICAgIHsgZm9udC13ZWlnaHQ6IDcwMDsgfQouaSAgICB7IGZvbnQtc3R5bGU6IGl0YWxpYzsgfQoubSAgICB7IGZvbnQtZmFtaWx5OiAiU0YgTW9ubyIsIE1lbmxvLCBDb25zb2xhcywgbW9ub3NwYWNlOyB9Ci5sYmwgIHsgZmlsbDogIzVmNjY3MjsgfQpAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgLmJnICAgeyBmaWxsOiAjMTQxNzFiOyB9CiAgLmluayAgeyBmaWxsOiAjZThlYmVmOyB9CiAgLm11dCAgeyBmaWxsOiAjOWFhM2IwOyB9CiAgLnRpbnQgeyBmaWxsOiAjMjMyODMwOyB9CiAgLnRpbnQyeyBmaWxsOiAjMmUzNDNkOyB9CiAgLmFjYyAgeyBmaWxsOiAjNmFiMGYzOyB9CiAgLmFjY1QgeyBmaWxsOiAjMWUyYzNjOyB9CiAgLnMsIC5zMiB7IHN0cm9rZTogI2U4ZWJlZjsgfQogIC5zbSAgIHsgc3Ryb2tlOiAjOWFhM2IwOyB9CiAgLnNhICAgeyBzdHJva2U6ICM2YWIwZjM7IH0KICB0ZXh0ICB7IGZpbGw6ICNlOGViZWY7IH0KICAubGJsICB7IGZpbGw6ICM5YWEzYjA7IH0KfQo8L3N0eWxlPgo8ZGVmcz4KIDxtYXJrZXIgaWQ9ImEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9ImluayIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0iYWEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9ImFjYyIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0iYW0iIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYiIG1hcmtlckhlaWdodD0iNiIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9Im11dCIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0ibyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI1IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2Ij4KICAgPGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjMuNSIgY2xhc3M9ImJnIHMiLz48L21hcmtlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNzIwIiBoZWlnaHQ9IjQyMCIgY2xhc3M9ImJnIi8+PHJlY3QgeD0iMzAiIHk9IjE1MCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjM2IiBjbGFzcz0idGludCBzIi8+PHRleHQgeD0iNTUuMCIgeT0iMTY4LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMiPuaXpeacrDwvdGV4dD48cmVjdCB4PSI4NCIgeT0iMTUwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzYiIGNsYXNzPSJ0aW50IHMiLz48dGV4dCB4PSIxMDEuNSIgeT0iMTY4LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMiPuOBrjwvdGV4dD48cmVjdCB4PSIxMjMiIHk9IjE1MCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjM2IiBjbGFzcz0idGludCBzIi8+PHRleHQgeD0iMTQ4LjAiIHk9IjE2OC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC1zIj7pppbpg708L3RleHQ+PHJlY3QgeD0iMTc3IiB5PSIxNTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNiIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjE5NC41IiB5PSIxNjguMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQtcyI+44GvPC90ZXh0PjxyZWN0IHg9IjIxNiIgeT0iMTUwIiB3aWR0aD0iNTYiIGhlaWdodD0iMzYiIGNsYXNzPSJhY2NUIHMiLz48dGV4dCB4PSIyNDQuMCIgeT0iMTY4LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMgYiI+5p2x5LqsPC90ZXh0Pjx0ZXh0IHg9IjI0NCIgeT0iMjA2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBhY2MgYiI+6YG444KT44Gg44KC44Gu44KS6Laz44GZPC90ZXh0Pjx0ZXh0IHg9IjExMCIgeT0iMTI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPuWFpeWKm+OBruODiOODvOOCr+ODs+WIlzwvdGV4dD48bGluZSB4MT0iMjc4IiB5MT0iMTY4IiB4Mj0iMzE2IiB5Mj0iMTY4IiBjbGFzcz0icyIgbWFya2VyLWVuZD0idXJsKCNhKSIvPjxyZWN0IHg9IjMyMCIgeT0iMTMwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9Ijc2IiByeD0iNiIgY2xhc3M9InRpbnQyIHMiLz48dGV4dCB4PSIzNzAuMCIgeT0iMTY4LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJiIj5MTE08L3RleHQ+PGxpbmUgeDE9IjQyMCIgeTE9IjE2OCIgeDI9IjQ1NiIgeTI9IjE2OCIgY2xhc3M9InMiIG1hcmtlci1lbmQ9InVybCgjYSkiLz48dGV4dCB4PSI1ODAiIHk9IjkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC1zIGIiPuasoeOBruODiOODvOOCr+ODs+OBrueiuueOh+WIhuW4gzwvdGV4dD48dGV4dCB4PSI1MDQiIHk9IjEyNCIgdGV4dC1hbmNob3I9ImVuZCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPuadseS6rDwvdGV4dD48cmVjdCB4PSI1MTIiIHk9IjExMiIgd2lkdGg9IjE1Ni40IiBoZWlnaHQ9IjI0IiBjbGFzcz0iYWNjVCBzIi8+PHRleHQgeD0iNjc0LjQiIHk9IjEyNCIgdGV4dC1hbmNob3I9InN0YXJ0IiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBsYmwiPjAuOTI8L3RleHQ+PHRleHQgeD0iNTA0IiB5PSIxNTgiIHRleHQtYW5jaG9yPSJlbmQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7jganjgZM8L3RleHQ+PHJlY3QgeD0iNTEyIiB5PSIxNDYiIHdpZHRoPSI1LjEiIGhlaWdodD0iMjQiIGNsYXNzPSJ0aW50IHMiLz48dGV4dCB4PSI1MjMuMSIgeT0iMTU4IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+MC4wMzwvdGV4dD48dGV4dCB4PSI1MDQiIHk9IjE5MiIgdGV4dC1hbmNob3I9ImVuZCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPuS6rOmDvTwvdGV4dD48cmVjdCB4PSI1MTIiIHk9IjE4MCIgd2lkdGg9IjMuNCIgaGVpZ2h0PSIyNCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjUyMS40IiB5PSIxOTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMgbGJsIj4wLjAyPC90ZXh0Pjx0ZXh0IHg9IjUwNCIgeT0iMjI2IiB0ZXh0LWFuY2hvcj0iZW5kIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyI+44CBPC90ZXh0PjxyZWN0IHg9IjUxMiIgeT0iMjE0IiB3aWR0aD0iMyIgaGVpZ2h0PSIyNCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9IjUyMSIgeT0iMjI2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+MC4wMTwvdGV4dD48dGV4dCB4PSI1MDQiIHk9IjI2MCIgdGV4dC1hbmNob3I9ImVuZCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPuKApjwvdGV4dD48dGV4dCB4PSI1ODAiIHk9IjI5OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMgbGJsIj7norrnjofjgavlvpPjgaPjgabjgY/jgZjjgpLlvJXjgY/vvIjmuKnluqbjgaflgY/jgorjgpLoqr/mlbTvvIk8L3RleHQ+PHBhdGggZD0iTTQ5MCw5NiBDNDkwLDMwIDI1MCw0MCAyNTAsMTQ2IiBjbGFzcz0ic2EiIG1hcmtlci1lbmQ9InVybCgjYWEpIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSI0MDAiIHk9IjM0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC1zIGFjYyBiIj7mnKvlsL7jgavotrPjgZfjgabjgIHjgb7jgZ/mrKHjgpLkuojmuKzjgZnjgos8L3RleHQ+PHRleHQgeD0iMzYwIiB5PSIzMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMgYiI+MeWbnuOBruioiOeul+OBp+WHuuOCi+OBruOBr+OAjOasoeOBrjHjg4jjg7zjgq/jg7PjgI3jga7norrnjofliIbluIPjgaDjgZHjgILjgZPjgozjgpLntYLjgo/jgorjga7oqJjlj7fjgb7jgafnubDjgorov5TjgZk8L3RleHQ+PHRleHQgeD0iMzYwIiB5PSIzNjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7mlofnq6DlhajkvZPjgpLkuIDluqbjgavogIPjgYjjgabmm7jjgYTjgabjgYTjgovjgo/jgZHjgafjga/jgarjgYTvvIjoh6rlt7Hlm57luLDnmoTjgarnlJ/miJDvvIk8L3RleHQ+PHRleHQgeD0iMzYwIiB5PSIzODYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+44GP44GY44KS5byV44GP44Gu44Gn44CB5ZCM44GY6LOq5ZWP44Gr44KC5q+O5Zue6YGV44GG562U44GI44GM6L+U44KK44GG44KLPC90ZXh0Pjwvc3ZnPgo="></div>
+      <p class="caption">確率に従ってくじを引く。偏りを調整する値を温度という（低いほど確率の高いものに偏る）。</p>
+      <p class="sub center">同じ質問をしても毎回違う答えが返ってくるのは、このためである。</p>
+      </div>
+        <div class="pageno">18</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.4　生成</div>
+        <h2>読む段階と、書く段階</h2>
+      </header><div class="body">
+      <table class="tbl  "><colgroup><col style="width:22.03%"><col style="width:32.20%"><col style="width:45.76%"></colgroup><thead><tr><th>段階</th><th>何をするか</th><th>計算の性質</th></tr></thead><tbody><tr><td>プリフィル</td><td>入力全体を一度に読む</td><td>全トークンを並列に処理できる。演算が律速</td></tr><tr><td>デコード</td><td>1トークンずつ書く</td><td>1トークンごとに逐次。メモリ帯域が律速</td></tr></tbody></table>
+      <div class="callout solid">デコードでは、1トークンを作るたびに全パラメータをメモリから演算器へ運ぶ</div><p class="sub">1トークンぶんの計算そのものは、GPU の能力からすれば軽い。演算器は、パラメータが届くのを待っている。</p><p class="note">第5回の「計算機の速度はメモリ待ちで決まる」が、そのまま現れている。</p></div>
+        <div class="pageno">19</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.4　生成</div>
+        <h2>1秒に何トークン書けるか</h2>
+      </header><div class="body"><p class="lead">パラメータ 700億（7 × 10¹⁰）個、1個あたり16ビット（2バイト）とする。</p><div class="code-split">
+          <pre class="code">パラメータの大きさ
+  7×10¹⁰ × 2 バイト = 140 GB
+
+GPU のメモリ帯域
+  3 TB/秒（2026年時点の代表的な桁）
+
+1トークンの最短時間
+  140 GB ÷ 3 TB/秒 ≒ 0.047 秒
+→ 毎秒およそ 21 トークンが上限</pre>
+          <div class="side"><div class="side-h">バッチで使い回す</div>
+            <div class="side-b">実際のサービスでは、多数の利用者の要求をまとめて（バッチで）処理する。<br><br>一度運んだパラメータを何十人分の計算に使い回せるので、全体の効率が上がる。<br><br>第5回のキャッシュで見た「一度運んだものを何度も使う」と同じ考え方である。</div></div>
+        </div><p class="note">これは1つの会話あたりの上限である。速さを決めているのは演算器ではなく、メモリ帯域である。</p></div>
+        <div class="pageno">20</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.4　生成</div>
+        <h2>速く、安くするための工夫</h2>
+      </header><div class="body">
+      <table class="tbl  "><colgroup><col style="width:25.42%"><col style="width:52.54%"><col style="width:22.03%"></colgroup><thead><tr><th>工夫</th><th>何をするか</th><th>関係する回</th></tr></thead><tbody><tr><td>KV キャッシュ</td><td>過去のトークンのキーとバリューを保存し、毎回計算し直さない</td><td>第5回（キャッシュ）</td></tr><tr><td>量子化</td><td>パラメータを 8ビット、4ビットに縮める。運ぶ量が減る</td><td>第2回（ビット数）</td></tr><tr><td>MoE（専門家の混合）</td><td>多数の部分ネットワークのうち、1トークンごとに一部だけを使う</td><td>第5回</td></tr><tr><td>蒸留</td><td>大きいモデルの出力を手本に、小さいモデルを学習させる</td><td>第13回（学習）</td></tr></tbody></table>
+      <p class="sub">KV キャッシュは計算を減らす代わりに、文脈が長いほどメモリを食う（時間と記憶の取引）。</p><p class="note">量子化とメモリ帯域の見積もりを組み合わせると、手元の PC やスマートフォンで LLM がどれくらいの速さで動くかが見積もれる（演習 14-6）。</p></div>
+        <div class="pageno">21</div>
+      </section>
+<section class="slide dark ">
+      <div class="sec-wrap">
+        <div class="sec-n">14.5</div>
+        <h1 class="sec-name">LLM は何をしていて、何をしていないか</h1>
+        <p class="sec-tag">確率的に次のトークンを選んでいる。それ以上でも以下でもない</p>
+      </div><div class="motif"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></div></section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.5　LLM の限界</div>
+        <h2>この事実から導かれる帰結</h2>
+      </header><div class="body">
+      <div class="cards" style="--per:2"><div class="card acc">
+      <div class="card-h">ハルシネーション</div>
+      <div class="card-b">「事実を検索して答える」のではなく「もっともらしい続き」を生成する。もっともらしさと正しさは別物である</div>
+    </div><div class="card">
+      <div class="card-h">学習データの偏り</div>
+      <div class="card-b">データに含まれる偏見や不均衡が出力に現れる。「インターネット全体」は中立ではない</div>
+    </div><div class="card">
+      <div class="card-h">学習時点以降を知らない</div>
+      <div class="card-b">事前学習のデータには締め切りがある</div>
+    </div><div class="card">
+      <div class="card-h">計算と文字の操作が苦手</div>
+      <div class="card-b">トークンの並びとして数式を扱うので、桁の多い計算は不得手。文字も直接は見ていない</div>
+    </div></div>
+      <div class="callout dashed">
+        <div class="co-h">バグではなく、仕組みの帰結である</div>
+        <div class="co-b">次のトークンを予測する計算そのものに、「この内容が事実か」を確かめる手順が含まれていない。</div>
+      </div><p class="note">採点の仕方も推測を後押しする。「無回答は0点、当てずっぽうでも当たれば得点」で鍛えれば、分からなくても何か答えるほうが得になる。</p></div>
+        <div class="pageno">23</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.5　LLM の限界</div>
+        <h2>弱点を補う仕組み</h2>
+      </header><div class="body">
+      <table class="tbl  "><colgroup><col style="width:30.51%"><col style="width:69.49%"></colgroup><thead><tr><th>手法</th><th>何を解決するか</th></tr></thead><tbody><tr><td>RAG（検索拡張生成）</td><td>関連文書を検索して文脈に入れ、それに基づいて答えさせる。最新情報と根拠の提示</td></tr><tr><td>ツール利用</td><td>計算、検索、コード実行、API 呼び出しを外部に任せる（第15回）</td></tr><tr><td>ファインチューニング</td><td>特定分野や様式に適応させる</td></tr><tr><td>推論時の工夫</td><td>段階を追って考えさせる、複数回生成して多数決を取る</td></tr></tbody></table>
+      <div class="callout solid">RAG が実務で重要である</div><p class="sub">モデル自体を再学習することなく、社内文書や最新のデータに基づいた回答をさせられる。<br>第11回のベクトル検索の上に、そのまま立っている。</p></div>
+        <div class="pageno">24</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.5　RAG</div>
+        <h2>RAG（検索拡張生成）の流れ</h2>
+      </header><div class="body">
+      <div class="figwrap"><img class="fig" alt="図 14-04" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMzgwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgcm9sZT0iaW1nIj48c3R5bGU+CnN2ZyB7IGZvbnQtZmFtaWx5OiAiSGVsdmV0aWNhIE5ldWUiLCBBcmlhbCwgIkhpcmFnaW5vIFNhbnMiLCAiWXUgR290aGljIiwgIk5vdG8gU2FucyBKUCIsIHNhbnMtc2VyaWY7IH0KLyog57ea44Gu44Kv44Op44K544KS5YWI44Gr572u44GP44CCZmlsbDogbm9uZSDjgpLmjIHjgZ/jgZvjgabjgYTjgovjga7jga/jgIHnt5rjgaDjgZHjga7lm7PlvaLjgYwKICAg5pei5a6a44Gu6buS44Gn5aGX44KJ44KM44Gq44GE44KI44GG44Gr44GZ44KL44Gf44KB44CC44Gf44Gg44GX44GT44KM44KS5aGX44KK44Gu44Kv44Op44K544KI44KKCiAgIOW+jOOBq+abuOOBj+OBqOOAgeWQjOOBmOips+e0sOW6puOBquOBruOBp+W+jOWLneOBoeOBpyBjbHM9J3RpbnQyIHMnIOOBruWhl+OCiuOBjOa2iOOBiOOCi+OAggogICDlrp/pmpvjgZ3jgYbjgarjgaPjgabjgYrjgorjgIHlhajlm7PjgafloZfjgorjgYzlh7rjgabjgYTjgarjgYvjgaPjgZ/vvIgyMDI2LTA5LTIyIOOBq+S/ruato++8ieOAgiAqLwoucyAgICB7IHN0cm9rZTogIzE2MTkxZDsgc3Ryb2tlLXdpZHRoOiAxLjY7IGZpbGw6IG5vbmU7IH0KLnMyICAgeyBzdHJva2U6ICMxNjE5MWQ7IHN0cm9rZS13aWR0aDogMi42OyBmaWxsOiBub25lOyB9Ci5zbSAgIHsgc3Ryb2tlOiAjNWY2NjcyOyBzdHJva2Utd2lkdGg6IDEuMjsgZmlsbDogbm9uZTsgfQouc2EgICB7IHN0cm9rZTogIzBiNWNhZDsgc3Ryb2tlLXdpZHRoOiAyLjI7IGZpbGw6IG5vbmU7IH0KLmRhc2ggeyBzdHJva2UtZGFzaGFycmF5OiA1IDQ7IH0KLmRvdCAgeyBzdHJva2UtZGFzaGFycmF5OiAxLjUgMzsgfQovKiDloZfjgorjga7jgq/jg6njgrnjgILnt5rjga7jgq/jg6njgrnjgojjgorlvozjgavnva7jgY/jgZPjgajjgacgY2xzPSd0aW50MiBzJyDjgYzloZfjgonjgozjgosgKi8KLmJnICAgeyBmaWxsOiAjZmZmZmZmOyB9Ci5pbmsgIHsgZmlsbDogIzE2MTkxZDsgfQoubXV0ICB7IGZpbGw6ICM1ZjY2NzI7IH0KLnRpbnQgeyBmaWxsOiAjZWVmMWY1OyB9Ci50aW50MnsgZmlsbDogI2RkZTRlYzsgfQouYWNjICB7IGZpbGw6ICMwYjVjYWQ7IH0KLmFjY1QgeyBmaWxsOiAjZDllNmY0OyB9Ci5ub25lIHsgZmlsbDogbm9uZTsgfQp0ZXh0ICB7IGZpbGw6ICMxNjE5MWQ7IGZvbnQtc2l6ZTogMTRweDsgfQoudC1zICB7IGZvbnQtc2l6ZTogMTJweDsgfQoudC14cyB7IGZvbnQtc2l6ZTogMTAuNXB4OyB9Ci50LWwgIHsgZm9udC1zaXplOiAxN3B4OyB9Ci50LXhsIHsgZm9udC1zaXplOiAyMXB4OyB9Ci5iICAgIHsgZm9udC13ZWlnaHQ6IDcwMDsgfQouaSAgICB7IGZvbnQtc3R5bGU6IGl0YWxpYzsgfQoubSAgICB7IGZvbnQtZmFtaWx5OiAiU0YgTW9ubyIsIE1lbmxvLCBDb25zb2xhcywgbW9ub3NwYWNlOyB9Ci5sYmwgIHsgZmlsbDogIzVmNjY3MjsgfQpAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgLmJnICAgeyBmaWxsOiAjMTQxNzFiOyB9CiAgLmluayAgeyBmaWxsOiAjZThlYmVmOyB9CiAgLm11dCAgeyBmaWxsOiAjOWFhM2IwOyB9CiAgLnRpbnQgeyBmaWxsOiAjMjMyODMwOyB9CiAgLnRpbnQyeyBmaWxsOiAjMmUzNDNkOyB9CiAgLmFjYyAgeyBmaWxsOiAjNmFiMGYzOyB9CiAgLmFjY1QgeyBmaWxsOiAjMWUyYzNjOyB9CiAgLnMsIC5zMiB7IHN0cm9rZTogI2U4ZWJlZjsgfQogIC5zbSAgIHsgc3Ryb2tlOiAjOWFhM2IwOyB9CiAgLnNhICAgeyBzdHJva2U6ICM2YWIwZjM7IH0KICB0ZXh0ICB7IGZpbGw6ICNlOGViZWY7IH0KICAubGJsICB7IGZpbGw6ICM5YWEzYjA7IH0KfQo8L3N0eWxlPgo8ZGVmcz4KIDxtYXJrZXIgaWQ9ImEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9ImluayIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0iYWEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9ImFjYyIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0iYW0iIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYiIG1hcmtlckhlaWdodD0iNiIKICAgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgY2xhc3M9Im11dCIvPjwvbWFya2VyPgogPG1hcmtlciBpZD0ibyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI1IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2Ij4KICAgPGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjMuNSIgY2xhc3M9ImJnIHMiLz48L21hcmtlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgY2xhc3M9ImJnIi8+PHRleHQgeD0iMzAiIHk9IjQwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+5LqL5YmN44Gr5LiA5bqm44Gg44GRPC90ZXh0PjxyZWN0IHg9IjMwIiB5PSI1NiIgd2lkdGg9IjEzMCIgaGVpZ2h0PSI1MCIgY2xhc3M9InRpbnQgcyIvPjx0ZXh0IHg9Ijk1LjAiIHk9IjgxLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMiPuaWh+abuOOBrumbhuOBvuOCijwvdGV4dD48bGluZSB4MT0iMTYwIiB5MT0iODEiIHgyPSIyMDYiIHkyPSI4MSIgY2xhc3M9InNtIiBtYXJrZXItZW5kPSJ1cmwoI2FtKSIvPjxyZWN0IHg9IjIxMCIgeT0iNTYiIHdpZHRoPSIxMTAiIGhlaWdodD0iNTAiIGNsYXNzPSJiZyBzIi8+PHRleHQgeD0iMjY1LjAiIHk9IjgxLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMiPuWfi+OCgei+vOOBvzwvdGV4dD48bGluZSB4MT0iMzIwIiB5MT0iODEiIHgyPSIzNjYiIHkyPSI4MSIgY2xhc3M9InNtIiBtYXJrZXItZW5kPSJ1cmwoI2FtKSIvPjxyZWN0IHg9IjM3MCIgeT0iNTAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNjIiIGNsYXNzPSJ0aW50MiBzIi8+PHRleHQgeD0iNDQ1LjAiIHk9IjczLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXMiPuODmeOCr+ODiOODq0RCPC90ZXh0Pjx0ZXh0IHg9IjQ0NS4wIiB5PSI4OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC1zIj7vvIjnrKwxMeWbnu+8iTwvdGV4dD48dGV4dCB4PSIzMCIgeT0iMTY4IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+6LOq5ZWP44Gu44Gf44Gz44GrPC90ZXh0PjxyZWN0IHg9IjMwIiB5PSIxODQiIHdpZHRoPSIxMDAiIGhlaWdodD0iNTAiIGNsYXNzPSJ0aW50IHMiLz48dGV4dCB4PSI4MC4wIiB5PSIyMDkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQtcyI+6LOq5ZWPPC90ZXh0PjxsaW5lIHgxPSIxMzAiIHkxPSIyMDkiIHgyPSIxNjYiIHkyPSIyMDkiIGNsYXNzPSJzIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+PHJlY3QgeD0iMTcwIiB5PSIxODQiIHdpZHRoPSIxMDAiIGhlaWdodD0iNTAiIGNsYXNzPSJiZyBzIi8+PHRleHQgeD0iMjIwLjAiIHk9IjIwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC1zIj7ln4vjgoHovrzjgb88L3RleHQ+PGxpbmUgeDE9IjI3MCIgeTE9IjIwOSIgeDI9IjM2NiIgeTI9IjIwOSIgY2xhc3M9InMiIG1hcmtlci1lbmQ9InVybCgjYSkiLz48dGV4dCB4PSIzMTgiIHk9IjE5NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMgbGJsIj7ov5HjgYTjgoLjga7jgpI8L3RleHQ+PHRleHQgeD0iMzE4IiB5PSIyMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+5o6i44GZPC90ZXh0PjxsaW5lIHgxPSI0NDUiIHkxPSIxMTIiIHgyPSI0NDUiIHkyPSIxODAiIGNsYXNzPSJzYSIgbWFya2VyLWVuZD0idXJsKCNhYSkiLz48cmVjdCB4PSIzNzAiIHk9IjE4NCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI1MCIgY2xhc3M9ImFjY1QgczIiLz48dGV4dCB4PSI0NDUuMCIgeT0iMjA5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGIiPuizquWVjyDvvIsg6KaL44Gk44GL44Gj44Gf5paH5pu4PC90ZXh0Pjx0ZXh0IHg9IjQ0NSIgeT0iMjUyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyBhY2MgYiI+44GT44GT44Gn5Yid44KB44GmIExMTSDjgavmuKHjgos8L3RleHQ+PGxpbmUgeDE9IjUyMCIgeTE9IjIwOSIgeDI9IjU1NiIgeTI9IjIwOSIgY2xhc3M9InMiIG1hcmtlci1lbmQ9InVybCgjYSkiLz48cmVjdCB4PSI1NjAiIHk9IjE4NCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjUwIiBjbGFzcz0idGludDIgcyIvPjx0ZXh0IHg9IjU5MC4wIiB5PSIyMDkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9ImIiPkxMTTwvdGV4dD48bGluZSB4MT0iNjIwIiB5MT0iMjA5IiB4Mj0iNjQ2IiB5Mj0iMjA5IiBjbGFzcz0icyIgbWFya2VyLWVuZD0idXJsKCNhKSIvPjxyZWN0IHg9IjY1MCIgeT0iMTcyIiB3aWR0aD0iNjAiIGhlaWdodD0iNzQiIGNsYXNzPSJ0aW50IHMiLz48dGV4dCB4PSI2ODAuMCIgeT0iMTkzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7moLnmi6A8L3RleHQ+PHRleHQgeD0iNjgwLjAiIHk9IjIwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBjbGFzcz0idC14cyI+44Gk44GN44GuPC90ZXh0Pjx0ZXh0IHg9IjY4MC4wIiB5PSIyMjUuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQteHMiPuWbnuetlDwvdGV4dD48dGV4dCB4PSIzNjAiIHk9IjMwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgY2xhc3M9InQtcyBiIj7jg6Ljg4fjg6vjgpLlrabnv5LjgZfnm7TjgZXjgZrjgavjgIHmnIDmlrDjga7mlofmm7jjgoTnpL7lhoXmlofmm7jjgavln7rjgaXjgYTjgabnrZTjgYjjgZXjgZvjgonjgozjgos8L3RleHQ+PHRleHQgeD0iMzYwIiB5PSIzMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIj7jgZ/jgaDjgZfjgIHplpPpgZXjgaPjgZ/mlofmm7jjg7vlj6TjgYTmlofmm7jjgpLmi77jgYjjgbDjgIHjgZ3jgozjgavln7rjgaXjgYTjgaboh6rkv6HjgYLjgorjgZLjgavplpPpgZXjgYjjgos8L3RleHQ+PHRleHQgeD0iMzYwIiB5PSIzNTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGNsYXNzPSJ0LXhzIGxibCI+UkFHIOOBr+iqpOOCiuOCkua4m+OCieOBmeOBjOOAgeaknOiovOOBruW/heimgeOCkuOBquOBj+OBmeOCj+OBkeOBp+OBr+OBquOBhDwvdGV4dD48L3N2Zz4K"></div>
+      <p class="caption">RAG は誤りを減らすが、検証の必要をなくすわけではない。</p>
+      <p class="sub center">検索で間違った文書や古い文書を拾えば、それに基づいて自信ありげに間違える。文書を LLM が読み違えることもある。</p>
+      </div>
+        <div class="pageno">25</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.5　マルチモーダル</div>
+        <h2>言葉以外も扱う</h2>
+      </header><div class="body">
+      <div class="callout solid big">画像も音声も、区画に分ければ「トークンの列」になる</div>
+      <ul class="map">
+      <li><span class="m-a">画像</span><span class="m-arrow"></span>
+        <span class="m-b">小さな区画に分けてトークンにする</span></li>
+      <li><span class="m-a">音声</span><span class="m-arrow"></span>
+        <span class="m-b">同様に区切ってトークンにする</span></li>
+      <li><span class="m-a">計算の中身</span><span class="m-arrow"></span>
+        <span class="m-b">行列の掛け算と、自己注意</span></li></ul>
+      <p class="sub">画像・音声・文章を同じトークンの列として一緒に扱うモデル（マルチモーダル）が、2026年時点では主流になっている。</p></div>
+        <div class="pageno">26</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">14.5　理解</div>
+        <h2>LLM は「理解している」のか</h2>
+      </header><div class="body"><p class="lead">ポートフォリオでもよく出る問いである。この講義の立場は次のとおり。</p>
+      <div class="cards" style="--per:3"><div class="card">
+      <div class="card-h">計算の中身は分かっている</div>
+      <div class="card-b">行列の掛け算と、確率分布からの選択である。第1回の枠組みの内側にあり、何も超えていない</div>
+    </div><div class="card">
+      <div class="card-h">内部の表現は、まだ分からない</div>
+      <div class="card-b">何十億ものパラメータのどこに何が書かれているかは、作った人間にも十分には分からない。解釈可能性の研究が進んでいる</div>
+    </div><div class="card acc">
+      <div class="card-h">定義しだいで答えが変わる</div>
+      <div class="card-b">だから「理解しているか」よりも、どういう場面で、どれくらい信用してよいかを問うほうが実りがある</div>
+    </div></div>
+      <p class="note">第1回の言葉で言えば、機械が答えを出せることと、その答えを信用してよいことは違う。第16回で、この問いに改めて触れる。</p></div>
+        <div class="pageno">27</div>
+      </section>
+<section class="slide light">
+        <header>
+        <div class="kicker">第14回</div>
+        <h2>演習</h2>
+      </header><div class="body"><ul class="ex">
+      <li><span class="ex-n">14-3</span><span class="ex-t">トランスフォーマが RNN より大規模化に適している理由を、第5回の並列性の内容に触れて説明せよ。</span></li>
+      <li><span class="ex-n">14-4</span><span class="ex-t">自己注意の計算量が文脈長 n に対して O(n²) とする。(a) 文脈長を 4,000 から 32,000 トークンにすると注意の組の数は何倍か。(b) 文脈長を2倍にすると計算は何倍か。</span></li>
+      <li><span class="ex-n">14-6</span><span class="ex-t">パラメータ 80億の LLM を帯域 100 GB/秒のノート PC で動かす。(a) 16ビットで何 GB か (b) 4ビットでは何 GB か (c) 4ビットのときデコードは毎秒何トークンが上限か。</span></li>
+      <li><span class="ex-n">14-8</span><span class="ex-t">LLM のハルシネーションが「バグではなく仕組みの帰結」である理由を、LLM が実際に計算していることに基づいて説明せよ。</span></li>
+      <li><span class="ex-n">14-9</span><span class="ex-t">RAG がハルシネーションを軽減しうる理由を説明せよ。また、RAG でも防げない誤りの例を1つ挙げよ。</span></li></ul></div>
+        <div class="pageno">28</div>
+      </section>
+<section class="slide dark ">
+      <div class="sum-wrap">
+        <h1 class="sum-t">まとめ</h1>
+        <ul class="sum">
+      <li><span class="s-h">トークンと埋め込み</span><span class="s-b">文章をトークンに区切り、埋め込みベクトルにして扱う。意味の近さはベクトルの近さとして現れる</span></li>
+      <li><span class="s-h">自己注意</span><span class="s-b">各トークンが全トークンとの関連を計算して取り込む。並列化で大規模化できたが、文脈長に対し O(n²)</span></li>
+      <li><span class="s-h">学習の段階</span><span class="s-b">事前学習（次のトークンの予測）と、事後学習（指示・選好・推論の強化学習）</span></li>
+      <li><span class="s-h">推論モデル</span><span class="s-b">答えを検証できる問題で「考える時間」を学ぶ。推論時の計算を性能と交換している</span></li>
+      <li><span class="s-h">生成</span><span class="s-b">1トークンずつ。確率に従って選ぶので、同じ質問にも違う答えが返る</span></li>
+      <li><span class="s-h">メモリ帯域</span><span class="s-b">デコードは毎トークン全パラメータを運ぶ。量子化・KV キャッシュ・バッチは第5回の応用</span></li>
+      <li><span class="s-h">ハルシネーション</span><span class="s-b">確率的に次のトークンを選ぶことの帰結。RAG は誤りを減らすが、検証の必要はなくさない</span></li></ul>
+        <p class="next"><b>次回</b>　答えるだけだった LLM が、道具を使い、自分で手順を決めて「行動する」。エージェントAIと、AI の最前線へ。</p>
+      </div></section>
+</div>
+<div id="hud"><span id="cur">1</span> / <span id="total">29</span></div>
+<div id="help" hidden>
+  <h3>操作</h3>
+  <table>
+    <tr><td>→ ↓ Space PageDown</td><td>次へ</td></tr>
+    <tr><td>← ↑ PageUp</td><td>前へ</td></tr>
+    <tr><td>Home / End</td><td>最初 / 最後</td></tr>
+    <tr><td>数字 + Enter</td><td>その番号へ</td></tr>
+    <tr><td>O</td><td>一覧表示</td></tr>
+    <tr><td>F</td><td>全画面</td></tr>
+    <tr><td>C</td><td>組版チェック（溢れの検出）</td></tr>
+    <tr><td>P</td><td>印刷（PDF 保存）</td></tr>
+    <tr><td>?</td><td>この画面</td></tr>
+  </table>
+  <p>印刷は1枚1ページで出る。PDF にすれば pptx を配るのと同じことができる。</p>
+</div>
+<script>
+
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll('.slide'));
+  var cur=0, buf='';
+  var hud=document.getElementById('cur'), help=document.getElementById('help');
+
+  // 板を画面に合わせて拡大縮小する
+  function fit(){
+    var s=Math.min(innerWidth/1280, innerHeight/720);
+    document.documentElement.style.setProperty('--s', s);
+    var ow=(310)/1280;
+    slides.forEach(function(el){ el.style.setProperty('--os', ow); });
+    if(document.body.classList.contains('overview')) layoutOverview();
+  }
+  function layoutOverview(){
+    // 一覧では実寸の板を縮めて置くので、親に実際の見かけの大きさを持たせる
+    var cell=deck.clientWidth/Math.max(1,Math.floor(deck.clientWidth/330));
+    var s=(cell-8)/1280;
+    slides.forEach(function(el){
+      el.style.setProperty('--os', s);
+      el.style.marginBottom=(720*s-720)+'px';
+      el.style.marginRight=(1280*s-1280)+'px';
+    });
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(el,j){ el.classList.toggle('on', j===cur); });
+    hud.textContent=cur+1;
+    if(location.hash!=='#'+(cur+1)) history.replaceState(null,'','#'+(cur+1));
+  }
+  function overview(on){
+    document.body.classList.toggle('overview', on);
+    if(on){ slides.forEach(function(el){ el.classList.add('on'); }); layoutOverview();
+            slides[cur].scrollIntoView({block:'center'}); }
+    else { slides.forEach(function(el){ el.style.margin=''; }); fit(); show(cur); }
+  }
+
+  // 組版チェック。実際に描いた結果を測るので、見積もりではなく事実が分かる。
+  // pptx では PowerPoint に描かせるまで分からなかった部分である。
+  function check(){
+    var bad=[];
+    slides.forEach(function(el,i){
+      var was=el.classList.contains('on');
+      el.classList.add('on');
+      var over=false;
+      [].slice.call(el.querySelectorAll('*')).forEach(function(n){
+        var r=n.getBoundingClientRect(), e=el.getBoundingClientRect();
+        if(r.height&&(r.bottom>e.bottom+1||r.right>e.right+1)) over=true;
+      });
+      if(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1) over=true;
+      el.classList.toggle('overflow', over);
+      if(over) bad.push(i+1);
+      if(!was) el.classList.remove('on');
+    });
+    document.body.classList.add('check');
+    slides[cur].classList.add('on');
+    console.log(bad.length? '組版あふれ: '+bad.length+'枚 → '+bad.join(', ') : '組版あふれなし');
+    return bad;
+  }
+
+  addEventListener('resize', fit);
+  addEventListener('hashchange', function(){
+    var n=parseInt(location.hash.slice(1),10); if(n) show(n-1);
+  });
+  addEventListener('keydown', function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    var k=e.key;
+    if(k>='0'&&k<='9'){ buf+=k; return; }
+    if(k==='Enter'){ if(buf){ show(parseInt(buf,10)-1); buf=''; } return; }
+    buf='';
+    switch(k){
+      case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown':
+        e.preventDefault(); show(cur+1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); show(cur-1); break;
+      case 'Home': show(0); break;
+      case 'End': show(slides.length-1); break;
+      case 'o': case 'O': overview(!document.body.classList.contains('overview')); break;
+      case 'f': case 'F':
+        if(document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen(); break;
+      case 'c': case 'C':
+        if(document.body.classList.contains('check')){
+          document.body.classList.remove('check');
+          slides.forEach(function(el){ el.classList.remove('overflow'); });
+        } else check();
+        break;
+      case 'p': case 'P': print(); break;
+      case '?': help.hidden=!help.hidden; break;
+      case 'Escape': help.hidden=true; if(document.body.classList.contains('overview')) overview(false); break;
+    }
+  });
+  deck.addEventListener('click', function(e){
+    var el=e.target.closest('.slide'); if(!el) return;
+    if(document.body.classList.contains('overview')){
+      show(slides.indexOf(el)); overview(false);
+    } else show(cur+1);
+  });
+
+  fit();
+  var n=parseInt(location.hash.slice(1),10);
+  show(n? n-1 : 0);
+  window.__check=check;
+})();
+</script>
+</body>
+</html>

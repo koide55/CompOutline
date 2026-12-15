@@ -13,7 +13,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'figs'))
 
-MODULES = ['lec01_04', 'lec05_08', 'lec09_11', 'lec12_13']
+MODULES = ['lec01_04', 'lec05_08', 'lec09_11', 'lec12_13', 'lec14_16']
 
 
 def all_figures():

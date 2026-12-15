@@ -72,9 +72,9 @@ Lab introduction video:
 theory while your hands are already dirty.** The reason every session of this
 course includes one problem where you work out a number by hand is the same idea.
 
-Of the thirteen sessions, the weight falls on Lecture 12 (Information Security)
-and Lecture 13 (From Machine Learning to LLMs and Agentic AI). The others are
-arranged to lead there.
+Of the sixteen sessions, the weight falls on Lecture 12 (Information Security)
+and Lectures 13–15 (machine learning, large language models and agentic AI).
+The others are arranged to lead there.
 
 (The descriptions of the research and the lab are based on the Kyushu University
 Faculty of Engineering
@@ -87,7 +87,7 @@ Introductions as time allows; how long we spend depends on how the day runs.
 
 ### How this course runs
 
-90 minutes × 13 sessions. Every session follows this shape.
+90 minutes × 16 sessions. Every session follows this shape.
 
 | | |
 | --- | --- |
@@ -132,10 +132,11 @@ words.**
 Writing "I did not understand this" will never cost you marks. Knowing where you
 got stuck is what helps me build the next session.
 
-**Thirteen weeks of this becomes a record of your own learning.** Every session
-of this course is held together by its question for today. Line up thirteen
+**Sixteen weeks of this becomes a record of your own learning.** Every session
+of this course is held together by its question for today. Line up sixteen
 answers and you have a single thread running from the definition of computation
-to generative AI. In the final session we will look back over it.
+to generative AI. In the final session (Lecture 16) we will look back over it.
+The things you did not understand are answered together in that final session.
 
 **At least 200 characters.**
 
@@ -150,7 +151,7 @@ This course is called "An Outline of Computer Systems", but it is not a subject
 for reading equipment catalogues. CPU model numbers and the figures attached to
 communication standards turn over in a few years. Memorising them is worth little.
 
-What these thirteen sessions chase instead is **the part that does not change**.
+What these sixteen sessions chase instead is **the part that does not change**.
 
 The performance of computers has changed by orders of magnitude over that time.
 ENIAC, in 1946, performed roughly five thousand additions per second. A 2026
@@ -556,7 +557,7 @@ What a generative AI does is form a guess, from the large body of code it has
 learned from, that "loops shaped like this usually terminate". It is often right.
 But
 
-- when it is wrong it does not say "I don't know" (why that is comes in Lecture 13)
+- when it is wrong it does not say "I don't know" (why that is comes in Lecture 14)
 - **nothing anywhere guarantees that it is right for every input**
 
 Rice's theorem says **no method whatsoever can provide that guarantee**. More
@@ -572,7 +573,7 @@ This distinction becomes the stance of the whole course.
 > **That a machine can produce an answer, and that you may trust that answer, are
 > two different things.**
 
-In Lecture 13 we return to the same question about generative AI.
+In Lecture 14 we return to the same question about generative AI.
 
 ---
 

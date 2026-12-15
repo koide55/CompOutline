@@ -1,4 +1,4 @@
-// HTML スライドの体裁。13回ぶんの見た目をここ1箇所で決める。
+// HTML スライドの体裁。16回ぶんの見た目をここ1箇所で決める。
 //
 // 入力は decks/lecNN.js —— pptx を組む kit.js とまったく同じデータである。
 // 各回は「何を並べるか」だけを書き、配置はここが引き受ける。
@@ -134,7 +134,8 @@ class Deck {
   titleSlide() {
     const sp = this.spec;
     const t = `第${sp.no}回　${sp.title}`;
-    const size = t.length > 15 ? 45 : (t.length > 12 ? 51 : 59);
+    // pptx 版と同じ段階。22字を超える題（第16回）はもう一段下げる
+    const size = t.length > 22 ? 40 : (t.length > 15 ? 45 : (t.length > 12 ? 51 : 59));
     this.dark(`
       <div class="title-wrap">
         <div class="course">コンピュータシステム通論</div>

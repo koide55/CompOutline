@@ -1844,12 +1844,56 @@ cursor.execute("SELECT * FROM users WHERE name = '" + name + "'")</pre>]]></text
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
   <question type="category">
-    <category><text>$course$/top/コンピュータシステム通論/第13回 機械学習からLLM・エージェントAIへ</text></category>
+    <category><text>$course$/top/コンピュータシステム通論/第13回 機械学習と深層学習</text></category>
     <info format="html"><text></text></info>
   </question>
   <question type="essay">
     <name><text>13-1 プログラミングと機械学習の違い</text></name>
-    <questiontext format="html"><text><![CDATA[<p>従来のプログラミングと機械学習の違いを、「人間が与えるもの」と「計算機が出すもの」の観点から説明せよ。</p>]]></text></questiontext>
+    <questiontext format="html"><text><![CDATA[<p>従来のプログラミングと機械学習の違いを、「人間が与えるもの」と「計算機が出すもの」の観点から説明せよ。また、機械学習が向いている問題の例を1つ挙げ、従来の方法で書きにくい理由を述べよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="cloze">
+    <name><text>13-2 勾配降下法を手で回す</text></name>
+    <questiontext format="html"><text><![CDATA[<p>13.2 と同じモデル <code>ŷ = w × x</code>、損失 <code>L = (w × x − y)²</code> で、学習データを x = 3、y = 6 とする（正解は w = 2）。w = 0 から始め、学習率 η = 0.05 で勾配降下法を回す。<br>(a) w = 0 での勾配 dL/dw、(b) 1ステップ後の w、(c) 2ステップ後の w を求めよ。</p>
+<p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">(a) w = 0 での勾配 dL/dw</td><td style="padding:4px 0">{1:NUMERICAL:=-36:0.01}</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(b) 1ステップ後の w</td><td style="padding:4px 0">{1:NUMERICAL:=1.8:0.005}</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(c) 2ステップ後の w</td><td style="padding:4px 0">{1:NUMERICAL:=1.98:0.005}</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
+  <question type="cloze">
+    <name><text>13-3 学習率が大きすぎるとき</text></name>
+    <questiontext format="html"><text><![CDATA[<p>13.2 の例（x = 2、y = 6、w = 1 から開始）で、学習率を η = 0.3 にすると、1ステップ後と2ステップ後の w はいくらになるか。その結果から、学習率が大きすぎると何が起きるか説明せよ。</p>
+<p><em>この問題では 1ステップ後と2ステップ後の w のみ を答える。残りは別の問題で答えること。</em></p><p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">1ステップ後の w</td><td style="padding:4px 0">{1:NUMERICAL:=5.8:0.005}</td></tr>
+<tr><td style="padding:4px 12px 4px 0">2ステップ後の w</td><td style="padding:4px 0">{1:NUMERICAL:=-0.92:0.005}</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
+  <question type="essay">
+    <name><text>13-3 学習率が大きすぎると何が起きるか</text></name>
+    <questiontext format="html"><text><![CDATA[<p>13.2 の例（x = 2、y = 6、w = 1 から開始）で、学習率を η = 0.3 にすると、1ステップ後と2ステップ後の w はいくらになるか。その結果から、学習率が大きすぎると何が起きるか説明せよ。</p><p><em>この問題では 後半（学習率が大きすぎると何が起きるかの説明）のみ を答える。残りは別の問題で答えること。</em></p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.0000000</penalty>
@@ -1867,8 +1911,8 @@ cursor.execute("SELECT * FROM users WHERE name = '" + name + "'")</pre>]]></text
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
   <question type="essay">
-    <name><text>13-2 自己教師あり学習と正解ラベル</text></name>
-    <questiontext format="html"><text><![CDATA[<p>自己教師あり学習が LLM の事前学習に適している理由を、「正解ラベルをどう用意するか」に触れて説明せよ。</p>]]></text></questiontext>
+    <name><text>13-4 汎化と過学習、評価に使うデータ</text></name>
+    <questiontext format="html"><text><![CDATA[<p>汎化と過学習の違いを説明せよ。また、学習データで測った精度を性能として報告してはならない理由を、「訓練・検証・テスト」の3つのデータの役割に触れて説明せよ。</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.0000000</penalty>
@@ -1885,8 +1929,20 @@ cursor.execute("SELECT * FROM users WHERE name = '" + name + "'")</pre>]]></text
     <graderinfo format="html"><text></text></graderinfo>
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
+  <question type="cloze">
+    <name><text>13-5 学習の計算量と時間</text></name>
+    <questiontext format="html"><text><![CDATA[<p>パラメータ 10億（10⁹）のモデルを 3000億（3 × 10¹¹）トークンで学習する。学習の計算量を 6ND で見積もり、実効性能 4 × 10¹⁴ FLOP/秒の GPU 100台で何時間かかるか求めよ。</p>
+<p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">学習の計算量（単位は 10²¹ FLOP）</td><td style="padding:4px 0">{1:NUMERICAL:=1.8:0.05}</td></tr>
+<tr><td style="padding:4px 12px 4px 0">GPU 100台でかかる時間</td><td style="padding:4px 0">{1:NUMERICAL:=12.5:0.3} 時間</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
   <question type="essay">
-    <name><text>13-3 活性化関数が必要な理由</text></name>
+    <name><text>13-6 活性化関数が必要な理由</text></name>
     <questiontext format="html"><text><![CDATA[<p>ニューラルネットワークで活性化関数が必要な理由を説明せよ。活性化関数がない場合、層を何層重ねても何と等価になるか。</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
@@ -1905,7 +1961,26 @@ cursor.execute("SELECT * FROM users WHERE name = '" + name + "'")</pre>]]></text
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
   <question type="essay">
-    <name><text>13-4 深層学習が2010年代に実用化した理由</text></name>
+    <name><text>13-7 誤差逆伝播が速い理由と学習のメモリ</text></name>
+    <questiontext format="html"><text><![CDATA[<p>誤差逆伝播が、パラメータを1個ずつ動かして損失の変化を測る方法より圧倒的に速い理由を説明せよ。また、学習が推論より多くのメモリを必要とする理由を述べよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>13-8 深層学習が2010年代に実用化した理由</text></name>
     <questiontext format="html"><text><![CDATA[<p>深層学習の実用化が2010年代になった理由を3つ挙げ、それぞれが本講義のどの回の内容と関係するか示せ。</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
@@ -1924,8 +1999,32 @@ cursor.execute("SELECT * FROM users WHERE name = '" + name + "'")</pre>]]></text
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
   <question type="essay">
-    <name><text>13-5 トランスフォーマと並列性</text></name>
-    <questiontext format="html"><text><![CDATA[<p>トランスフォーマが RNN より大規模化に適している理由を、第5回の並列性の内容に触れて説明せよ。</p>]]></text></questiontext>
+    <name><text>13-9 深層学習で低精度の数を使う理由</text></name>
+    <questiontext format="html"><text><![CDATA[<p>深層学習で 32ビットではなく 16ビットや 8ビットの浮動小数点数が使われる理由を、第2回（浮動小数点数）と第5回（メモリ帯域）の両方に触れて説明せよ。</p>
+<p>---</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="category">
+    <category><text>$course$/top/コンピュータシステム通論/第14回 大規模言語モデル</text></category>
+    <info format="html"><text></text></info>
+  </question>
+  <question type="essay">
+    <name><text>14-1 トークンに区切ることで生じる現象</text></name>
+    <questiontext format="html"><text><![CDATA[<p>LLM が文章を「トークン」に区切って扱うことから生じる現象を2つ挙げ、それぞれ理由を説明せよ（日本語と英語の違い、文字の数え間違いなど）。</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.0000000</penalty>
@@ -1943,7 +2042,108 @@ cursor.execute("SELECT * FROM users WHERE name = '" + name + "'")</pre>]]></text
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
   <question type="essay">
-    <name><text>13-6 ハルシネーションが仕組みの帰結である理由</text></name>
+    <name><text>14-2 埋め込みとその使われ方</text></name>
+    <questiontext format="html"><text><![CDATA[<p>埋め込み（embedding）とは何か説明せよ。また、第11回のベクトル検索と、14.2 の自己注意で、埋め込みがそれぞれどのように使われているか述べよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>14-3 トランスフォーマと並列性</text></name>
+    <questiontext format="html"><text><![CDATA[<p>トランスフォーマが RNN より大規模化に適している理由を、第5回の並列性の内容に触れて説明せよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="cloze">
+    <name><text>14-4 文脈長と自己注意の計算量</text></name>
+    <questiontext format="html"><text><![CDATA[<p>自己注意の計算量が文脈長 n に対して O(n²) であるとする。<br>(a) 文脈長を 4,000 トークンから 32,000 トークンにすると、注意の組の数は何倍になるか。<br>(b) 文脈長を 2倍にしたとき、自己注意の計算は何倍になるか。</p>
+<p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">(a) 注意の組の数は何倍か</td><td style="padding:4px 0">{1:NUMERICAL:=64:0} 倍</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(b) 文脈長を2倍にしたとき</td><td style="padding:4px 0">{1:NUMERICAL:=4:0} 倍</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
+  <question type="essay">
+    <name><text>14-5 LLM の学習の段階と推論モデル</text></name>
+    <questiontext format="html"><text><![CDATA[<p>LLM の学習の段階を挙げ、それぞれ何を学習するのか説明せよ。また、推論モデルの強化学習が、数学やプログラミングで特に効果を上げやすい理由を、第4回のテストに触れて説明せよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="cloze">
+    <name><text>14-6 手元の PC での生成速度</text></name>
+    <questiontext format="html"><text><![CDATA[<p>パラメータ 80億（8 × 10⁹）個の LLM を、メモリ帯域 100 GB/秒のノート PC で動かす。<br>(a) パラメータを1個16ビットで持つと、パラメータ全体は何 GB か。<br>(b) 4ビットに量子化すると何 GB か。<br>(c) 4ビットのとき、デコードで毎秒何トークンが上限になるか（1トークンごとに全パラメータを1回読むとする）。</p>
+<p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">(a) 16ビットのときの大きさ</td><td style="padding:4px 0">{1:NUMERICAL:=16:0.1} GB</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(b) 4ビットのときの大きさ</td><td style="padding:4px 0">{1:NUMERICAL:=4:0.05} GB</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(c) 毎秒のトークン数の上限</td><td style="padding:4px 0">{1:NUMERICAL:=25:0.5} トークン/秒</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
+  <question type="essay">
+    <name><text>14-7 同じ質問に違う答えが返る理由</text></name>
+    <questiontext format="html"><text><![CDATA[<p>同じ質問を LLM に2回すると、違う答えが返ってくることがある。14.4 の生成の仕組みに基づいて理由を説明せよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>14-8 ハルシネーションが仕組みの帰結である理由</text></name>
     <questiontext format="html"><text><![CDATA[<p>LLM のハルシネーションが「バグではなく仕組みの帰結」である理由を、LLM が実際に計算していることに基づいて説明せよ。</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
@@ -1962,8 +2162,32 @@ cursor.execute("SELECT * FROM users WHERE name = '" + name + "'")</pre>]]></text
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
   <question type="essay">
-    <name><text>13-7 RAG の効果と限界</text></name>
-    <questiontext format="html"><text><![CDATA[<p>RAG がハルシネーションを軽減しうる理由を説明せよ。また、RAG でも防げない誤りの例を1つ挙げよ。</p>]]></text></questiontext>
+    <name><text>14-9 RAG の効果と限界</text></name>
+    <questiontext format="html"><text><![CDATA[<p>RAG がハルシネーションを軽減しうる理由を説明せよ。また、RAG でも防げない誤りの例を1つ挙げよ。</p>
+<p>---</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="category">
+    <category><text>$course$/top/コンピュータシステム通論/第15回 エージェントAIとAIの最前線</text></category>
+    <info format="html"><text></text></info>
+  </question>
+  <question type="essay">
+    <name><text>15-1 従来の LLM とエージェントの違い</text></name>
+    <questiontext format="html"><text><![CDATA[<p>従来の LLM とエージェントAIの違いを、「入出力」「外部との関わり」「人間の関与」の観点から説明せよ。</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.0000000</penalty>
@@ -1981,7 +2205,58 @@ cursor.execute("SELECT * FROM users WHERE name = '" + name + "'")</pre>]]></text
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
   <question type="essay">
-    <name><text>13-8 プロンプトインジェクションと SQL インジェクション</text></name>
+    <name><text>15-2 ツール利用とシステムコール</text></name>
+    <questiontext format="html"><text><![CDATA[<p>エージェントのツール利用で、LLM 自身は何を出力し、誰が実際に実行しているか説明せよ。また、この構図が第7回のシステムコールとどう対応するか、「権限の検査をどこで行うか」に触れて述べよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>15-3 接続の標準とデバイスドライバ</text></name>
+    <questiontext format="html"><text><![CDATA[<p>MCP のような接続の標準がない場合、AI アプリケーションが N 種類、道具が M 種類あると、接続の実装はいくつ要るか。標準がある場合はどうか。第8回のデバイスドライバとの共通点を述べよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="cloze">
+    <name><text>15-4 誤りの積み重なり</text></name>
+    <questiontext format="html"><text><![CDATA[<p>1ステップの成功率が p のエージェントが、n ステップの作業を一度も誤らずに終える確率を p の n 乗とする。<br>(a) p = 0.95、n = 10 のときの確率、<br>(b) p = 0.95、n = 20 のときの確率、<br>(c) n = 20 で成功確率を 50% 以上にするのに必要な p の最小値を、それぞれ小数第3位まで求めよ。</p>
+<p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">(a) p = 0.95、n = 10</td><td style="padding:4px 0">{1:NUMERICAL:=0.599:0.001}</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(b) p = 0.95、n = 20</td><td style="padding:4px 0">{1:NUMERICAL:=0.358:0.001}</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(c) n = 20 で 50% 以上に必要な p</td><td style="padding:4px 0">{1:NUMERICAL:=0.966:0.001}</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
+  <question type="essay">
+    <name><text>15-5 プロンプトインジェクションと SQL インジェクション</text></name>
     <questiontext format="html"><text><![CDATA[<p>プロンプトインジェクションと SQL インジェクションの共通する構造を述べよ。また、SQL インジェクションには確実な対策があるのにプロンプトインジェクションには無いのはなぜか説明せよ。</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
@@ -1999,8 +2274,63 @@ cursor.execute("SELECT * FROM users WHERE name = '" + name + "'")</pre>]]></text
     <graderinfo format="html"><text></text></graderinfo>
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
+  <question type="numerical">
+    <name><text>15-6 7か月ごとに倍</text></name>
+    <questiontext format="html"><text><![CDATA[<p>AI に任せられる作業の長さが7か月ごとに2倍になると仮定する。<br>(a) 3年半（42か月）後には何倍になるか。<br>(b) この種の外挿を鵜呑みにしてはならない理由を、第3回のムーアの法則・デナード則の経緯に触れて述べよ。</p><p><em>この問題では (a) のみ を答える。残りは別の問題で答えること。</em></p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>64</text>
+      <tolerance>0</tolerance>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0.1000000</unitpenalty>
+    <showunits>3</showunits>
+    <unitsleft>0</unitsleft>
+  </question>
   <question type="essay">
-    <name><text>13-9 エージェントAI の安全策</text></name>
+    <name><text>15-6 指数関数的な伸びの外挿</text></name>
+    <questiontext format="html"><text><![CDATA[<p>AI に任せられる作業の長さが7か月ごとに2倍になると仮定する。<br>(a) 3年半（42か月）後には何倍になるか。<br>(b) この種の外挿を鵜呑みにしてはならない理由を、第3回のムーアの法則・デナード則の経緯に触れて述べよ。</p><p><em>この問題では (b) のみ を答える。残りは別の問題で答えること。</em></p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>15-7 3つが揃うと危ないエージェント</text></name>
+    <questiontext format="html"><text><![CDATA[<p>受信メールを読んで返信の下書きを作り、送信もできるエージェントがある。「3つが揃うと危ない」の観点から、このエージェントの危険を説明し、どれを断つのが現実的か、理由とともに提案せよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>15-8 エージェントAI の安全策</text></name>
     <questiontext format="html"><text><![CDATA[<p>エージェントAI に不可逆な操作（メール送信、ファイル削除、決済）を行わせる場合、どのような安全策を設けるべきか3つ挙げよ。第12回の「最小権限」「多層防御」に触れること。</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
@@ -2019,8 +2349,102 @@ cursor.execute("SELECT * FROM users WHERE name = '" + name + "'")</pre>]]></text
     <responsetemplate format="html"><text></text></responsetemplate>
   </question>
   <question type="essay">
-    <name><text>13-10 総括：2つの話題に共通する考え方</text></name>
-    <questiontext format="html"><text><![CDATA[<p>（総括）本講義で扱った13の話題のうち、2つを選び、それらが共通して使っている考え方を1つ挙げて論じよ。</p>
+    <name><text>15-9 AI の評価の汚染と飽和</text></name>
+    <questiontext format="html"><text><![CDATA[<p>AI の性能評価で「汚染」と「飽和」とは何か説明せよ。また、第13回の「評価は学習に使っていないデータで行う」という鉄則と、汚染の関係を述べよ。</p>
+<p>---</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="category">
+    <category><text>$course$/top/コンピュータシステム通論/第16回 全体のまとめ：ポートフォリオの疑問に答える</text></category>
+    <info format="html"><text></text></info>
+  </question>
+  <question type="essay">
+    <name><text>16-1 総括：2つの話題に共通する考え方</text></name>
+    <questiontext format="html"><text><![CDATA[<p>（総括）本講義で扱った話題のうち、異なる回から2つを選び、それらが共通して使っている考え方を1つ挙げて論じよ。16.2 の7つから選んでも、自分で名前を付けてもよい。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="cloze">
+    <name><text>16-2 クロックで数える待ち時間</text></name>
+    <questiontext format="html"><text><![CDATA[<p>クロック周波数 3 GHz の CPU を考える。<br>(a) 1クロックは何ナノ秒か。<br>(b) DRAM への1回のアクセスに 100 ナノ秒かかるとき、それは何クロックに当たるか。<br>(c) 往復 100 ミリ秒かかる海外のサーバとの通信1往復は、何クロックに当たるか。</p>
+<p><strong>解答欄</strong></p>
+<table>
+<tr><td style="padding:4px 12px 4px 0">(a) 1クロック</td><td style="padding:4px 0">{1:NUMERICAL:=0.333:0.002} ns</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(b) DRAM アクセス1回</td><td style="padding:4px 0">{1:NUMERICAL:=300:1} クロック</td></tr>
+<tr><td style="padding:4px 12px 4px 0">(c) 通信1往復（単位は億クロック）</td><td style="padding:4px 0">{1:NUMERICAL:=3:0.01} 億クロック</td></tr>
+</table>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+  </question>
+  <question type="essay">
+    <name><text>16-3 待ち時間の問題とその迂回</text></name>
+    <questiontext format="html"><text><![CDATA[<p>16-2 の結果を使って、第5回（メモリ待ち）、第8回（入出力の待ち）、第14回（デコードはメモリ帯域が律速）に共通する問題を説明せよ。また、それぞれの回で、その問題をどう迂回していたか述べよ。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>16-4 新しい技術を4つの問いで読む</text></name>
+    <questiontext format="html"><text><![CDATA[<p>最近ニュースや授業以外の場で見聞きした、本講義で扱っていない技術を1つ選べ。16.4 の4つの問いに答える形で、その技術を説明せよ。分からない問いがあれば、何を調べれば答えられるかを書くこと。</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html"><text></text></graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>16-5 振り返り：自分の「分からなかったこと」</text></name>
+    <questiontext format="html"><text><![CDATA[<p>（振り返り）自分が第1〜15回のポートフォリオに書いた「分からなかったこと」から1つ選び、いまの知識で答えよ。答えきれない場合は、どこまで分かり、何が残っているかを書くこと。</p>
 <p>---</p>]]></text></questiontext>
     <generalfeedback format="html"><text></text></generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
